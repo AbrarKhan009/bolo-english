@@ -4,9 +4,9 @@ const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d8
 const CONTENT_VER=__CONTENT_VER__,CONTENT_DATE='__CONTENT_DATE__',WEB_APK='__APK_NAME__';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
-const SET_DEF={theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
+const SET_DEF={stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
 let S={bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
 const QL=()=>+S.cfg.qlen||10;
 let AC=null,OUT=null,OUTG=null;
 function ctx(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
@@ -47,6 +47,21 @@ window.otaReady=v=>{banner(`<div><b>Naya update tayyar hai!</b><small>New lesson
 window.apkUpdate=info=>{try{if(typeof info==='string')info=JSON.parse(info);if(!info||!info.code||S.skipApk===info.code)return;
   banner(`<div><b>New app version ${esc(info.name)} available</b><small>${esc(info.notes||'Download and install the latest version.')}</small></div><div class="obtns"><button data-ota="apk" data-url="${esc(info.url)}">Download</button><button data-ota="skip" data-code="${+info.code}" class="ghost">Later</button></div>`,'apk')}catch(e){}};
 window.otaStatus=msg=>{const el=document.getElementById('otas');if(el)el.textContent=msg};
+const GC='https://boloenglish.goatcounter.com/count';
+function track(path,title){
+  if(!S.cfg.stats)return;
+  try{if(!/^https?:|^file:/.test(location.protocol)&&!NATIVE)return;
+    const plat=NATIVE?'android':'web';
+    const q='p='+encodeURIComponent('/'+plat+'/'+path)+'&t='+encodeURIComponent(title+' ('+plat+')')+'&e=true&rnd='+Math.random().toString(36).slice(2);
+    const img=new Image();img.referrerPolicy='no-referrer';img.src=GC+'?'+q;
+  }catch(e){}
+}
+function trackStart(){
+  const d=dayNo();
+  if(!S.inst){S.inst=d;track('install','New install');}
+  if(S.ping!==d){S.ping=d;track('daily-open','Daily active');track('content-v'+CONTENT_VER,'Content version '+CONTENT_VER)}
+  save();
+}
 function setNav(){
   const n=document.getElementById('bnav');if(!n)return;
   const hide=view==='quiz'||view==='result';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
@@ -214,6 +229,9 @@ function settings(state){
     ${state==='ask'?`<div class="confirm"><p><b>Saari progress delete ho jayegi.</b> Learned words, bookmarks, wrong answers aur stats sab mit jayenge. This cannot be undone.</p><div class="two"><button class="pill danger" data-reset="yes">YES, RESET</button><button class="pill mix" data-reset="no">CANCEL</button></div></div>`
      :state==='done'?`<p class="okmsg">Progress reset ho gayi. / Your progress has been reset.</p>`
      :`<button class="rbtn" data-reset="ask">Reset progress</button>`}
+  </section>
+  <h2 class="sh">Privacy</h2><section class="card scard">
+    ${sw('stats','Share anonymous usage stats','Helps the developer see how many people use the app. Only counts: new install, app opened today and content version. No name, email or personal data.',S.cfg.stats)}
   </section>
   <h2 class="sh">Feedback</h2><section class="card scard">
     <div class="srow"><div class="stx"><b>Send feedback</b><small>Apni raaye, mashwara ya koi masla likhein. Your message goes straight to the developer.</small></div></div>
@@ -402,3 +420,4 @@ document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.val
 window.appBack=()=>{if(fbOpen){fbClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
 applySize();applyTheme();
 home();
+setTimeout(trackStart,1500);
