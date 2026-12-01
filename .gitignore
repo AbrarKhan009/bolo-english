@@ -1,0 +1,10 @@
+# Build output
+dist/
+android/build/
+android/gen/
+*.apk
+*.dex
+# Signing keys: never commit these
+*.keystore
+*.jks
+keys/

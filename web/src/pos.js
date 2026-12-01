@@ -1,0 +1,97 @@
+T.push(
+{g:'pos',grp:'Naming words',n:`Noun`,x:`Ali, Lahore, kitaab, khushi`,u:`ism: shakhs, jagah, cheez ka naam`,L:{
+use:[`Kisi shakhs, jagah, cheez ya khayal ka naam: Ali, Karachi, book, love`,`Proper noun (khaas naam) hamesha capital letter se shuru: Pakistan, Ahmed`,`Common noun (aam naam): city, boy, phone`],
+fT:`Types`,f:[[`Proper`,`Ali, Lahore, Monday`],[`Common`,`boy, city, car`],[`Countable`,`one apple, two apples`],[`Uncountable`,`water, rice, money`],[`Abstract`,`love, honesty, fear`]],
+ex:[[`Ali lives in Lahore.`,`Ali Lahore mein rehta hai. (Ali, Lahore = nouns)`],[`The book is on the table.`,`Kitaab mez par hai. (book, table = nouns)`],[`Honesty is important.`,`Imaandari zaroori hai. (honesty = abstract noun)`]],
+note:`Countable nouns ka plural banta hai (book → books). Uncountable nouns ka plural nahi banta (water, rice, information).`,
+m:[`I need some informations.`,`I need some information.`,`"Information" uncountable hai, is ka plural nahi banta.`]},
+q:[[`Which word is a noun? "The cat is sleeping."`,[`The`,`cat`,`is`,`sleeping`],1,`"Cat" ek janwar ka naam hai, is liye noun.`,`"Cat" is the name of an animal, so it is a noun.`],
+[`Which is a proper noun?`,[`city`,`river`,`Karachi`,`country`],2,`Karachi ek khaas shehar ka naam hai: proper noun, capital letter se.`,`Karachi is the name of a specific city, so it is a proper noun and starts with a capital letter.`],
+[`Which noun is uncountable?`,[`apple`,`chair`,`water`,`pen`],2,`Paani ko gin nahi sakte: uncountable.`,`You cannot count water, so it is uncountable.`],
+[`The plural of "child" is ___.`,[`childs`,`children`,`childes`,`childrens`],1,`Child ka plural "children" hai (irregular).`,`"Child" has an irregular plural: children.`],
+[`Which is an abstract noun?`,[`table`,`happiness`,`teacher`,`road`],1,`Happiness ek ehsaas hai, isay chhoo nahi sakte: abstract noun.`,`Happiness is a feeling you cannot touch, so it is an abstract noun.`]]},
+
+{g:'pos',grp:'Naming words',n:`Pronoun`,x:`Ali mera dost hai. Woh meharbaan hai.`,u:`zameer: main, tum, woh, hum`,L:{
+use:[`Noun ki jagah aata hai taa ke naam baar baar na dohrana pare`,`Subject pronouns (kaam karne wala): I, you, he, she, it, we, they`,`Object pronouns (jis par kaam ho): me, you, him, her, it, us, them`],
+fT:`Forms`,f:[[`Subject`,`I, he, she, we, they`],[`Object`,`me, him, her, us, them`],[`Possessive`,`my, his, her, our, their + noun`],[`Without noun`,`mine, his, hers, ours, theirs`]],
+ex:[[`Sara is a doctor. She works in a hospital.`,`Sara doctor hai. Woh hospital mein kaam karti hai. (She = Sara)`],[`Give the book to him.`,`Kitaab usay de do. (him = object)`],[`This is my phone. It is mine.`,`Yeh mera phone hai. Yeh mera hai.`]],
+note:`Jumle ke shuru mein (subject) I, he, she aate hain. Verb ke baad (object) me, him, her aate hain.`,
+m:[`Me and Ali went to school.`,`Ali and I went to school.`,`Subject ki jagah "I" aata hai, "me" nahi.`]},
+q:[[`___ is my brother. (Ahmed)`,[`He`,`Him`,`His`,`Her`],0,`Ahmed (larka) subject hai, is liye "He".`,`Ahmed is a male subject, so use He.`],
+[`Please call ___ tomorrow. (Sara)`,[`she`,`her`,`hers`,`he`],1,`Yahan Sara object hai, is liye "her".`,`Sara is the object here, so use her.`],
+[`This bag is ___. (it belongs to me)`,[`my`,`me`,`mine`,`I`],2,`Baad mein noun na ho to "mine" (mera wala).`,`With no noun after it, use mine.`],
+[`___ are going to the market. (Ali and I)`,[`They`,`We`,`Us`,`Our`],1,`Ali aur main = hum, is liye "We".`,`"Ali and I" together means we.`],
+[`The children love ___ teacher.`,[`they`,`them`,`their`,`theirs`],2,`Noun (teacher) se pehle possessive "their".`,`Before a noun, use the possessive their.`]]},
+
+{g:'pos',grp:'Action & describing words',n:`Verb`,x:`Main chai peeta hoon. (peena = verb)`,u:`fail: kaam ya haalat`,L:{
+use:[`Kaam ya haalat batata hai: run, eat, think, is`,`Har mukammal jumle mein kam az kam ek verb hota hai`,`Verb ki 3 forms hoti hain: go – went – gone`],
+fT:`Verb forms`,f:[[`1st (base)`,`go, eat, write`],[`2nd (past)`,`went, ate, wrote`],[`3rd (past participle)`,`gone, eaten, written`],[`-ing form`,`going, eating, writing`],[`Helping verbs`,`is, am, are, was, has, will, do`]],
+ex:[[`She writes a letter.`,`Woh khat likhti hai. (writes = verb)`],[`They played cricket.`,`Unhon ne cricket khela. (played = verb)`],[`I am happy.`,`Main khush hoon. (am = helping verb)`]],
+note:`Regular verbs ke past mein -ed lagta hai (play → played). Irregular verbs yaad karne parte hain (go → went → gone).`,
+m:[`He goed to school.`,`He went to school.`,`"Go" irregular verb hai, is ka past "went" hai.`]},
+q:[[`Find the verb: "Birds fly high."`,[`Birds`,`fly`,`high`],1,`"Fly" kaam bata raha hai, is liye verb.`,`"Fly" shows the action, so it is the verb.`],
+[`The past form of "eat" is ___.`,[`eated`,`ate`,`eaten`,`eats`],1,`Eat – ate – eaten. Past = ate.`,`Eat – ate – eaten. The simple past is ate.`],
+[`The third form of "write" is ___.`,[`wrote`,`writed`,`written`,`writing`],2,`Write – wrote – written.`,`Write – wrote – written. The past participle is written.`],
+[`Which is a helping verb?`,[`run`,`is`,`book`,`quickly`],1,`"Is" helping verb hai (hai).`,`"Is" is a helping (auxiliary) verb.`],
+[`Find the verb: "My mother cooks dinner."`,[`mother`,`cooks`,`dinner`,`My`],1,`"Cooks" (pakati hai) kaam hai, is liye verb.`,`"Cooks" is the action word, so it is the verb.`]]},
+
+{g:'pos',grp:'Action & describing words',n:`Adjective`,x:`Yeh ek bara ghar hai. (bara = adjective)`,u:`sifat: khoobi batane wala`,L:{
+use:[`Noun ki khoobi ya haalat batata hai: big, red, happy`,`Aam taur par noun se pehle (a big house) ya be-verb ke baad (The house is big)`,`Muqable ke liye shakal badalta hai: tall – taller – tallest`],
+fT:`Comparison`,f:[[`Short words`,`tall – taller – tallest`],[`Long words`,`beautiful – more beautiful – most beautiful`],[`Irregular`,`good – better – best; bad – worse – worst`]],
+ex:[[`She has a red car.`,`Us ke paas laal gaari hai. (red = adjective)`],[`The test was easy.`,`Test aasaan tha. (easy = adjective)`],[`Ali is taller than Ahmed.`,`Ali Ahmed se lamba hai. (taller = comparative)`]],
+note:`English mein adjective noun se pehle aata hai: "a beautiful flower", "a flower beautiful" nahi.`,
+m:[`He is more taller than me.`,`He is taller than me.`,`"Taller" ke saath "more" nahi lagta.`]},
+q:[[`Find the adjective: "It is a hot day."`,[`It`,`hot`,`day`,`is`],1,`"Hot" din ki khoobi bata raha hai, is liye adjective.`,`"Hot" describes the day, so it is an adjective.`],
+[`This book is ___ than that one.`,[`good`,`better`,`best`,`more good`],1,`Do cheezon ka muqabla: better.`,`When comparing two things, good becomes better.`],
+[`She is the ___ girl in the class.`,[`tall`,`taller`,`tallest`,`more tall`],2,`Sab se zyada: tallest (superlative).`,`For the highest degree among many, use tallest.`],
+[`Choose the correct order:`,[`a car new`,`a new car`,`new a car`,`car a new`],1,`Adjective noun se pehle aata hai: a new car.`,`The adjective comes before the noun: a new car.`],
+[`Which word is an adjective?`,[`quickly`,`beautiful`,`run`,`beauty`],1,`"Beautiful" khoobi batata hai, is liye adjective.`,`"Beautiful" describes a noun, so it is an adjective.`]]},
+
+{g:'pos',grp:'Action & describing words',n:`Adverb`,x:`Woh aahista bolta hai. (aahista = adverb)`,u:`kaise, kab, kahan: tezi se, kal, yahan`,L:{
+use:[`Verb, adjective ya doosre adverb ke baare mein batata hai`,`Kaise? slowly, well. Kab? now, yesterday. Kahan? here, outside. Kitni baar? always, often`,`Aksar adjective + ly se banta hai: quick → quickly`],
+fT:`Types`,f:[[`How (kaise)`,`slowly, carefully, well`],[`When (kab)`,`now, today, soon`],[`Where (kahan)`,`here, there, outside`],[`How often`,`always, never, often`],[`How much`,`very, too, quite`]],
+ex:[[`He drives carefully.`,`Woh ehtiyaat se gaari chalata hai. (carefully = adverb)`],[`She speaks English very well.`,`Woh English bohat achi bolti hai. (very, well = adverbs)`],[`I always pray on time.`,`Main hamesha waqt par namaz parhta hoon. (always = adverb)`]],
+note:`"Good" adjective hai, "well" adverb: "He is a good player. He plays well."`,
+m:[`She sings good.`,`She sings well.`,`Verb ke baare mein batane ke liye adverb "well" aata hai.`]},
+q:[[`Find the adverb: "He runs fast."`,[`He`,`runs`,`fast`],2,`"Fast" batata hai ke kaise daurta hai, is liye adverb.`,`"Fast" tells how he runs, so it is an adverb.`],
+[`She speaks ___.`,[`soft`,`softly`,`softer`,`softness`],1,`Verb (speaks) ke baare mein: softly.`,`To describe the verb, use the adverb softly.`],
+[`He plays cricket very ___.`,[`good`,`well`,`best`,`goodly`],1,`Verb ke saath "well" aata hai.`,`"Well" is the adverb form of good.`],
+[`Which adverb tells "when"?`,[`here`,`yesterday`,`slowly`,`very`],1,`Yesterday = kab.`,`"Yesterday" tells when.`],
+[`Choose the correct sentence:`,[`I drink always tea.`,`I always drink tea.`,`Always I tea drink.`,`I drink tea always is.`],1,`"Always" (hamesha) main verb se pehle aata hai.`,`Frequency adverbs like always come before the main verb.`]]},
+
+{g:'pos',grp:'Joining words',n:`Preposition`,x:`Kitaab mez par hai. (par = on)`,u:`jagah aur rishta: mein, par, neeche`,L:{
+use:[`Noun ya pronoun ka doosre lafz se rishta batata hai (jagah, waqt, simt)`,`Jagah: in, on, under, behind, between, next to`,`Simt: to, from, into, through`],
+fT:`Place & direction`,f:[[`in`,`andar: in the box`],[`on`,`upar (chhoo kar): on the table`],[`under`,`neeche: under the bed`],[`between`,`darmiyan: between two houses`],[`behind / in front of`,`peechhe / saamne`],[`to / from`,`ki taraf / se`]],
+ex:[[`The cat is under the table.`,`Billi mez ke neeche hai.`],[`I sat between Ali and Sara.`,`Main Ali aur Sara ke darmiyan baitha.`],[`She walked to the market.`,`Woh paidal bazaar gayi.`]],
+note:`Waqt ke liye in / on / at ki tafseel "Prepositions" lesson mein hai.`,
+m:[`He is angry on me.`,`He is angry with me.`,`Kisi shakhs se naraz hon to "angry with" aata hai.`]},
+q:[[`The keys are ___ the bag. (andar)`,[`on`,`in`,`under`,`to`],1,`Andar = in.`,`Inside something: in.`],
+[`The ball is ___ the bed. (neeche)`,[`under`,`on`,`in`,`at`],0,`Neeche = under.`,`Below something: under.`],
+[`The bank is ___ the school and the mosque.`,[`among`,`between`,`behind`,`into`],1,`Do cheezon ke darmiyan = between.`,`In the middle of two things: between.`],
+[`I am going ___ Lahore tomorrow.`,[`at`,`to`,`in`,`on`],1,`Kisi jagah ki taraf jana = to.`,`For movement towards a place, use to.`],
+[`He is angry ___ me.`,[`on`,`with`,`at`,`to`],1,`"Angry with" kisi shakhs se.`,`We say angry with someone.`]]},
+
+{g:'pos',grp:'Joining words',n:`Conjunction`,x:`Main thaka hua tha lekin kaam kiya.`,u:`jorne wale: aur, lekin, kyunke`,L:{
+use:[`Do lafzon ya do jumlon ko jorta hai`,`and (aur), but (lekin), or (ya), so (is liye), because (kyunke)`,`although (halankeh), if (agar), when (jab), until (jab tak)`],
+fT:`Common conjunctions`,f:[[`and`,`aur: baat add karta hai`],[`but`,`lekin: mukhtalif baat`],[`or`,`ya: choice`],[`so`,`is liye: nateeja`],[`because`,`kyunke: wajah`],[`although`,`halankeh: ummeed ke khilaf`]],
+ex:[[`I like tea and coffee.`,`Mujhe chai aur coffee pasand hai.`],[`He is rich but unhappy.`,`Woh ameer hai lekin khush nahi.`],[`I stayed home because it was raining.`,`Main ghar raha kyunke baarish ho rahi thi.`]],
+note:`"Although" aur "but" ek hi jumle mein saath nahi aate.`,
+m:[`Although it rained, but we went out.`,`Although it rained, we went out.`,`"Although" ke saath "but" nahi lagta.`]},
+q:[[`I was tired, ___ I finished my work.`,[`because`,`but`,`or`,`so`],1,`Mukhtalif baat: but (lekin).`,`The two ideas contrast, so use but.`],
+[`Do you want tea ___ coffee?`,[`and`,`or`,`but`,`so`],1,`Choice = or (ya).`,`For a choice, use or.`],
+[`It was raining, ___ I took an umbrella.`,[`so`,`but`,`or`,`because`],0,`Nateeja = so (is liye).`,`The second part is the result, so use so.`],
+[`She is happy ___ she passed the exam.`,[`but`,`because`,`or`,`although`],1,`Wajah = because (kyunke).`,`The second part gives the reason, so use because.`],
+[`___ he is poor, he is honest.`,[`Because`,`Although`,`So`,`Or`],1,`Ummeed ke khilaf baat = although (halankeh).`,`Use although to show a contrast.`]]},
+
+{g:'pos',grp:'Joining words',n:`Interjection`,x:`Wow! Kya khoobsurat manzar hai!`,u:`jazbaat ke alfaaz: wah! oh! haaye!`,L:{
+use:[`Achanak jazbaat (khushi, hairat, dard) ka izhaar karta hai`,`Aksar jumle ke shuru mein, exclamation mark (!) ke saath`,`Mashhoor interjections: Wow! Oh! Ouch! Hurray! Oops! Alas!`],
+fT:`Meaning`,f:[[`Wow!`,`hairat ya taareef: wah!`],[`Ouch!`,`dard: haaye!`],[`Hurray!`,`khushi: waah waah!`],[`Oops!`,`choti ghalti: oh ho!`],[`Alas!`,`afsos`],[`Hey!`,`kisi ko bulana`]],
+ex:[[`Wow! What a beautiful house!`,`Wah! Kitna khoobsurat ghar hai!`],[`Ouch! That hurts.`,`Haaye! Dard ho raha hai.`],[`Oops! I dropped my phone.`,`Oh ho! Mera phone gir gaya.`]],
+note:`Interjection ke baad aksar "!" lagta hai. Rasmi likhai (job emails) mein in se bachein.`,
+m:[`Wow, what a nice car.`,`Wow! What a nice car!`,`Jazbaat ke izhaar mein exclamation mark (!) lagayein.`]},
+q:[[`Which word is an interjection?`,[`Wow`,`house`,`quickly`,`and`],0,`"Wow" hairat ka izhaar hai.`,`"Wow" expresses surprise, so it is an interjection.`],
+[`___! I cut my finger.`,[`Hurray`,`Ouch`,`Wow`,`Bravo`],1,`Dard ke liye: Ouch!`,`For pain, we say Ouch!`],
+[`___! We won the match!`,[`Alas`,`Ouch`,`Hurray`,`Oops`],2,`Khushi ke liye: Hurray!`,`For joy, we say Hurray!`],
+[`___! I spilled the tea.`,[`Oops`,`Hurray`,`Bravo`,`Wow`],0,`Choti ghalti par: Oops!`,`For a small mistake, we say Oops!`],
+[`Which punctuation mark usually comes after an interjection?`,[`full stop (.)`,`question mark (?)`,`exclamation mark (!)`,`comma (,)`],2,`Interjection ke baad aksar exclamation mark (!) lagta hai.`,`An exclamation mark (!) usually follows an interjection.`]]}
+);
