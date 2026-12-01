@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AbrarKhan009/bolo-english/releases/latest/download/BoloEnglish.apk"><b>Download APK</b></a> ·
+  <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><b>Download APK</b></a> ·
   <a href="https://abrarkhan009.github.io/bolo-english/">Project page</a> ·
   <a href="https://abrarkhan009.github.io/bolo-english/app/">Try in browser</a>
 </p>
@@ -50,7 +50,7 @@ The app does not need the Play Store to stay up to date.
                  │                      save to private storage ──► "Restart" banner
                  │
                  └─ newer APK? ───────► "New version available" banner
-                                        └─► GitHub Releases download
+                                        └─► docs/download/BoloEnglish.apk
 ```
 
 - Lessons, words, design and bug fixes ship as **content updates** that apply without reinstalling.
@@ -65,7 +65,7 @@ The app does not need the Play Store to stay up to date.
 | App UI | Single-page app in plain HTML, CSS and JavaScript (no framework) |
 | Android shell | Java `WebView` activity with a small JavaScript bridge (theme, updates, links) |
 | Build | `aapt`, `javac`, `d8/dx`, `zipalign`, `apksigner`: no Gradle needed |
-| Updates | GitHub Pages (`docs/`) for content and `version.json`; GitHub Releases for APKs |
+| Updates | GitHub Pages (`docs/`) for content, `version.json` and the APK download |
 | Feedback | Web3Forms API |
 | Icon | Adaptive icon (separate background and foreground layers) |
 
@@ -82,6 +82,7 @@ bolo-english/
 ├── docs/                    # GitHub Pages site
 │   ├── index.html           # project page
 │   ├── app/index.html       # latest app content (OTA)
+│   ├── download/            # latest APK
 │   └── version.json         # what installed apps check
 ├── scripts/build_web.py     # assembles web/src into the app
 └── release.json             # version numbers for the next release
@@ -92,7 +93,7 @@ bolo-english/
 1. Make changes in `web/src/` (or `android/` for native changes).
 2. In `release.json`, increase `content.version`. If you changed anything in `android/`, also increase `apk.code`, `apk.name` and set `content.minApk` to the new `apk.code`.
 3. Run `python3 scripts/build_web.py`.
-4. For a new APK: `KEYSTORE=... KEY_ALIAS=... KEY_PASS=... ./android/build.sh`, then upload `dist/BoloEnglish.apk` to a new GitHub Release.
+4. For a new APK: `KEYSTORE=... KEY_ALIAS=... KEY_PASS=... ./android/build.sh`, then copy `dist/BoloEnglish.apk` to `docs/download/BoloEnglish.apk`.
 5. Commit and push. GitHub Pages publishes `docs/`, and installed apps pick up the update on their next launch.
 
 The signing key is **not** stored in this repository. Keep it safe: every future APK must be signed with the same key.

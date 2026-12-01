@@ -8,3 +8,6 @@ android/gen/
 *.keystore
 *.jks
 keys/
+
+# Published APK for download/updates
+!docs/download/BoloEnglish.apk
