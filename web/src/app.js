@@ -46,10 +46,29 @@ function applyTheme(){const m=S.cfg.theme||'system',vt=document.documentElement.
   try{window.AndroidApp&&window.AndroidApp.setDark(dark)}catch(e){}}
 window.setSysDark=v=>{sysDark=!!v;applyTheme()};
 function applySize(){const el=document.querySelector('.app');if(el)el.style.zoom={s:.9,m:1,l:1.15}[S.cfg.size]||1}
-function banner(html,cls){let b=document.getElementById('otab');if(!b){b=document.createElement('div');b.id='otab';document.body.appendChild(b)}b.className='otab '+(cls||'');b.innerHTML=html}
-window.otaReady=v=>{banner(`<div><b>Naya update tayyar hai!</b><small>New lessons and fixes are ready (content ${esc(v)}).</small></div><div class="obtns"><button data-ota="restart">Restart</button><button data-ota="hide" class="ghost">Later</button></div>`)};
-window.apkUpdate=info=>{try{if(typeof info==='string')info=JSON.parse(info);if(!info||!info.code||S.skipApk===info.code)return;
-  banner(`<div><b>New app version ${esc(info.name)} available</b><small>${esc(info.notes||'Download and install the latest version.')}</small></div><div class="obtns"><button data-ota="apk" data-url="${esc(info.url)}">Download</button><button data-ota="skip" data-code="${+info.code}" class="ghost">Later</button></div>`,'apk')}catch(e){}};
+let updPending={apk:null,content:0},lastCheck=0;
+function updShow(){
+  let m=document.getElementById('updm');
+  const apk=updPending.apk,cv=updPending.content;
+  if(!apk&&!cv){m&&m.remove();return}
+  if(!m){m=document.createElement('div');m.id='updm';m.className='modal center';document.body.appendChild(m)}
+  const icon='<div class="uico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>';
+  m.innerHTML=apk?`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
+      <h2 id="updt">Update available</h2><p class="ur2">Naya version aa gaya hai. Please app update karein.</p>
+      <p>Bolo English <b>${esc(apk.name)}</b> is available${NATIVE&&NATIVE.name?` (you have ${esc(NATIVE.name)})`:''}. ${esc(apk.notes||'')}</p>
+      <button class="pill" data-ota="apk" data-url="${esc(apk.url)}">DOWNLOAD UPDATE</button>
+      <button class="lnk" data-ota="later">Later</button>
+      <p class="tiny">After the download, open the file and tap <b>Update</b>. Your progress is kept.</p></div>`
+    :`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
+      <h2 id="updt">Update available</h2><p class="ur2">Naya update aa gaya hai. Please update karein.</p>
+      <p>New lessons, words and fixes are ready (content ${esc(cv)}). It takes one second and your progress is kept.</p>
+      <button class="pill" data-ota="restart">UPDATE NOW</button>
+      <button class="lnk" data-ota="later">Later</button></div>`;
+}
+window.otaReady=v=>{updPending.content=+v||1;updShow()};
+window.apkUpdate=info=>{try{if(typeof info==='string')info=JSON.parse(info);if(!info||!info.code)return;if(NATIVE&&+info.code<=+NATIVE.code)return;updPending.apk=info;updShow()}catch(e){}};
+function autoCheck(){if(!NATIVE||!window.AndroidApp.checkUpdates)return;if(Date.now()-lastCheck<5*60000)return;lastCheck=Date.now();try{window.AndroidApp.checkUpdates()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoCheck()});
 window.otaStatus=msg=>{const el=document.getElementById('otas');if(el)el.textContent=msg};
 const GC='https://boloenglish.goatcounter.com/count';
 function track(path,title){
@@ -424,10 +443,9 @@ document.addEventListener('click',e=>{
   else if(b.id==='back')back();
   else if(b.id==='sp')settings();
   else if(b.dataset.ota){const o=b.dataset.ota,ob=document.getElementById('otab');nav=false;
-    if(o==='restart'){try{window.AndroidApp.reloadApp()}catch(e){location.reload()}}
-    else if(o==='hide'){ob&&ob.remove()}
-    else if(o==='skip'){S.skipApk=+b.dataset.code;save();ob&&ob.remove()}
-    else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}ob&&ob.remove()}
+    if(o==='restart'){updPending.content=0;try{window.AndroidApp.reloadApp()}catch(e){location.reload()}}
+    else if(o==='later'){if(updPending.apk)updPending.apk=null;else updPending.content=0;updShow()}
+    else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.fb){const f=b.dataset.fb;const x=document.getElementById('fbx');if(x){fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value}
     if(f==='open')fbShow();else if(f==='close')fbClose();else if(f==='send')fbSend();nav=false}
@@ -445,7 +463,8 @@ document.addEventListener('click',e=>{
   if(nav)scrollTo(0,0);
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value)});
-window.appBack=()=>{if(fbOpen){fbClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
+window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
 applySize();applyTheme();
 home();
 setTimeout(trackStart,1500);
+setTimeout(autoCheck,2500);
