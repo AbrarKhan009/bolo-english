@@ -88,7 +88,7 @@ function trackStart(){
 function setNav(){
   const n=document.getElementById('bnav');if(!n)return;
   const hide=view==='quiz'||view==='result';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
-  const act=view==='home'?(tab==='quiz'?'quiz':'home'):view==='tquiz'?'quiz':(view==='vocab'||view==='vcat'||view==='vlearn')?'words':(view==='group'&&curG==='tense')||(view==='lesson'&&T[cur]&&T[cur].g==='tense')?'tenses':view==='settings'?'settings':'home';
+  const act=view==='home'?(tab==='quiz'?'quiz':'home'):view==='tquiz'?'quiz':(view==='vocab'||view==='vcat'||view==='vlearn')?'words':(view==='group'&&curG==='tense')||(view==='lesson'&&T[cur]&&T[cur].g==='tense')?'tenses':(view==='settings'||view==='family')?'settings':'home';
   n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===act?'page':'false'));
 }
 function confetti(){
@@ -98,7 +98,7 @@ function confetti(){
   document.body.appendChild(box);setTimeout(()=>box.remove(),3200);
 }
 const sndBtn=()=>{const b=$('#sp');if(!b)return;b.style.visibility='hidden';b.setAttribute('aria-label','Settings');b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'};
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}syncSoon()};
 const all=[];T.forEach((t,i)=>t.q.forEach((q,j)=>all.push({id:i+'-'+j,t:i,tag:t.n,s:q[0],o:q[1],a:q[2],e:q[3],en:q[4]})));
 const W=[];V.forEach((c,ci)=>c.w.forEach((x,i)=>W.push({id:'w'+ci+'-'+i,c:ci,w:x[0],ro:x[1],ur:x[2],sy:x[3],op:x[4],ex:x[5]})));
 const rr=a=>a[Math.floor(Math.random()*a.length)];
@@ -235,7 +235,7 @@ function settings(state){
   const sw=(k,label,sub,on)=>`<div class="srow"><div class="stx"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div><button class="sw" role="switch" aria-checked="${on}" aria-label="${label}" data-sw="${k}"><span></span></button></div>`;
   const seg=(k,label,opts)=>`<div class="sblock"><b>${label}</b><div class="seg${opts.length>5?' many':''}" role="radiogroup" aria-label="${label}">${opts.map(([v,l])=>`<button role="radio" aria-checked="${String(S.cfg[k])===String(v)}" data-seg="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
   const avg=S.st.q?Math.round(S.st.sum/S.st.q):0;
-  let h=`<main class="settings">
+  let h=`<main class="settings">${acCard()}
   <h2 class="sh">Sound & feel</h2><section class="card scard">
     ${sw('snd','Sound effects','Right, wrong and complete sounds',S.snd)}
     ${seg('vol','Volume',[['low','Low'],['med','Medium'],['high','High']])}
@@ -280,7 +280,7 @@ function settings(state){
   </section>
   <p class="note">Bolo English · Urdu bolne walon ke liye English</p>
   </main>`;
-  $('#view').innerHTML=h;
+  $('#view').innerHTML=h;acStatus();
 }
 let fbOpen=false,fbType='Suggestion',fbDraft='',fbMail='',fbName='';
 function fbClose(){fbOpen=false;const m=document.getElementById('fbm');if(m)m.remove()}
@@ -416,6 +416,7 @@ function back(){
   else if(view==='vlearn')(lCat==='all'?vocab():vCat(lCat));
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='vocab')vocab();
   else if(view==='vcat')vocab();
+  else if(view==='family')settings();
   else if(view==='settings'){home()}
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='lesson')lesson(+quiz.k);
   else if(view==='lesson'&&T[cur].g)groupList(T[cur].g);
@@ -447,6 +448,7 @@ document.addEventListener('click',e=>{
     else if(o==='later'){if(updPending.apk)updPending.apk=null;else updPending.content=0;updShow()}
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
+  else if(b.dataset.acct){acctClick(b);nav=false}
   else if(b.dataset.fb){const f=b.dataset.fb;const x=document.getElementById('fbx');if(x){fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value}
     if(f==='open')fbShow();else if(f==='close')fbClose();else if(f==='send')fbSend();nav=false}
   else if(b.dataset.fbt){const x=document.getElementById('fbx');fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value;fbType=b.dataset.fbt;fbShow();nav=false}
@@ -463,8 +465,9 @@ document.addEventListener('click',e=>{
   if(nav)scrollTo(0,0);
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value)});
-window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
+window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
 applySize();applyTheme();
 home();
 setTimeout(trackStart,1500);
+acctInit();
 setTimeout(autoCheck,2500);
