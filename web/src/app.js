@@ -4,10 +4,14 @@ const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d8
 const CONTENT_VER=__CONTENT_VER__,CONTENT_DATE='__CONTENT_DATE__',WEB_APK='__APK_NAME__';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
-const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
+const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
 try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
+try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
+const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
+const urBtn=()=>SOME()?`<button class="urbtn" data-urt="1">${document.documentElement.classList.contains('showur')?'Hide Urdu':'Urdu mein samjhein'}</button>`:'';
+function applyLvl(){const r=document.documentElement;r.dataset.lvl=S.cfg.lvl==='some'?'some':'full';r.classList.remove('showur')}
 const QL=()=>+S.cfg.qlen||10;
 const LOWT=()=>+S.cfg.timer<=10?3:5;
 let AC=null,OUT=null,OUTG=null;
@@ -54,13 +58,13 @@ function updShow(){
   if(!m){m=document.createElement('div');m.id='updm';m.className='modal center';document.body.appendChild(m)}
   const icon='<div class="uico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>';
   m.innerHTML=apk?`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
-      <h2 id="updt">Update available</h2><p class="ur2">Naya version aa gaya hai. Please app update karein.</p>
+      <h2 id="updt">Update available</h2><p class="ur2 urx">Naya version aa gaya hai. Please app update karein.</p>
       <p>Bolo English <b>${esc(apk.name)}</b> is available${NATIVE&&NATIVE.name?` (you have ${esc(NATIVE.name)})`:''}. ${esc(apk.notes||'')}</p>
       <button class="pill" data-ota="apk" data-url="${esc(apk.url)}">DOWNLOAD UPDATE</button>
       <button class="lnk" data-ota="later">Later</button>
       <p class="tiny">After the download, open the file and tap <b>Update</b>. Your progress is kept.</p></div>`
     :`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
-      <h2 id="updt">Update available</h2><p class="ur2">Naya update aa gaya hai. Please update karein.</p>
+      <h2 id="updt">Update available</h2><p class="ur2 urx">Naya update aa gaya hai. Please update karein.</p>
       <p>New lessons, words and fixes are ready (content ${esc(cv)}). It takes one second and your progress is kept.</p>
       <button class="pill" data-ota="restart">UPDATE NOW</button>
       <button class="lnk" data-ota="later">Later</button></div>`;
@@ -105,9 +109,9 @@ const rr=a=>a[Math.floor(Math.random()*a.length)];
 function vQ(w,ty){
   const tag=V[w.c].n,seen=new Set([w.ro,w.w]),pool=shuf(W.filter(x=>x.c===w.c&&x!==w)).filter(x=>{if(seen.has(x.ro)||seen.has(x.w))return false;seen.add(x.ro);seen.add(x.w);return true});
   if(ty==='o'){const ds=[...new Set(shuf(W.filter(x=>x.op&&x.op!==w.op&&x.w!==w.op)).map(x=>x.op))].slice(0,3);
-    return {id:'v:'+w.id+':o',tag,s:`"${w.w}" ka opposite kya hai?`,o:[w.op,...ds],a:0,e:`${w.w} (${w.ro}) ka opposite "${w.op}" hai.`,en:`The opposite of "${w.w}" is "${w.op}". Example: ${w.ex}`}}
-  if(ty==='u')return {id:'v:'+w.id+':u',tag,s:`"${w.ro}" ko English mein kya kehte hain?`,o:[w.w,...pool.slice(0,3).map(x=>x.w)],a:0,e:`"${w.ro}" ko English mein "${w.w}" kehte hain.`,en:`"${w.ro}" in English is "${w.w}". Example: ${w.ex}`};
-  return {id:'v:'+w.id+':m',tag,s:`"${w.w}" ka matlab kya hai?`,o:[w.ro,...pool.slice(0,3).map(x=>x.ro)],a:0,e:`${w.w} ka matlab "${w.ro}" (${w.ur}) hai.`,en:`"${w.w}" means "${w.ro}" in Urdu. Example: ${w.ex}`};
+    return {id:'v:'+w.id+':o',tag,s:LX(`"${w.w}" ka opposite kya hai?`,`What is the opposite of "${w.w}"?`),o:[w.op,...ds],a:0,e:`${w.w} (${w.ro}) ka opposite "${w.op}" hai.`,en:`The opposite of "${w.w}" is "${w.op}". Example: ${w.ex}`}}
+  if(ty==='u')return {id:'v:'+w.id+':u',tag,s:LX(`"${w.ro}" ko English mein kya kehte hain?`,`What is "${w.ro}" in English?`),o:[w.w,...pool.slice(0,3).map(x=>x.w)],a:0,e:`"${w.ro}" ko English mein "${w.w}" kehte hain.`,en:`"${w.ro}" in English is "${w.w}". Example: ${w.ex}`};
+  return {id:'v:'+w.id+':m',tag,s:LX(`"${w.w}" ka matlab kya hai?`,`What does "${w.w}" mean?`),o:[w.ro,...pool.slice(0,3).map(x=>x.ro)],a:0,e:`${w.w} ka matlab "${w.ro}" (${w.ur}) hai.`,en:`"${w.w}" means "${w.ro}" in Urdu. Example: ${w.ex}`};
 }
 const vGen=(ws,n)=>shuf(ws).slice(0,n).map(w=>vQ(w,rr(w.op?['m','u','o']:['m','u'])));
 const byId=id=>{if(id.startsWith('v:')){const[,wid,ty]=id.split(':');const w=WM.get(wid);return w?vQ(w,ty):null}return all.find(x=>x.id===id)};
@@ -125,13 +129,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const blank=(s,fill)=>esc(s).replace('___',fill?'<u>'+esc(fill)+'</u>':'<span class="bl"></span>');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const tenses=T.map((t,i)=>i).filter(i=>T[i].g==='tense');
-const GR={tense:{title:'TENSES',name:'Tenses',ids:tenses,groups:['Present','Past','Future'],unit:'Tense',lead:'Kaunsa tense seekhna hai? Har tense mein pehle samjhein, phir quiz karein.',qlead:'Kis tense ka quiz karna hai? Ya saare tenses mila kar quiz karein.',mix:'tmix'},
-  pos:{title:'PARTS OF SPEECH',name:'Parts of Speech',ids:T.map((t,i)=>i).filter(i=>T[i].g==='pos'),groups:['Naming words','Action & describing words','Joining words'],unit:'Part',lead:'English ke 8 Parts of Speech. Har lafz in mein se kisi ek group mein aata hai. Pehle samjhein, phir quiz karein.',qlead:'Kis part of speech ka quiz karna hai? Ya saare mila kar quiz karein.',mix:'pmix'}};
+const GR={tense:{title:'TENSES',name:'Tenses',ids:tenses,groups:['Present','Past','Future'],unit:'Tense',lead:'Kaunsa tense seekhna hai? Har tense mein pehle samjhein, phir quiz karein.',leadEn:'Which tense do you want to learn? Read each lesson first, then take the quiz.',qlead:'Kis tense ka quiz karna hai? Ya saare tenses mila kar quiz karein.',qleadEn:'Which tense quiz do you want? Or mix all tenses.',mix:'tmix'},
+  pos:{title:'PARTS OF SPEECH',name:'Parts of Speech',ids:T.map((t,i)=>i).filter(i=>T[i].g==='pos'),groups:['Naming words','Action & describing words','Joining words'],unit:'Part',lead:'English ke 8 Parts of Speech. Har lafz in mein se kisi ek group mein aata hai. Pehle samjhein, phir quiz karein.',leadEn:'The 8 parts of speech in English. Every word belongs to one of these groups. Learn first, then take the quiz.',qlead:'Kis part of speech ka quiz karna hai? Ya saare mila kar quiz karein.',qleadEn:'Which part of speech quiz do you want? Or mix them all.',mix:'pmix'}};
 let curG='tense';
 let tab='topic',quiz=null,view='home',cur=null;
 
 function head(title,back,star){
-  if(view!=='quiz')stopTimer();
+  if(view!=='quiz')stopTimer();document.documentElement.classList.remove('showur');
   if(title==='HOME')$('#title').innerHTML='<span class="brand"><img src="'+LOGO+'" alt="" width="34" height="34">Bolo English</span>';else $('#title').textContent=title;
   $('#back').style.visibility=back?'visible':'hidden';
   $('#star').hidden=!star;$('#sp').hidden=star;sndBtn();setNav();
@@ -143,12 +147,12 @@ function home(){
   let body;
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
   if(tab==='topic'){
-    body=`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
+    body=nudge()+`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
       '<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
-      '<button class="pill" data-go="pos">Parts of Speech<span class="sub">Noun, verb, adjective aur 5 aur</span></button>'+
-      others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}<span class="sub">${esc(T[i].u)}</span></button>`).join('');
+      `<button class="pill" data-go="pos">Parts of Speech<span class="sub">${LX('Noun, verb, adjective aur 5 aur','Noun, verb, adjective and 5 more')}</span></button>`+
+      others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}${SOME()?'':`<span class="sub">${esc(T[i].u)}</span>`}</button>`).join('');
   }else if(tab==='quiz'){
-    body=`<p class="lead">Jo seekha hai us ka test dein. Choose a quiz:</p>`+
+    body=`<p class="lead">${LX('Jo seekha hai us ka test dein. Choose a quiz:','Test what you have learned. Choose a quiz:')}</p>`+
       `<button class="pill mix" data-start="mix">MIXED QUIZ<span class="sub">${QL()} random questions from everything</span></button>`+
       `<button class="pill" data-start="vmix">Vocabulary Quiz<span class="sub">${QL()} random words from all categories</span></button>`+
       '<button class="pill" data-go="tquiz">Tenses Quiz<span class="sub">Choose one tense or mix all 12</span></button>'+
@@ -168,11 +172,13 @@ function home(){
   }
   $('#view').innerHTML=tabs+'<main>'+body+'</main>';
 }
-const tBtn=(i,attr)=>`<button class="pill" ${attr}="${i}">${esc(T[i].n)}<span class="sub">${esc(T[i].u)}</span><span class="sub tx">"${esc(T[i].x)}"</span></button>`;
+const tBtn=(i,attr)=>`<button class="pill" ${attr}="${i}">${esc(T[i].n)}${SOME()?`<span class="sub tx">"${esc(T[i].L.ex[0][0])}"</span>`:`<span class="sub">${esc(T[i].u)}</span><span class="sub tx">"${esc(T[i].x)}"</span>`}</button>`;
+function nudge(){if(SOME()||S.cfg.nudged)return '';const avg=S.st.q?S.st.sum/S.st.q:0;if(!(S.lw.length>=300||(S.st.q>=10&&avg>=80)))return '';
+  return `<section class="card nudge"><h3>Ready for less Urdu?</h3><p>You are doing great! Try <b>Some</b> Urdu help: lessons and explanations in English, with Urdu one tap away. You can switch back any time in Settings.</p><div class="two"><button class="pill" data-lvlset="some">TRY IT</button><button class="pill mix" data-nudge="no">NO THANKS</button></div></section>`}
 function groupList(g){
   g=g||'tense';curG=g;const G=GR[g];
   view='group';quiz=null;head(G.title,true,false);
-  let html=`<main><p class="lead">${G.lead}</p>`;
+  let html=`<main><p class="lead">${LX(G.lead,G.leadEn)}</p>`;
   G.groups.forEach(n=>{html+=`<h2 class="grp">${n}</h2>`+G.ids.filter(i=>T[i].grp===n).map(i=>tBtn(i,'data-lesson')).join('')});
   $('#view').innerHTML=html+'</main>';
 }
@@ -180,12 +186,12 @@ function tenseList(){groupList('tense')}
 function tQuiz(g){
   g=g||curG||'tense';curG=g;const G=GR[g];
   view='tquiz';quiz=null;head(G.title+' QUIZ',true,false);
-  let html=`<main><p class="lead">${G.qlead}</p><button class="pill mix" data-start="${G.mix}">ALL ${G.name.toUpperCase()} MIXED<span class="sub">${QL()} random questions from all ${G.ids.length}</span></button>`;
+  let html=`<main><p class="lead">${LX(G.qlead,G.qleadEn)}</p><button class="pill mix" data-start="${G.mix}">ALL ${G.name.toUpperCase()} MIXED<span class="sub">${QL()} random questions from all ${G.ids.length}</span></button>`;
   G.groups.forEach(n=>{html+=`<h2 class="grp">${n}</h2>`+G.ids.filter(i=>T[i].grp===n).map(i=>tBtn(i,'data-start')).join('')});
   $('#view').innerHTML=html+'</main>';
 }
 const learned=id=>S.lw.includes(id);
-const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu?`<span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro">${esc(w.ro)}</p>${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
+const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
 function vocab(){
   view='vocab';quiz=null;head('VOCABULARY',true,false);
   const t=curSet('today'),n=S.lw.length;
@@ -197,7 +203,7 @@ function vocab(){
     <button class="pill mix" data-start="vmix">VOCABULARY QUIZ<span class="sub">${QL()} random words from all categories</span></button>
     ${n?`<button class="pill mix" data-vlearned="all">MY LEARNED WORDS (${n})<span class="sub">Review or quiz yourself</span></button>`:''}
     <h2 class="grp">Categories</h2>`;
-  h+=V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;return `<button class="pill" data-vcat="${ci}">${esc(c.n)}${m===ws.length?' ✓':''}<span class="sub">${esc(c.u)} · ${m} of ${ws.length} learned</span></button>`}).join('');
+  h+=V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;return `<button class="pill" data-vcat="${ci}">${esc(c.n)}${m===ws.length?' ✓':''}<span class="sub">${SOME()?'':esc(c.u)+' · '}${m} of ${ws.length} learned</span></button>`}).join('');
   $('#view').innerHTML=h+'</main>';
 }
 function vSearch(q){
@@ -211,10 +217,10 @@ function vCat(c){
   const isT=c==='today',allW=isT?today():catW(c),left=allW.filter(w=>!learned(w.id)),show=curSet(c),done=allW.length-left.length;
   head(isT?"TODAY'S WORDS":'VOCABULARY',true,false);
   let h=`<main class="lesson"><p class="kick">${isT?'New words every day':`Set of 10 · ${left.length} words left`}</p><h2 class="lt">${isT?"Today's words":esc(V[+c].n)}</h2>
-    <p class="urd">${isT?'Har din naye words':esc(V[+c].u)} · <b>${done} of ${allW.length} learned</b></p><div class="prog cp"><span style="width:${done/allW.length*100}%"></span></div>
-    <p class="hint">Jo word yaad ho jaye, "Mark as learned" dabayein. Woh list se hat jayega aur agla word aa jayega.</p>`;
+    <p class="urd">${isT?LX('Har din naye words','New words every day'):SOME()?'':esc(V[+c].u)+' · '}${isT?' · ':''}<b>${done} of ${allW.length} learned</b></p><div class="prog cp"><span style="width:${done/allW.length*100}%"></span></div>
+    <p class="hint">${LX('Jo word yaad ho jaye, "Mark as learned" dabayein. Woh list se hat jayega aur agla word aa jayega.','When you know a word, tap "Mark as learned". It leaves the list and a new word takes its place.')}${SOME()?' Tap "Show meaning" to see the Urdu meaning.':''}</p>`;
   if(show.length)h+=show.map(wCard).join('');
-  else h+=`<section class="card done"><h3>Shabash! / Well done!</h3><p>${isT?"Aaj ke saare words seekh liye. You learned all of today's words.":'Is category ke saare words seekh liye. You learned every word in this category.'}</p></section>
+  else h+=`<section class="card done"><h3>${LX('Shabash! / Well done!','Well done!')}</h3><p>${isT?LX("Aaj ke saare words seekh liye. You learned all of today's words.","You learned all of today's words."):LX('Is category ke saare words seekh liye. You learned every word in this category.','You learned every word in this category.')}</p></section>
     ${isT?`<button class="pill" data-more="1">${S.cfg.goal} MORE WORDS</button>`:''}`;
   if(done)h+=`<button class="pill mix" data-vlearned="${c}">LEARNED WORDS (${done})<span class="sub">Review or quiz yourself</span></button>`;
   h+=show.length?`<div class="go"><button class="pill" data-start="${isT?'vt':'vc:'+c}">START QUIZ<span class="sub">On these ${show.length} words</span></button></div>`:'';
@@ -225,7 +231,7 @@ function vLearned(c){
   const src=c==='all'?W:c==='today'?today():catW(c),ws=src.filter(w=>learned(w.id));
   head('LEARNED WORDS',true,false);
   let h=`<main class="lesson"><p class="kick">Review</p><h2 class="lt">${c==='all'?'All learned words':c==='today'?"Today's learned words":esc(V[+c].n)}</h2><p class="urd"><b>${ws.length} words learned</b></p>
-    <p class="hint">Agar koi word bhool jayein, "tap to undo" dabayein. Woh wapas seekhne wali list mein chala jayega.</p>`;
+    <p class="hint">${LX('Agar koi word bhool jayein, "tap to undo" dabayein. Woh wapas seekhne wali list mein chala jayega.','If you forget a word, tap "tap to undo". It goes back to the list of words to learn.')}</p>`;
   h+=ws.length?ws.map(wCard).join(''):'<p class="empty">No learned words yet.</p>';
   if(ws.length)h+=`<div class="go"><button class="pill" data-start="vl:${c==='today'?'all':c}">REVIEW QUIZ<span class="sub">${QL()} questions from learned words</span></button></div>`;
   $('#view').innerHTML=h+'</main>';
@@ -245,8 +251,9 @@ function settings(state){
     ${seg('goal','Daily new words',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}
     ${seg('qlen','Quiz length',[[5,'5'],[10,'10'],[20,'20']])}
     ${seg('timer','Time per question',[[0,'Off'],[5,'5s'],[10,'10s'],[15,'15s'],[20,'20s'],[25,'25s'],[30,'30s']])}
-    ${seg('exp','Explanation language',[['both','Urdu + English'],['ur','Roman Urdu'],['en','English']])}
-    ${sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
+    ${seg('lvl','Urdu help',[['full','Full'],['some','Some']])}
+    <p class="segnote">${SOME()?'<b>Some:</b> lessons, hints and explanations in English. Urdu meanings and explanations are one tap away.':'<b>Full:</b> everything explained in Roman Urdu and English, with Urdu meanings. Choose <b>Some</b> when you are ready for more English.'}</p>
+    ${SOME()?'':sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
   <h2 class="sh">Display</h2><section class="card scard">
     ${seg('theme','Theme',[['system','System'],['light','Light'],['dark','Dark']])}
@@ -287,7 +294,7 @@ function fbShow(msg){
   fbOpen=true;let m=document.getElementById('fbm');if(!m){m=document.createElement('div');m.id='fbm';m.className='modal';document.body.appendChild(m)}
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fbt">
     <div class="sh2"><h2 id="fbt">Feedback</h2><button class="ib x" data-fb="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <p class="hint">Kya pasand aaya, kya behtar ho sakta hai, ya koi ghalti mili? Hamein batayein.</p>
+    <p class="hint">${LX('Kya pasand aaya, kya behtar ho sakta hai, ya koi ghalti mili? Hamein batayein.','What do you like, what could be better, or did you find a mistake? Tell us.')}</p>
     <div class="seg" role="radiogroup" aria-label="Feedback type">${['Suggestion','Problem / Bug','Content mistake','Other'].map(t=>`<button role="radio" aria-checked="${t===fbType}" data-fbt="${t}">${t}</button>`).join('')}</div>
     <label class="fl" for="fbx">Your message</label>
     <textarea id="fbx" maxlength="2000" rows="6" placeholder="Yahan likhein... / Write here...">${esc(fbDraft)}</textarea>
@@ -326,13 +333,14 @@ function lesson(i){
   if(t.g)curG=t.g;const G=t.g?GR[t.g]:null;
   head(G?G.title:'LESSON',true,false);
   const pos=G?`${G.unit} ${G.ids.indexOf(i)+1} of ${G.ids.length} · ${t.grp}`:'Lesson';
-  let h=`<main class="lesson"><p class="kick">${pos}</p><h2 class="lt">${esc(t.n)}</h2><p class="urd">Urdu pehchaan: <b>${esc(t.u)}</b></p>`;
-  h+=`<section class="card"><h3>Kab use karte hain?</h3><ul>${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
-  if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v])=>`<div class="frow"><span class="fk">${esc(k)}</span><span class="fv">${esc(v)}</span></div>`).join('')}</section>`;
+  const E=SOME()&&typeof LEN!=='undefined'?LEN[i]:null,ux=x=>E?`<p class="urx">${esc(x)}</p>`:'';
+  let h=`<main class="lesson"><p class="kick">${pos}</p><h2 class="lt">${esc(t.n)}</h2><p class="urd${E?' urx':''}">Urdu pehchaan: <b>${esc(t.u)}</b></p>${E?urBtn():''}`;
+  h+=`<section class="card"><h3>${E?'When to use':'Kab use karte hain?'}</h3><ul>${(E?E.u:L.use).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${E?`<ul class="urx">${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`;
+  if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v],j)=>{const o=E&&E.f&&E.f[j];return `<div class="frow"><span class="fk">${esc(o?o[0]:k)}</span><span class="fv">${esc(o?o[1]:v)}</span></div>`}).join('')}</section>`;
   if(L.w)h+=L.w.map(([w,ur,ro,sy,op,ex])=>`<section class="card word"><div class="wh"><h3>${esc(w)}</h3><span class="ur" lang="ur" dir="rtl">${esc(ur)}</span></div><p class="ro">${esc(ro)}</p><div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(sy)}</span></div><div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(op)}</span></div><p class="wex">${esc(ex)}</p></section>`).join('');
-  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span>${esc(u)}</span></div>`).join('')}</section>`;
-  if(L.note)h+=`<section class="card tip"><h3>Yaad rakhein</h3><p>${esc(L.note)}</p></section>`;
-  if(L.m)h+=`<section class="card mist"><h3>Aam ghalti</h3><p class="wr">Ghalat: ${esc(L.m[0])}</p><p class="rt">Sahi: ${esc(L.m[1])}</p><p>${esc(L.m[2])}</p></section>`;
+  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
+  if(L.note)h+=`<section class="card tip"><h3>${E?'Remember':'Yaad rakhein'}</h3><p>${esc(E&&E.n||L.note)}</p>${E&&E.n?ux(L.note):''}</section>`;
+  if(L.m)h+=`<section class="card mist"><h3>${E?'Common mistake':'Aam ghalti'}</h3><p class="wr">${E?'Wrong':'Ghalat'}: ${esc(L.m[0])}</p><p class="rt">${E?'Right':'Sahi'}: ${esc(L.m[1])}</p><p>${esc(E&&E.m||L.m[2])}</p>${E&&E.m?ux(L.m[2]):''}</section>`;
   h+=`<div class="go"><button class="pill" data-start="${i}">START QUIZ<span class="sub">${t.q.length} questions</span></button></div></main>`;
   $('#view').innerHTML=h;
 }
@@ -386,10 +394,10 @@ function pick(j){
   save();sfx(ok?'ok':'bad');
   const last=quiz.i+1>=quiz.list.length;
   const mine=tout?'':quiz.opts[j].t;
-  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?'Sahi jawab! / Correct!':tout?'Waqt khatam! / Time\'s up!':'Ghalat / Wrong'}</b>
-    ${ok?'':`<p class="ans">${tout?'':`Aap ka jawab / Your answer: <s>${esc(mine)}</s><br>`}Sahi jawab / Correct answer: <strong>${esc(q.o[q.a])}</strong></p>`}
-    ${S.cfg.exp!=='en'||!q.en?`<div class="ln"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>`:''}
-    ${q.en&&S.cfg.exp!=='ur'?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div>`:''}</div>
+  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?LX('Sahi jawab! / Correct!','Correct!'):tout?LX('Waqt khatam! / Time\'s up!','Time\'s up!'):LX('Ghalat / Wrong','Wrong')}</b>
+    ${ok?'':`<p class="ans">${tout?'':`${LX('Aap ka jawab / Your answer','Your answer')}: <s>${esc(mine)}</s><br>`}${LX('Sahi jawab / Correct answer','Correct answer')}: <strong>${esc(q.o[q.a])}</strong></p>`}
+    ${SOME()&&q.en?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div><div class="ln urx"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>${urBtn()}`
+      :`<div class="ln"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>${q.en?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div>`:''}`}</div>
     <button class="pill" id="next">${last?'SEE RESULT':'NEXT'}</button>`;
   $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -401,7 +409,7 @@ function result(){
   head('RESULT',true,false);
   $('#view').innerHTML=`<div class="prog"><span style="width:100%"></span></div><main class="res">
     <div class="ring" style="--p:${p}"><b>${s}/${n}</b></div>
-    <h2>${p>=80?'Shabash! Bohat acha.':p>=50?'Acha hai, thori aur practice karein.':'Koi baat nahi, lesson dobara parhein.'}</h2>
+    <h2>${p>=80?LX('Shabash! Bohat acha.','Excellent work!'):p>=50?LX('Acha hai, thori aur practice karein.','Good, a little more practice.'):LX('Koi baat nahi, lesson dobara parhein.','No problem, read the lesson again.')}</h2>
     <p class="mut">${S.wr.length} question${S.wr.length===1?'':'s'} saved in Wrong for practice.</p>
     <button class="pill" data-start="${k}">TRY AGAIN</button>
     ${isT?`<button class="pill mix" data-lesson="${k}">READ LESSON</button>`:''}
@@ -448,11 +456,15 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.urt){const r=document.documentElement;r.classList.toggle('showur');const on=r.classList.contains('showur');document.querySelectorAll('.urbtn').forEach(x=>x.textContent=on?'Hide Urdu':'Urdu mein samjhein');nav=false}
+  else if(b.dataset.mean){const c=b.closest('.word');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Hide meaning':'Show meaning';nav=false}
+  else if(b.dataset.lvlset){S.cfg.lvl=b.dataset.lvlset;S.cfg.nudged=1;save();applyLvl();sfx('complete');toast('Urdu help: Some ✓ (change it in Settings)');home();nav=false}
+  else if(b.dataset.nudge){S.cfg.nudged=1;save();home();nav=false}
   else if(b.dataset.fb){const f=b.dataset.fb;const x=document.getElementById('fbx');if(x){fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value}
     if(f==='open')fbShow();else if(f==='close')fbClose();else if(f==='send')fbSend();nav=false}
   else if(b.dataset.fbt){const x=document.getElementById('fbx');fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value;fbType=b.dataset.fbt;fbShow();nav=false}
   else if(b.dataset.sw){const k=b.dataset.sw;if(k==='snd'){S.snd=!S.snd;if(S.snd)sfx('ok')}else S.cfg[k]=!S.cfg[k];save();settings();nav=false}
-  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen'||k==='timer')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='vol')sfx('ok');settings();nav=false}
+  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen'||k==='timer')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='lvl')applyLvl();if(k==='vol')sfx('ok');settings();nav=false}
   else if(b.dataset.bw){const id=b.dataset.bw,has=S.bw.includes(id);S.bw=has?S.bw.filter(x=>x!==id):S.bw.concat(id);save();nav=false;
     document.querySelectorAll(`[data-bw="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',!has));toast(has?'Removed from Saved':'Word saved ⭐');if(view==='home'&&tab==='bm')home()}
   else if(b.dataset.reset){const r=b.dataset.reset;if(r==='yes'){S.bw=[];S.bm=[];S.wr=[];S.lw=[];S.td=null;S.st={q:0,sum:0,best:0,days:[]};save();settings('done')}else settings(r==='ask'?'ask':'');nav=false}
@@ -465,7 +477,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value)});
 window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
-applySize();applyTheme();
+applySize();applyTheme();applyLvl();
 home();
 setTimeout(trackStart,1500);
 acctInit();

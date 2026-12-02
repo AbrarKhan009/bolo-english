@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="content-version" content="8">
+<meta name="content-version" content="9">
 <meta name="min-apk" content="14">
 <title>Bolo English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,6 +195,15 @@ body.hasnav main{padding-bottom:96px}body.hasnav .go{bottom:72px}
 .acsw{text-align:center;color:var(--mut);font-size:14px;margin:2px 0 0}
 .fam .ubtn{width:100%;margin:0 0 14px}.fu .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:10px 0 6px;font-size:14px;color:var(--mut)}.fu .fg b{color:var(--ink);font-size:16px}
 .la{margin:6px 0 0;font-size:13.5px;font-weight:700}.la.on{color:var(--ok)}.la.mid{color:#d98a00}.la.off{color:var(--red)}
+[data-lvl=some] .urx{display:none!important}.showur[data-lvl=some] .urx{display:block!important}
+.urbtn,.mbtn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:20px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;min-height:40px;cursor:pointer;margin:4px 0 12px}
+.exp .urbtn{margin:10px 0 2px}
+[data-lvl=some] .word .mean{display:none}[data-lvl=some] .word.open .mean,.showur[data-lvl=some] .word .mean{display:block}
+[data-lvl=some] .word.open span.mean,.showur[data-lvl=some] .word span.mean{display:inline}
+.mbtn{margin:6px 0 8px;padding:6px 14px;min-height:36px}
+.lesson ul.urx,.lesson p.urx{color:var(--mut);font-size:14px;border-left:3px solid var(--line);padding-left:10px;margin-top:8px}
+.segnote{font-size:13px;color:var(--mut);margin:2px 0 12px}
+.nudge{border:2px solid var(--g)}.nudge .two{margin-top:10px}.nudge .pill{margin:0;font-size:16px;padding:14px}
 </style>
 </head>
 <body>
@@ -3383,6 +3392,82 @@ then (next)|is ke baad|اس کے بعد|next||Then, add the salt.
 as a result|nateeje mein|نتیجے میں|therefore||It rained, and as a result the match was cancelled.
 `);
 
+/* English versions of the lesson text, used when "Urdu help" is set to "Some".
+   One entry per lesson in T (same order). u = "when to use" bullets, n = note,
+   m = common-mistake explanation, f = formula rows to replace {row index: [key, value]}. */
+const LEN=[
+{u:['Daily routines and habits: I drink tea every day.','General facts: The sun rises in the east.','Simple "be" sentences also use this tense: I am a student.'],
+ f:{0:['Positive','Subject + verb (1st form) + s/es (with he, she, it)']},
+ n:'Sentences that describe someone or something use am / is / are, not an action verb: I = am, he/she/it = is, we/you/they = are. To show possession, use has / have.',
+ m:'With he, she and it, add s/es to the verb.'},
+{u:['An action happening right now','Something going on these days: I am learning English these days.','A fixed plan for the near future: I am meeting him tomorrow.'],
+ m:'The continuous tense needs am/is/are before the verb-ing.'},
+{u:['An action that has just been completed','Life experience up to now: I have visited Dubai.','A past action whose result is still felt now'],
+ n:'Do not use the Present Perfect with finished times like yesterday or last week. "I saw him yesterday" is correct; "I have seen him yesterday" is wrong.',
+ m:'After has/have, always use the 3rd form of the verb.'},
+{u:['An action that started in the past and is still going on','Used with since (starting point) or for (how long)'],
+ n:'Since = the starting point (since Monday, since 2020). For = the length of time (for 2 hours, for 5 years).',
+ m:'For an action still going on with since/for, use have been + verb-ing.'},
+{u:['An action that happened and finished in the past','Used with words like yesterday, last week, ago','"Was / were" sentences: I was tired. They were happy.'],
+ n:'To describe the past, use was / were: I, he, she, it = was; we, you, they = were.',
+ m:'After "did", always use the 1st form of the verb.'},
+{u:['An action that was in progress at a certain time in the past','One action was going on when another one happened'],
+ m:'Use was with I/he/she/it and were with we/you/they.'},
+{u:['Two past actions: use the Past Perfect for the one that happened first','Often used with before, after, already, when'],
+ m:'After had, use the 3rd form of the verb.'},
+{u:['An action had been going on for some time in the past before another action happened','Used with since / for when talking about the past'],
+ m:'After had been, use verb-ing.'},
+{u:['Actions in the future','Promises, quick decisions or requests: Will you help me?','"Going to": when there is already a plan or clear evidence'],
+ m:'After will, use the 1st form of the verb, without s.'},
+{u:['An action that will be in progress at a certain time in the future','Often used with "this time tomorrow" or "at 8 pm tomorrow"'],
+ m:'After will, use "be" + verb-ing.'},
+{u:['An action that will be finished by a certain time in the future','Often used with "by": by 5 pm, by next year'],
+ m:'After will have, use the 3rd form of the verb.'},
+{u:['An action that will have been going on for some time by a point in the future','Often used with "for": for 8 hours, for 10 years'],
+ n:'This tense is not used much in daily life. Master the other 11 tenses first.',
+ m:'After will have been, use verb-ing.'},
+{u:['"A": before a consonant sound: a book, a car, a university','"An": before a vowel sound (a, e, i, o, u): an apple, an hour','"The": a specific thing that was already mentioned or is the only one: the sun'],
+ f:{2:['The','the sun, the moon, the car (the one I mentioned)']},
+ n:'Look at the sound, not the letter: "hour" starts with h but sounds like "our", so "an hour". "University" starts with u but sounds like "you", so "a university".',
+ m:'Use "an" before a vowel sound.'},
+{u:['In: months, years, cities, or inside something','On: days, dates, or on top of a surface','At: an exact time or a specific place','Since: the starting point. For: the length of time'],
+ m:'Use "at" with an exact time.'},
+{u:['Active: the doer is important: Ali writes a letter.','Passive: the action is important, not the doer: A letter is written by Ali.','The passive always uses a form of "be" + the 3rd form of the verb'],
+ n:'In the passive, the pronoun changes: I → me, he → him, she → her, we → us, they → them.',
+ m:'The passive needs the 3rd form of the verb.'},
+{u:['Direct: someone\'s exact words, inside quotation marks','Indirect: reporting what someone said in your own words','If the reporting verb is "said" (past), the tense moves one step back'],
+ n:'For orders or requests, use "told / asked + person + to + verb".',
+ m:'An indirect question becomes a statement: "do" is removed.'},
+{u:['The name of a person, place, thing or idea: Ali, Karachi, book, love','A proper noun (a specific name) always starts with a capital letter: Pakistan, Ahmed','A common noun (a general name): city, boy, phone'],
+ n:'Countable nouns have a plural (book → books). Uncountable nouns have no plural (water, rice, information).',
+ m:'"Information" is uncountable, so it has no plural.'},
+{u:['Takes the place of a noun so we don\'t repeat the name again and again','Subject pronouns (who does the action): I, you, he, she, it, we, they','Object pronouns (who receives the action): me, you, him, her, it, us, them'],
+ n:'At the start of a sentence (subject) use I, he, she. After the verb (object) use me, him, her.',
+ m:'As the subject, use "I", not "me".'},
+{u:['Shows an action or a state: run, eat, think, is','Every complete sentence has at least one verb','Verbs have 3 forms: go – went – gone'],
+ n:'Regular verbs add -ed in the past (play → played). Irregular verbs must be learned (go → went → gone).',
+ m:'"Go" is irregular; its past form is "went".'},
+{u:['Describes a quality or state of a noun: big, red, happy','Usually comes before the noun (a big house) or after a "be" verb (The house is big)','Changes form to compare: tall – taller – tallest'],
+ n:'In English the adjective comes before the noun: "a beautiful flower", not "a flower beautiful".',
+ m:'Do not use "more" with "taller".'},
+{u:['Tells us more about a verb, an adjective or another adverb','How? slowly, well. When? now, yesterday. Where? here, outside. How often? always, often','Often made from adjective + ly: quick → quickly'],
+ f:{0:['How','slowly, carefully, well'],1:['When','now, today, soon'],2:['Where','here, there, outside']},
+ n:'"Good" is an adjective, "well" is an adverb: "He is a good player. He plays well."',
+ m:'To describe a verb, use the adverb "well".'},
+{u:['Shows how a noun or pronoun is related to another word (place, time, direction)','Place: in, on, under, behind, between, next to','Direction: to, from, into, through'],
+ f:{0:['in','inside: in the box'],1:['on','on top of (touching): on the table'],2:['under','below: under the bed'],3:['between','in the middle of two: between two houses'],4:['behind / in front of','at the back of / facing'],5:['to / from','towards / starting at']},
+ n:'For time, the details of in / on / at are in the "Prepositions" lesson.',
+ m:'When you are upset with a person, say "angry with".'},
+{u:['Joins two words or two sentences','and, but, or, so, because','although, if, when, until'],
+ f:{0:['and','adds information'],1:['but','shows a contrast'],2:['or','gives a choice'],3:['so','shows a result'],4:['because','gives a reason'],5:['although','shows something unexpected']},
+ n:'"Although" and "but" are not used together in one sentence.',
+ m:'Do not use "but" with "although".'},
+{u:['Expresses a sudden feeling (joy, surprise, pain)','Usually at the start of a sentence, with an exclamation mark (!)','Common interjections: Wow! Oh! Ouch! Hurray! Oops! Alas!'],
+ f:{0:['Wow!','surprise or praise'],1:['Ouch!','pain'],2:['Hurray!','joy'],3:['Oops!','a small mistake'],4:['Alas!','sadness'],5:['Hey!','calling someone']},
+ n:'An interjection is usually followed by "!". Avoid them in formal writing such as job emails.',
+ m:'Use an exclamation mark (!) to express feelings.'}
+];
+
 /* Accounts and online progress (Firebase Auth + Firestore over REST, no SDK).
    Sign in with email, username or Google. Progress syncs to users/{uid}.
    Admin emails can open "Learner progress" to see everyone who signed in. */
@@ -3540,13 +3625,17 @@ function acctInit(){
 const LOGO='data:image/png;base64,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';
 const K='eng-a2-proto-v3';
 const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d840854';
-const CONTENT_VER=8,CONTENT_DATE='2 December 2026',WEB_APK='2.4';
+const CONTENT_VER=9,CONTENT_DATE='2 December 2026',WEB_APK='2.4';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
-const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
+const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
 try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
+try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
+const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
+const urBtn=()=>SOME()?`<button class="urbtn" data-urt="1">${document.documentElement.classList.contains('showur')?'Hide Urdu':'Urdu mein samjhein'}</button>`:'';
+function applyLvl(){const r=document.documentElement;r.dataset.lvl=S.cfg.lvl==='some'?'some':'full';r.classList.remove('showur')}
 const QL=()=>+S.cfg.qlen||10;
 const LOWT=()=>+S.cfg.timer<=10?3:5;
 let AC=null,OUT=null,OUTG=null;
@@ -3593,13 +3682,13 @@ function updShow(){
   if(!m){m=document.createElement('div');m.id='updm';m.className='modal center';document.body.appendChild(m)}
   const icon='<div class="uico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>';
   m.innerHTML=apk?`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
-      <h2 id="updt">Update available</h2><p class="ur2">Naya version aa gaya hai. Please app update karein.</p>
+      <h2 id="updt">Update available</h2><p class="ur2 urx">Naya version aa gaya hai. Please app update karein.</p>
       <p>Bolo English <b>${esc(apk.name)}</b> is available${NATIVE&&NATIVE.name?` (you have ${esc(NATIVE.name)})`:''}. ${esc(apk.notes||'')}</p>
       <button class="pill" data-ota="apk" data-url="${esc(apk.url)}">DOWNLOAD UPDATE</button>
       <button class="lnk" data-ota="later">Later</button>
       <p class="tiny">After the download, open the file and tap <b>Update</b>. Your progress is kept.</p></div>`
     :`<div class="udlg" role="alertdialog" aria-modal="true" aria-labelledby="updt">${icon}
-      <h2 id="updt">Update available</h2><p class="ur2">Naya update aa gaya hai. Please update karein.</p>
+      <h2 id="updt">Update available</h2><p class="ur2 urx">Naya update aa gaya hai. Please update karein.</p>
       <p>New lessons, words and fixes are ready (content ${esc(cv)}). It takes one second and your progress is kept.</p>
       <button class="pill" data-ota="restart">UPDATE NOW</button>
       <button class="lnk" data-ota="later">Later</button></div>`;
@@ -3644,9 +3733,9 @@ const rr=a=>a[Math.floor(Math.random()*a.length)];
 function vQ(w,ty){
   const tag=V[w.c].n,seen=new Set([w.ro,w.w]),pool=shuf(W.filter(x=>x.c===w.c&&x!==w)).filter(x=>{if(seen.has(x.ro)||seen.has(x.w))return false;seen.add(x.ro);seen.add(x.w);return true});
   if(ty==='o'){const ds=[...new Set(shuf(W.filter(x=>x.op&&x.op!==w.op&&x.w!==w.op)).map(x=>x.op))].slice(0,3);
-    return {id:'v:'+w.id+':o',tag,s:`"${w.w}" ka opposite kya hai?`,o:[w.op,...ds],a:0,e:`${w.w} (${w.ro}) ka opposite "${w.op}" hai.`,en:`The opposite of "${w.w}" is "${w.op}". Example: ${w.ex}`}}
-  if(ty==='u')return {id:'v:'+w.id+':u',tag,s:`"${w.ro}" ko English mein kya kehte hain?`,o:[w.w,...pool.slice(0,3).map(x=>x.w)],a:0,e:`"${w.ro}" ko English mein "${w.w}" kehte hain.`,en:`"${w.ro}" in English is "${w.w}". Example: ${w.ex}`};
-  return {id:'v:'+w.id+':m',tag,s:`"${w.w}" ka matlab kya hai?`,o:[w.ro,...pool.slice(0,3).map(x=>x.ro)],a:0,e:`${w.w} ka matlab "${w.ro}" (${w.ur}) hai.`,en:`"${w.w}" means "${w.ro}" in Urdu. Example: ${w.ex}`};
+    return {id:'v:'+w.id+':o',tag,s:LX(`"${w.w}" ka opposite kya hai?`,`What is the opposite of "${w.w}"?`),o:[w.op,...ds],a:0,e:`${w.w} (${w.ro}) ka opposite "${w.op}" hai.`,en:`The opposite of "${w.w}" is "${w.op}". Example: ${w.ex}`}}
+  if(ty==='u')return {id:'v:'+w.id+':u',tag,s:LX(`"${w.ro}" ko English mein kya kehte hain?`,`What is "${w.ro}" in English?`),o:[w.w,...pool.slice(0,3).map(x=>x.w)],a:0,e:`"${w.ro}" ko English mein "${w.w}" kehte hain.`,en:`"${w.ro}" in English is "${w.w}". Example: ${w.ex}`};
+  return {id:'v:'+w.id+':m',tag,s:LX(`"${w.w}" ka matlab kya hai?`,`What does "${w.w}" mean?`),o:[w.ro,...pool.slice(0,3).map(x=>x.ro)],a:0,e:`${w.w} ka matlab "${w.ro}" (${w.ur}) hai.`,en:`"${w.w}" means "${w.ro}" in Urdu. Example: ${w.ex}`};
 }
 const vGen=(ws,n)=>shuf(ws).slice(0,n).map(w=>vQ(w,rr(w.op?['m','u','o']:['m','u'])));
 const byId=id=>{if(id.startsWith('v:')){const[,wid,ty]=id.split(':');const w=WM.get(wid);return w?vQ(w,ty):null}return all.find(x=>x.id===id)};
@@ -3664,13 +3753,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const blank=(s,fill)=>esc(s).replace('___',fill?'<u>'+esc(fill)+'</u>':'<span class="bl"></span>');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const tenses=T.map((t,i)=>i).filter(i=>T[i].g==='tense');
-const GR={tense:{title:'TENSES',name:'Tenses',ids:tenses,groups:['Present','Past','Future'],unit:'Tense',lead:'Kaunsa tense seekhna hai? Har tense mein pehle samjhein, phir quiz karein.',qlead:'Kis tense ka quiz karna hai? Ya saare tenses mila kar quiz karein.',mix:'tmix'},
-  pos:{title:'PARTS OF SPEECH',name:'Parts of Speech',ids:T.map((t,i)=>i).filter(i=>T[i].g==='pos'),groups:['Naming words','Action & describing words','Joining words'],unit:'Part',lead:'English ke 8 Parts of Speech. Har lafz in mein se kisi ek group mein aata hai. Pehle samjhein, phir quiz karein.',qlead:'Kis part of speech ka quiz karna hai? Ya saare mila kar quiz karein.',mix:'pmix'}};
+const GR={tense:{title:'TENSES',name:'Tenses',ids:tenses,groups:['Present','Past','Future'],unit:'Tense',lead:'Kaunsa tense seekhna hai? Har tense mein pehle samjhein, phir quiz karein.',leadEn:'Which tense do you want to learn? Read each lesson first, then take the quiz.',qlead:'Kis tense ka quiz karna hai? Ya saare tenses mila kar quiz karein.',qleadEn:'Which tense quiz do you want? Or mix all tenses.',mix:'tmix'},
+  pos:{title:'PARTS OF SPEECH',name:'Parts of Speech',ids:T.map((t,i)=>i).filter(i=>T[i].g==='pos'),groups:['Naming words','Action & describing words','Joining words'],unit:'Part',lead:'English ke 8 Parts of Speech. Har lafz in mein se kisi ek group mein aata hai. Pehle samjhein, phir quiz karein.',leadEn:'The 8 parts of speech in English. Every word belongs to one of these groups. Learn first, then take the quiz.',qlead:'Kis part of speech ka quiz karna hai? Ya saare mila kar quiz karein.',qleadEn:'Which part of speech quiz do you want? Or mix them all.',mix:'pmix'}};
 let curG='tense';
 let tab='topic',quiz=null,view='home',cur=null;
 
 function head(title,back,star){
-  if(view!=='quiz')stopTimer();
+  if(view!=='quiz')stopTimer();document.documentElement.classList.remove('showur');
   if(title==='HOME')$('#title').innerHTML='<span class="brand"><img src="'+LOGO+'" alt="" width="34" height="34">Bolo English</span>';else $('#title').textContent=title;
   $('#back').style.visibility=back?'visible':'hidden';
   $('#star').hidden=!star;$('#sp').hidden=star;sndBtn();setNav();
@@ -3682,12 +3771,12 @@ function home(){
   let body;
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
   if(tab==='topic'){
-    body=`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
+    body=nudge()+`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
       '<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
-      '<button class="pill" data-go="pos">Parts of Speech<span class="sub">Noun, verb, adjective aur 5 aur</span></button>'+
-      others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}<span class="sub">${esc(T[i].u)}</span></button>`).join('');
+      `<button class="pill" data-go="pos">Parts of Speech<span class="sub">${LX('Noun, verb, adjective aur 5 aur','Noun, verb, adjective and 5 more')}</span></button>`+
+      others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}${SOME()?'':`<span class="sub">${esc(T[i].u)}</span>`}</button>`).join('');
   }else if(tab==='quiz'){
-    body=`<p class="lead">Jo seekha hai us ka test dein. Choose a quiz:</p>`+
+    body=`<p class="lead">${LX('Jo seekha hai us ka test dein. Choose a quiz:','Test what you have learned. Choose a quiz:')}</p>`+
       `<button class="pill mix" data-start="mix">MIXED QUIZ<span class="sub">${QL()} random questions from everything</span></button>`+
       `<button class="pill" data-start="vmix">Vocabulary Quiz<span class="sub">${QL()} random words from all categories</span></button>`+
       '<button class="pill" data-go="tquiz">Tenses Quiz<span class="sub">Choose one tense or mix all 12</span></button>'+
@@ -3707,11 +3796,13 @@ function home(){
   }
   $('#view').innerHTML=tabs+'<main>'+body+'</main>';
 }
-const tBtn=(i,attr)=>`<button class="pill" ${attr}="${i}">${esc(T[i].n)}<span class="sub">${esc(T[i].u)}</span><span class="sub tx">"${esc(T[i].x)}"</span></button>`;
+const tBtn=(i,attr)=>`<button class="pill" ${attr}="${i}">${esc(T[i].n)}${SOME()?`<span class="sub tx">"${esc(T[i].L.ex[0][0])}"</span>`:`<span class="sub">${esc(T[i].u)}</span><span class="sub tx">"${esc(T[i].x)}"</span>`}</button>`;
+function nudge(){if(SOME()||S.cfg.nudged)return '';const avg=S.st.q?S.st.sum/S.st.q:0;if(!(S.lw.length>=300||(S.st.q>=10&&avg>=80)))return '';
+  return `<section class="card nudge"><h3>Ready for less Urdu?</h3><p>You are doing great! Try <b>Some</b> Urdu help: lessons and explanations in English, with Urdu one tap away. You can switch back any time in Settings.</p><div class="two"><button class="pill" data-lvlset="some">TRY IT</button><button class="pill mix" data-nudge="no">NO THANKS</button></div></section>`}
 function groupList(g){
   g=g||'tense';curG=g;const G=GR[g];
   view='group';quiz=null;head(G.title,true,false);
-  let html=`<main><p class="lead">${G.lead}</p>`;
+  let html=`<main><p class="lead">${LX(G.lead,G.leadEn)}</p>`;
   G.groups.forEach(n=>{html+=`<h2 class="grp">${n}</h2>`+G.ids.filter(i=>T[i].grp===n).map(i=>tBtn(i,'data-lesson')).join('')});
   $('#view').innerHTML=html+'</main>';
 }
@@ -3719,12 +3810,12 @@ function tenseList(){groupList('tense')}
 function tQuiz(g){
   g=g||curG||'tense';curG=g;const G=GR[g];
   view='tquiz';quiz=null;head(G.title+' QUIZ',true,false);
-  let html=`<main><p class="lead">${G.qlead}</p><button class="pill mix" data-start="${G.mix}">ALL ${G.name.toUpperCase()} MIXED<span class="sub">${QL()} random questions from all ${G.ids.length}</span></button>`;
+  let html=`<main><p class="lead">${LX(G.qlead,G.qleadEn)}</p><button class="pill mix" data-start="${G.mix}">ALL ${G.name.toUpperCase()} MIXED<span class="sub">${QL()} random questions from all ${G.ids.length}</span></button>`;
   G.groups.forEach(n=>{html+=`<h2 class="grp">${n}</h2>`+G.ids.filter(i=>T[i].grp===n).map(i=>tBtn(i,'data-start')).join('')});
   $('#view').innerHTML=html+'</main>';
 }
 const learned=id=>S.lw.includes(id);
-const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu?`<span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro">${esc(w.ro)}</p>${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
+const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
 function vocab(){
   view='vocab';quiz=null;head('VOCABULARY',true,false);
   const t=curSet('today'),n=S.lw.length;
@@ -3736,7 +3827,7 @@ function vocab(){
     <button class="pill mix" data-start="vmix">VOCABULARY QUIZ<span class="sub">${QL()} random words from all categories</span></button>
     ${n?`<button class="pill mix" data-vlearned="all">MY LEARNED WORDS (${n})<span class="sub">Review or quiz yourself</span></button>`:''}
     <h2 class="grp">Categories</h2>`;
-  h+=V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;return `<button class="pill" data-vcat="${ci}">${esc(c.n)}${m===ws.length?' ✓':''}<span class="sub">${esc(c.u)} · ${m} of ${ws.length} learned</span></button>`}).join('');
+  h+=V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;return `<button class="pill" data-vcat="${ci}">${esc(c.n)}${m===ws.length?' ✓':''}<span class="sub">${SOME()?'':esc(c.u)+' · '}${m} of ${ws.length} learned</span></button>`}).join('');
   $('#view').innerHTML=h+'</main>';
 }
 function vSearch(q){
@@ -3750,10 +3841,10 @@ function vCat(c){
   const isT=c==='today',allW=isT?today():catW(c),left=allW.filter(w=>!learned(w.id)),show=curSet(c),done=allW.length-left.length;
   head(isT?"TODAY'S WORDS":'VOCABULARY',true,false);
   let h=`<main class="lesson"><p class="kick">${isT?'New words every day':`Set of 10 · ${left.length} words left`}</p><h2 class="lt">${isT?"Today's words":esc(V[+c].n)}</h2>
-    <p class="urd">${isT?'Har din naye words':esc(V[+c].u)} · <b>${done} of ${allW.length} learned</b></p><div class="prog cp"><span style="width:${done/allW.length*100}%"></span></div>
-    <p class="hint">Jo word yaad ho jaye, "Mark as learned" dabayein. Woh list se hat jayega aur agla word aa jayega.</p>`;
+    <p class="urd">${isT?LX('Har din naye words','New words every day'):SOME()?'':esc(V[+c].u)+' · '}${isT?' · ':''}<b>${done} of ${allW.length} learned</b></p><div class="prog cp"><span style="width:${done/allW.length*100}%"></span></div>
+    <p class="hint">${LX('Jo word yaad ho jaye, "Mark as learned" dabayein. Woh list se hat jayega aur agla word aa jayega.','When you know a word, tap "Mark as learned". It leaves the list and a new word takes its place.')}${SOME()?' Tap "Show meaning" to see the Urdu meaning.':''}</p>`;
   if(show.length)h+=show.map(wCard).join('');
-  else h+=`<section class="card done"><h3>Shabash! / Well done!</h3><p>${isT?"Aaj ke saare words seekh liye. You learned all of today's words.":'Is category ke saare words seekh liye. You learned every word in this category.'}</p></section>
+  else h+=`<section class="card done"><h3>${LX('Shabash! / Well done!','Well done!')}</h3><p>${isT?LX("Aaj ke saare words seekh liye. You learned all of today's words.","You learned all of today's words."):LX('Is category ke saare words seekh liye. You learned every word in this category.','You learned every word in this category.')}</p></section>
     ${isT?`<button class="pill" data-more="1">${S.cfg.goal} MORE WORDS</button>`:''}`;
   if(done)h+=`<button class="pill mix" data-vlearned="${c}">LEARNED WORDS (${done})<span class="sub">Review or quiz yourself</span></button>`;
   h+=show.length?`<div class="go"><button class="pill" data-start="${isT?'vt':'vc:'+c}">START QUIZ<span class="sub">On these ${show.length} words</span></button></div>`:'';
@@ -3764,7 +3855,7 @@ function vLearned(c){
   const src=c==='all'?W:c==='today'?today():catW(c),ws=src.filter(w=>learned(w.id));
   head('LEARNED WORDS',true,false);
   let h=`<main class="lesson"><p class="kick">Review</p><h2 class="lt">${c==='all'?'All learned words':c==='today'?"Today's learned words":esc(V[+c].n)}</h2><p class="urd"><b>${ws.length} words learned</b></p>
-    <p class="hint">Agar koi word bhool jayein, "tap to undo" dabayein. Woh wapas seekhne wali list mein chala jayega.</p>`;
+    <p class="hint">${LX('Agar koi word bhool jayein, "tap to undo" dabayein. Woh wapas seekhne wali list mein chala jayega.','If you forget a word, tap "tap to undo". It goes back to the list of words to learn.')}</p>`;
   h+=ws.length?ws.map(wCard).join(''):'<p class="empty">No learned words yet.</p>';
   if(ws.length)h+=`<div class="go"><button class="pill" data-start="vl:${c==='today'?'all':c}">REVIEW QUIZ<span class="sub">${QL()} questions from learned words</span></button></div>`;
   $('#view').innerHTML=h+'</main>';
@@ -3784,8 +3875,9 @@ function settings(state){
     ${seg('goal','Daily new words',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}
     ${seg('qlen','Quiz length',[[5,'5'],[10,'10'],[20,'20']])}
     ${seg('timer','Time per question',[[0,'Off'],[5,'5s'],[10,'10s'],[15,'15s'],[20,'20s'],[25,'25s'],[30,'30s']])}
-    ${seg('exp','Explanation language',[['both','Urdu + English'],['ur','Roman Urdu'],['en','English']])}
-    ${sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
+    ${seg('lvl','Urdu help',[['full','Full'],['some','Some']])}
+    <p class="segnote">${SOME()?'<b>Some:</b> lessons, hints and explanations in English. Urdu meanings and explanations are one tap away.':'<b>Full:</b> everything explained in Roman Urdu and English, with Urdu meanings. Choose <b>Some</b> when you are ready for more English.'}</p>
+    ${SOME()?'':sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
   <h2 class="sh">Display</h2><section class="card scard">
     ${seg('theme','Theme',[['system','System'],['light','Light'],['dark','Dark']])}
@@ -3826,7 +3918,7 @@ function fbShow(msg){
   fbOpen=true;let m=document.getElementById('fbm');if(!m){m=document.createElement('div');m.id='fbm';m.className='modal';document.body.appendChild(m)}
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fbt">
     <div class="sh2"><h2 id="fbt">Feedback</h2><button class="ib x" data-fb="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <p class="hint">Kya pasand aaya, kya behtar ho sakta hai, ya koi ghalti mili? Hamein batayein.</p>
+    <p class="hint">${LX('Kya pasand aaya, kya behtar ho sakta hai, ya koi ghalti mili? Hamein batayein.','What do you like, what could be better, or did you find a mistake? Tell us.')}</p>
     <div class="seg" role="radiogroup" aria-label="Feedback type">${['Suggestion','Problem / Bug','Content mistake','Other'].map(t=>`<button role="radio" aria-checked="${t===fbType}" data-fbt="${t}">${t}</button>`).join('')}</div>
     <label class="fl" for="fbx">Your message</label>
     <textarea id="fbx" maxlength="2000" rows="6" placeholder="Yahan likhein... / Write here...">${esc(fbDraft)}</textarea>
@@ -3865,13 +3957,14 @@ function lesson(i){
   if(t.g)curG=t.g;const G=t.g?GR[t.g]:null;
   head(G?G.title:'LESSON',true,false);
   const pos=G?`${G.unit} ${G.ids.indexOf(i)+1} of ${G.ids.length} · ${t.grp}`:'Lesson';
-  let h=`<main class="lesson"><p class="kick">${pos}</p><h2 class="lt">${esc(t.n)}</h2><p class="urd">Urdu pehchaan: <b>${esc(t.u)}</b></p>`;
-  h+=`<section class="card"><h3>Kab use karte hain?</h3><ul>${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
-  if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v])=>`<div class="frow"><span class="fk">${esc(k)}</span><span class="fv">${esc(v)}</span></div>`).join('')}</section>`;
+  const E=SOME()&&typeof LEN!=='undefined'?LEN[i]:null,ux=x=>E?`<p class="urx">${esc(x)}</p>`:'';
+  let h=`<main class="lesson"><p class="kick">${pos}</p><h2 class="lt">${esc(t.n)}</h2><p class="urd${E?' urx':''}">Urdu pehchaan: <b>${esc(t.u)}</b></p>${E?urBtn():''}`;
+  h+=`<section class="card"><h3>${E?'When to use':'Kab use karte hain?'}</h3><ul>${(E?E.u:L.use).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${E?`<ul class="urx">${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`;
+  if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v],j)=>{const o=E&&E.f&&E.f[j];return `<div class="frow"><span class="fk">${esc(o?o[0]:k)}</span><span class="fv">${esc(o?o[1]:v)}</span></div>`}).join('')}</section>`;
   if(L.w)h+=L.w.map(([w,ur,ro,sy,op,ex])=>`<section class="card word"><div class="wh"><h3>${esc(w)}</h3><span class="ur" lang="ur" dir="rtl">${esc(ur)}</span></div><p class="ro">${esc(ro)}</p><div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(sy)}</span></div><div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(op)}</span></div><p class="wex">${esc(ex)}</p></section>`).join('');
-  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span>${esc(u)}</span></div>`).join('')}</section>`;
-  if(L.note)h+=`<section class="card tip"><h3>Yaad rakhein</h3><p>${esc(L.note)}</p></section>`;
-  if(L.m)h+=`<section class="card mist"><h3>Aam ghalti</h3><p class="wr">Ghalat: ${esc(L.m[0])}</p><p class="rt">Sahi: ${esc(L.m[1])}</p><p>${esc(L.m[2])}</p></section>`;
+  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
+  if(L.note)h+=`<section class="card tip"><h3>${E?'Remember':'Yaad rakhein'}</h3><p>${esc(E&&E.n||L.note)}</p>${E&&E.n?ux(L.note):''}</section>`;
+  if(L.m)h+=`<section class="card mist"><h3>${E?'Common mistake':'Aam ghalti'}</h3><p class="wr">${E?'Wrong':'Ghalat'}: ${esc(L.m[0])}</p><p class="rt">${E?'Right':'Sahi'}: ${esc(L.m[1])}</p><p>${esc(E&&E.m||L.m[2])}</p>${E&&E.m?ux(L.m[2]):''}</section>`;
   h+=`<div class="go"><button class="pill" data-start="${i}">START QUIZ<span class="sub">${t.q.length} questions</span></button></div></main>`;
   $('#view').innerHTML=h;
 }
@@ -3925,10 +4018,10 @@ function pick(j){
   save();sfx(ok?'ok':'bad');
   const last=quiz.i+1>=quiz.list.length;
   const mine=tout?'':quiz.opts[j].t;
-  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?'Sahi jawab! / Correct!':tout?'Waqt khatam! / Time\'s up!':'Ghalat / Wrong'}</b>
-    ${ok?'':`<p class="ans">${tout?'':`Aap ka jawab / Your answer: <s>${esc(mine)}</s><br>`}Sahi jawab / Correct answer: <strong>${esc(q.o[q.a])}</strong></p>`}
-    ${S.cfg.exp!=='en'||!q.en?`<div class="ln"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>`:''}
-    ${q.en&&S.cfg.exp!=='ur'?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div>`:''}</div>
+  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?LX('Sahi jawab! / Correct!','Correct!'):tout?LX('Waqt khatam! / Time\'s up!','Time\'s up!'):LX('Ghalat / Wrong','Wrong')}</b>
+    ${ok?'':`<p class="ans">${tout?'':`${LX('Aap ka jawab / Your answer','Your answer')}: <s>${esc(mine)}</s><br>`}${LX('Sahi jawab / Correct answer','Correct answer')}: <strong>${esc(q.o[q.a])}</strong></p>`}
+    ${SOME()&&q.en?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div><div class="ln urx"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>${urBtn()}`
+      :`<div class="ln"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>${q.en?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div>`:''}`}</div>
     <button class="pill" id="next">${last?'SEE RESULT':'NEXT'}</button>`;
   $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -3940,7 +4033,7 @@ function result(){
   head('RESULT',true,false);
   $('#view').innerHTML=`<div class="prog"><span style="width:100%"></span></div><main class="res">
     <div class="ring" style="--p:${p}"><b>${s}/${n}</b></div>
-    <h2>${p>=80?'Shabash! Bohat acha.':p>=50?'Acha hai, thori aur practice karein.':'Koi baat nahi, lesson dobara parhein.'}</h2>
+    <h2>${p>=80?LX('Shabash! Bohat acha.','Excellent work!'):p>=50?LX('Acha hai, thori aur practice karein.','Good, a little more practice.'):LX('Koi baat nahi, lesson dobara parhein.','No problem, read the lesson again.')}</h2>
     <p class="mut">${S.wr.length} question${S.wr.length===1?'':'s'} saved in Wrong for practice.</p>
     <button class="pill" data-start="${k}">TRY AGAIN</button>
     ${isT?`<button class="pill mix" data-lesson="${k}">READ LESSON</button>`:''}
@@ -3987,11 +4080,15 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.urt){const r=document.documentElement;r.classList.toggle('showur');const on=r.classList.contains('showur');document.querySelectorAll('.urbtn').forEach(x=>x.textContent=on?'Hide Urdu':'Urdu mein samjhein');nav=false}
+  else if(b.dataset.mean){const c=b.closest('.word');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Hide meaning':'Show meaning';nav=false}
+  else if(b.dataset.lvlset){S.cfg.lvl=b.dataset.lvlset;S.cfg.nudged=1;save();applyLvl();sfx('complete');toast('Urdu help: Some ✓ (change it in Settings)');home();nav=false}
+  else if(b.dataset.nudge){S.cfg.nudged=1;save();home();nav=false}
   else if(b.dataset.fb){const f=b.dataset.fb;const x=document.getElementById('fbx');if(x){fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value}
     if(f==='open')fbShow();else if(f==='close')fbClose();else if(f==='send')fbSend();nav=false}
   else if(b.dataset.fbt){const x=document.getElementById('fbx');fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value;fbType=b.dataset.fbt;fbShow();nav=false}
   else if(b.dataset.sw){const k=b.dataset.sw;if(k==='snd'){S.snd=!S.snd;if(S.snd)sfx('ok')}else S.cfg[k]=!S.cfg[k];save();settings();nav=false}
-  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen'||k==='timer')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='vol')sfx('ok');settings();nav=false}
+  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen'||k==='timer')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='lvl')applyLvl();if(k==='vol')sfx('ok');settings();nav=false}
   else if(b.dataset.bw){const id=b.dataset.bw,has=S.bw.includes(id);S.bw=has?S.bw.filter(x=>x!==id):S.bw.concat(id);save();nav=false;
     document.querySelectorAll(`[data-bw="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',!has));toast(has?'Removed from Saved':'Word saved ⭐');if(view==='home'&&tab==='bm')home()}
   else if(b.dataset.reset){const r=b.dataset.reset;if(r==='yes'){S.bw=[];S.bm=[];S.wr=[];S.lw=[];S.td=null;S.st={q:0,sum:0,best:0,days:[]};save();settings('done')}else settings(r==='ask'?'ask':'');nav=false}
@@ -4004,7 +4101,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value)});
 window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
-applySize();applyTheme();
+applySize();applyTheme();applyLvl();
 home();
 setTimeout(trackStart,1500);
 acctInit();

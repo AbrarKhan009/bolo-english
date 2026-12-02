@@ -34,7 +34,8 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 - **Quizzes with explanations**: every answer explains why it is right or wrong, in Roman Urdu and English. Wrong answers and starred questions are saved for review.
 - **Progress**: words learned, quizzes taken, average score and a daily streak.
 - **Sound and feel**: correct, wrong and lesson-complete sounds synthesised with the Web Audio API (no audio files), confetti and optional vibration.
-- **Settings**: light, dark or system theme, text size, explanation language, quiz length, Urdu script on/off and progress reset.
+- **Urdu help levels**: *Full* (default, everything in Roman Urdu and English) or *Some* (lessons, hints and explanations in English, with Urdu meanings one tap away). Learners who are doing well get a gentle suggestion to try *Some*.
+- **Settings**: light, dark or system theme, text size, Urdu help level, quiz length, Urdu script on/off and progress reset.
 - **Accounts and online progress**: sign in with Google, email or just a username. Progress is saved to Firestore automatically and restored on any phone. The developer sees a *Learner progress* overview of everyone who signed in (users are told this when they sign in).
 - **In-app feedback** that is emailed to the developer.
 - **Works offline** and **updates itself** (see below).
