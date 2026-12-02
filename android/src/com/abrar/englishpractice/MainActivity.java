@@ -2,6 +2,7 @@ package com.abrar.englishpractice;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -25,6 +26,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.SecureRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -38,6 +40,45 @@ import java.util.regex.Pattern;
  * Content is always loaded with the same base URL, so saved progress (localStorage) is kept.
  */
 public class MainActivity extends Activity {
+    // Google sign-in: the browser opens Google's account picker, Google returns to our
+    // GitHub Pages /auth/ page, and that page hands the ID token back via boloenglish://auth
+    static final String G_CLIENT = "147337014640-40ikj8cg2puc440pcs8miaf7m9iudmgo.apps.googleusercontent.com";
+    static final String G_REDIRECT = "https://abrarkhan009.github.io/bolo-english/auth/";
+    private String pendingAuthJs = null;
+    private boolean pageReady = false;
+    private static String rnd() {
+        byte[] b = new byte[24]; new SecureRandom().nextBytes(b);
+        StringBuilder sb = new StringBuilder(); for (byte x : b) sb.append(String.format("%02x", x)); return sb.toString();
+    }
+    private SharedPreferences prefs() { return getSharedPreferences("auth", MODE_PRIVATE); }
+    private void startGoogle() {
+        String state = rnd(), nonce = rnd();
+        prefs().edit().putString("state", state).putLong("at", System.currentTimeMillis()).apply();
+        String url = "https://accounts.google.com/o/oauth2/v2/auth?client_id=" + Uri.encode(G_CLIENT)
+            + "&redirect_uri=" + Uri.encode(G_REDIRECT) + "&response_type=id_token&scope=" + Uri.encode("openid email profile")
+            + "&nonce=" + nonce + "&state=" + state + "&prompt=select_account";
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (Exception e) { sendAuthJs("window.onGoogleError && window.onGoogleError('No browser found')"); }
+    }
+    private void handleAuthIntent(Intent it) {
+        if (it == null || it.getData() == null) return;
+        Uri u = it.getData();
+        if (!"boloenglish".equals(u.getScheme()) || !"auth".equals(u.getHost())) return;
+        it.setData(null);
+        String want = prefs().getString("state", null);
+        long at = prefs().getLong("at", 0);
+        prefs().edit().remove("state").apply();
+        String state = u.getQueryParameter("state"), tok = u.getQueryParameter("id_token"), err = u.getQueryParameter("error");
+        if (want == null || !want.equals(state) || System.currentTimeMillis() - at > 15 * 60 * 1000) {
+            sendAuthJs("window.onGoogleError && window.onGoogleError('Sign-in expired. Please try again.')"); return;
+        }
+        if (tok != null && tok.matches("[A-Za-z0-9._-]{100,6000}")) sendAuthJs("window.onGoogleToken && window.onGoogleToken('" + tok + "')");
+        else sendAuthJs("window.onGoogleError && window.onGoogleError('" + ("access_denied".equals(err) ? "cancel" : "Google did not sign you in") + "')");
+    }
+    private void sendAuthJs(String code) {
+        if (pageReady) js(code); else pendingAuthJs = code;
+    }
+
     static final String SITE = "https://abrarkhan009.github.io/bolo-english/";
     static final String BASE_URL = "file:///android_asset/index.html";
     private static final Pattern P_VER = Pattern.compile("<meta name=\"content-version\" content=\"(\\d+)\"");
@@ -97,6 +138,7 @@ public class MainActivity extends Activity {
         return bundled;
     }
     private void loadContent() {
+        pageReady = false;
         web.loadDataWithBaseURL(BASE_URL, pickContent(), "text/html", "UTF-8", null);
     }
     private void js(final String code) {
@@ -169,6 +211,9 @@ public class MainActivity extends Activity {
             try { return new JSONObject().put("code", myCode()).put("name", myName()).put("content", loadedContent).toString(); }
             catch (Exception e) { return "{}"; }
         }
+        @JavascriptInterface public void googleSignIn() {
+            runOnUiThread(new Runnable() { public void run() { startGoogle(); } });
+        }
         @JavascriptInterface public void checkUpdates() { MainActivity.this.checkUpdates(true); }
         @JavascriptInterface public void reloadApp() {
             runOnUiThread(new Runnable() { public void run() { loadContent(); } });
@@ -203,11 +248,22 @@ public class MainActivity extends Activity {
                 return true;
             }
             @Override
-            public void onPageFinished(WebView view, String url) { pushSystemTheme(); }
+            public void onPageFinished(WebView view, String url) {
+                pushSystemTheme();
+                pageReady = true;
+                if (pendingAuthJs != null) { String c = pendingAuthJs; pendingAuthJs = null; js(c); }
+            }
         });
         setContentView(web);
         loadContent();
+        handleAuthIntent(getIntent());
         checkUpdates(false);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleAuthIntent(intent);
     }
 
     @Override

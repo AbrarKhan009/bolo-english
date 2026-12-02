@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Bolo English · Signing in</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f7f9fb;color:#0b0f1a;text-align:center;padding:24px;box-sizing:border-box}
+  .box{max-width:380px}
+  h1{font-size:22px;margin:0 0 10px}
+  p{color:#5b6475;margin:0 0 22px;line-height:1.5}
+  a.btn{display:block;background:#2f66f6;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:40px}
+  .err{color:#d33}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 id="h">Returning to Bolo English…</h1>
+  <p id="p">If the app does not open by itself, tap the button below.</p>
+  <a class="btn" id="b" href="#">Open Bolo English</a>
+</div>
+<script>
+(function(){
+  var f=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams();
+  var tok=f.get('id_token'),st=f.get('state')||'',er=f.get('error');
+  // Remove the token from the address bar and history right away.
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  if(tok)q.set('id_token',tok);else q.set('error',er||'no_token');
+  q.set('state',st);
+  var url='intent://auth?'+q.toString()+'#Intent;scheme=boloenglish;package=com.abrar.englishpractice;end';
+  var b=document.getElementById('b');b.href=url;
+  if(!tok&&!er){document.getElementById('h').textContent='Nothing to do here';document.getElementById('p').textContent='Open Bolo English and sign in from Settings.';b.style.display='none';return}
+  if(er){document.getElementById('h').textContent='Sign-in cancelled';document.getElementById('p').textContent='Tap below to go back to the app.'}
+  location.href=url;
+})();
+</script>
+</body>
+</html>
