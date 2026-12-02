@@ -57,7 +57,11 @@ public class MainActivity extends Activity {
         String url = "https://accounts.google.com/o/oauth2/v2/auth?client_id=" + Uri.encode(G_CLIENT)
             + "&redirect_uri=" + Uri.encode(G_REDIRECT) + "&response_type=id_token&scope=" + Uri.encode("openid email profile")
             + "&nonce=" + nonce + "&state=" + state + "&prompt=select_account";
-        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        // Open as a Chrome Custom Tab (a sheet on top of the app, not the user's normal Chrome tabs).
+        Bundle ct = new Bundle(); ct.putBinder("android.support.customtabs.extra.SESSION", null); i.putExtras(ct);
+        i.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", Color.parseColor("#2f66f6"));
+        try { startActivity(i); }
         catch (Exception e) { sendAuthJs("window.onGoogleError && window.onGoogleError('No browser found')"); }
     }
     private void handleAuthIntent(Intent it) {
