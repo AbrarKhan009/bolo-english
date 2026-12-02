@@ -4,9 +4,9 @@ const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d8
 const CONTENT_VER=__CONTENT_VER__,CONTENT_DATE='__CONTENT_DATE__',WEB_APK='__APK_NAME__';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
-const SET_DEF={stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
-let S={bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
+const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
+let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
 const QL=()=>+S.cfg.qlen||10;
 let AC=null,OUT=null,OUTG=null;
 function ctx(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
@@ -23,6 +23,8 @@ function sfx(k){
   try{ctx();
     if(k==='ok'){bell(880,0,.35,.5);bell(1318.5,.11,.7,.6);tone(2637,.11,.12,'triangle',.08)}
     else if(k==='bad'){tone(185,0,.2,'square',.32,160,900);tone(123,.17,.5,'square',.36,92,700);tone(62,.17,.5,'sine',.5,46);if(S.cfg.vib)try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+    else if(k==='tick'){tone(1250,0,.035,'square',.07,0,3000)}
+    else if(k==='tick2'){tone(1600,0,.06,'square',.16,0,3500);tone(800,.0,.06,'sine',.12)}
     else if(k==='pop'){tone(520,0,.14,'sine',.6,1500);tone(1560,.05,.08,'triangle',.18)}
     else if(k==='complete'||k==='win'){
       const P=(f,t,d,v)=>{tone(f,t,d,'triangle',v);tone(f*2,t,d*.5,'sine',v*.4);tone(f*4,t,d*.15,'sine',v*.12)};
@@ -108,13 +110,14 @@ let curG='tense';
 let tab='topic',quiz=null,view='home',cur=null;
 
 function head(title,back,star){
+  if(view!=='quiz')stopTimer();
   if(title==='HOME')$('#title').innerHTML='<span class="brand"><img src="'+LOGO+'" alt="" width="34" height="34">Bolo English</span>';else $('#title').textContent=title;
   $('#back').style.visibility=back?'visible':'hidden';
   $('#star').hidden=!star;$('#sp').hidden=star;sndBtn();setNav();
 }
 function home(){
   view='home';quiz=null;head('HOME',false,false);
-  const tabs='<div class="tabs t4" role="tablist">'+[['topic','Learn'],['quiz','Quiz'],['bm','Saved',S.bm.length],['wr','Wrong',S.wr.length]].map(([k,l,n])=>
+  const tabs='<div class="tabs t4" role="tablist">'+[['topic','Learn'],['quiz','Quiz'],['bm','Saved',S.bm.length+S.bw.length],['wr','Wrong',S.wr.length]].map(([k,l,n])=>
     `<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}${n!==undefined?`<small>(${n})</small>`:''}</button>`).join('')+'</div>';
   let body;
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
@@ -130,6 +133,12 @@ function home(){
       '<button class="pill" data-go="tquiz">Tenses Quiz<span class="sub">Choose one tense or mix all 12</span></button>'+
       '<button class="pill" data-go="pquiz">Parts of Speech Quiz<span class="sub">Choose one part or mix all 8</span></button>'+
       others.map(i=>`<button class="pill" data-start="${i}">${esc(T[i].n)} Quiz<span class="sub">${T[i].q.length} questions</span></button>`).join('');
+  }else if(tab==='bm'){
+    const ws=S.bw.map(wById).filter(Boolean),qs=S.bm.map(byId).filter(Boolean);
+    body=(!ws.length&&!qs.length)?'<p class="empty">Nothing saved yet. Tap the ⭐ on any word card, or on a quiz question, to save it here.</p>':
+      (ws.length?`<h2 class="grp">Saved words (${ws.length})</h2><button class="pill mix" data-start="vsw">QUIZ MY SAVED WORDS</button>`+ws.map(wCard).join(''):'')+
+      (qs.length?`<h2 class="grp">Saved questions (${qs.length})</h2><button class="pill mix" data-start="bm">PRACTICE ALL (${qs.length})</button>`+
+        qs.map(q=>`<div class="item"><span class="tag">${esc(q.tag)}</span><p>${blank(q.s,q.o[q.a])}</p>${q.s.includes('___')?'':`<p><u>${esc(q.o[q.a])}</u></p>`}</div>`).join(''):'');
   }else{
     const qs=S[tab].map(byId).filter(Boolean);
     body=qs.length?`<button class="pill mix" data-start="${tab}">PRACTICE ALL (${qs.length})</button>`+
@@ -155,7 +164,7 @@ function tQuiz(g){
   $('#view').innerHTML=html+'</main>';
 }
 const learned=id=>S.lw.includes(id);
-const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3>${S.cfg.urdu?`<span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}</div><p class="ro">${esc(w.ro)}</p>${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
+const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu?`<span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro">${esc(w.ro)}</p>${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
 function vocab(){
   view='vocab';quiz=null;head('VOCABULARY',true,false);
   const t=curSet('today'),n=S.lw.length;
@@ -214,6 +223,7 @@ function settings(state){
   <h2 class="sh">Learning</h2><section class="card scard">
     ${seg('goal','Daily new words',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}
     ${seg('qlen','Quiz length',[[5,'5'],[10,'10'],[20,'20']])}
+    ${seg('timer','Time per question',[[0,'Off'],[30,'30 sec'],[60,'60 sec']])}
     ${seg('exp','Explanation language',[['both','Urdu + English'],['ur','Roman Urdu'],['en','English']])}
     ${sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
@@ -312,6 +322,7 @@ function start(k){
   if(k==='mix')list=shuf(shuf(all).slice(0,Math.max(2,QL()-3)).concat(vGen(W,3)));
   else if(k==='vt'){const s=curSet('today');list=vGen(s.length?s:today(),QL())}
   else if(k==='vmix')list=vGen(W,QL());
+  else if(k==='vsw'){const s=S.bw.map(wById).filter(Boolean);list=vGen(s,QL())}
   else if(k.startsWith('vc:')){const c=k.slice(3),s=curSet(c);list=vGen(s.length>=4?s:catW(c),QL())}
   else if(k.startsWith('vl:')){const c=k.slice(3),s=(c==='all'?W:catW(c)).filter(w=>learned(w.id));list=vGen(s.length?s:W,QL())}
   else if(k==='tmix')list=shuf(all.filter(q=>T[q.t].g==='tense')).slice(0,QL());
@@ -322,28 +333,41 @@ function start(k){
   quiz={k,list,i:0,score:0,from:prev||view};view='quiz';
   showQ();
 }
+let qT=null;
+function stopTimer(){if(qT){clearInterval(qT);qT=null}}
+function drawTimer(){const n=document.getElementById('tmrn'),bar=document.getElementById('tbar'),box=document.getElementById('tmr');if(!n||!quiz)return;
+  n.textContent=quiz.left;bar.style.width=(quiz.left/(+S.cfg.timer)*100)+'%';const low=quiz.left<=5;box.classList.toggle('low',low);bar.parentNode.classList.toggle('low',low)}
+function runTimer(){stopTimer();if(!(+S.cfg.timer)||!quiz||quiz.done)return;
+  qT=setInterval(()=>{if(!quiz||quiz.done||view!=='quiz'){stopTimer();return}
+    quiz.left--;drawTimer();
+    if(quiz.left<=0){stopTimer();pick(-1)}else sfx(quiz.left<=5?'tick2':'tick')},1000)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else if(view==='quiz'&&quiz&&!quiz.done)runTimer()});
+function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(()=>el.className='toast',1600)}
 function showQ(){
   const q=quiz.list[quiz.i];quiz.done=false;
   head('QUIZ',true,true);
   $('#star').setAttribute('aria-pressed',S.bm.includes(q.id));
   quiz.opts=shuf(q.o.map((t,j)=>({t,ok:j===q.a})));
   $('#view').innerHTML=`<div class="prog"><span style="width:${quiz.i/quiz.list.length*100}%"></span></div><main>
-    <p class="count">Question ${quiz.i+1} of ${quiz.list.length}</p>
+    <div class="qhead"><p class="count">Question ${quiz.i+1} of ${quiz.list.length}</p>${+S.cfg.timer?`<div class="tmr" id="tmr" aria-label="Seconds left"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmrn">${S.cfg.timer}</span>s</div>`:''}</div>
+    ${+S.cfg.timer?'<div class="tbarw"><span id="tbar"></span></div>':''}
     <div class="qcard"><span class="tag">${esc(q.tag)}</span><p class="qs">${blank(q.s)}</p></div>
     <div class="opts">${quiz.opts.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o.t)}</button>`).join('')}</div>
     <div id="fb"></div></main>`;
+  quiz.left=+S.cfg.timer||0;if(quiz.left){drawTimer();runTimer()}
 }
 function pick(j){
-  if(quiz.done)return;quiz.done=true;
-  const q=quiz.list[quiz.i],ok=quiz.opts[j].ok;
+  if(quiz.done)return;quiz.done=true;stopTimer();
+  const q=quiz.list[quiz.i],tout=j<0,ok=!tout&&quiz.opts[j].ok;
   document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(quiz.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
   if(ok){quiz.score++;if(quiz.k==='wr')S.wr=S.wr.filter(x=>x!==q.id)}
   else if(!S.wr.includes(q.id))S.wr.push(q.id);
   save();sfx(ok?'ok':'bad');
   const last=quiz.i+1>=quiz.list.length;
-  const mine=quiz.opts[j].t;
-  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?'Sahi jawab! / Correct!':'Ghalat / Wrong'}</b>
-    ${ok?'':`<p class="ans">Aap ka jawab / Your answer: <s>${esc(mine)}</s><br>Sahi jawab / Correct answer: <strong>${esc(q.o[q.a])}</strong></p>`}
+  const mine=tout?'':quiz.opts[j].t;
+  $('#fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?'Sahi jawab! / Correct!':tout?'Waqt khatam! / Time\'s up!':'Ghalat / Wrong'}</b>
+    ${ok?'':`<p class="ans">${tout?'':`Aap ka jawab / Your answer: <s>${esc(mine)}</s><br>`}Sahi jawab / Correct answer: <strong>${esc(q.o[q.a])}</strong></p>`}
     ${S.cfg.exp!=='en'||!q.en?`<div class="ln"><span class="lg">Urdu</span><p>${esc(q.e)}</p></div>`:''}
     ${q.en&&S.cfg.exp!=='ur'?`<div class="ln"><span class="lg">English</span><p>${esc(q.en)}</p></div>`:''}</div>
     <button class="pill" id="next">${last?'SEE RESULT':'NEXT'}</button>`;
@@ -407,12 +431,14 @@ document.addEventListener('click',e=>{
     if(f==='open')fbShow();else if(f==='close')fbClose();else if(f==='send')fbSend();nav=false}
   else if(b.dataset.fbt){const x=document.getElementById('fbx');fbDraft=x.value;fbMail=document.getElementById('fbe').value;fbName=document.getElementById('fbn').value;fbType=b.dataset.fbt;fbShow();nav=false}
   else if(b.dataset.sw){const k=b.dataset.sw;if(k==='snd'){S.snd=!S.snd;if(S.snd)sfx('ok')}else S.cfg[k]=!S.cfg[k];save();settings();nav=false}
-  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='vol')sfx('ok');settings();nav=false}
-  else if(b.dataset.reset){const r=b.dataset.reset;if(r==='yes'){S.bm=[];S.wr=[];S.lw=[];S.td=null;S.st={q:0,sum:0,best:0,days:[]};save();settings('done')}else settings(r==='ask'?'ask':'');nav=false}
+  else if(b.dataset.seg){const k=b.dataset.seg,v=b.dataset.v;S.cfg[k]=(k==='goal'||k==='qlen'||k==='timer')?+v:v;if(k==='goal'&&S.td){S.td=null}save();if(k==='size')applySize();if(k==='theme')applyTheme();if(k==='vol')sfx('ok');settings();nav=false}
+  else if(b.dataset.bw){const id=b.dataset.bw,has=S.bw.includes(id);S.bw=has?S.bw.filter(x=>x!==id):S.bw.concat(id);save();nav=false;
+    document.querySelectorAll(`[data-bw="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',!has));toast(has?'Removed from Saved':'Word saved ⭐');if(view==='home'&&tab==='bm')home()}
+  else if(b.dataset.reset){const r=b.dataset.reset;if(r==='yes'){S.bw=[];S.bm=[];S.wr=[];S.lw=[];S.td=null;S.st={q:0,sum:0,best:0,days:[]};save();settings('done')}else settings(r==='ask'?'ask':'');nav=false}
   else if(b.id==='star'&&quiz){
     const id=quiz.list[quiz.i].id,has=S.bm.includes(id);
     S.bm=has?S.bm.filter(x=>x!==id):S.bm.concat(id);save();
-    b.setAttribute('aria-pressed',!has);nav=false;
+    b.setAttribute('aria-pressed',!has);nav=false;toast(has?'Removed from Saved':'Question saved ⭐');
   }else nav=false;
   if(nav)scrollTo(0,0);
 });

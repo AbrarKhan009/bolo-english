@@ -148,6 +148,21 @@ body.hasnav main{padding-bottom:96px}body.hasnav .go{bottom:72px}
 .obtns{display:flex;gap:6px;flex:none}.obtns button{border:0;border-radius:20px;padding:10px 14px;min-height:40px;font-weight:700;background:#fff;color:#1B2559;cursor:pointer}.obtns .ghost{background:rgba(255,255,255,.18);color:#fff}
 .ubtn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:20px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}
 .otas{margin:0 0 10px;color:var(--mut);font-size:13px;text-align:right}
+
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.qhead .count{margin:0}
+.tmr{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:16px;color:var(--acc);background:var(--soft);border-radius:20px;padding:6px 12px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.tmr svg{width:18px;height:18px}.tmr circle,.tmr path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.tmr.low{background:var(--redbg);color:var(--red);animation:tpulse 1s ease-in-out infinite}
+@keyframes tpulse{50%{transform:scale(1.08)}}
+.tbarw{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:0 0 14px}.tbarw span{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width 1s linear}
+.tbarw.low span{background:var(--red)}
+.whr{display:flex;align-items:center;gap:8px}
+.wstar{width:44px;height:44px;flex:none;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.wstar svg{width:24px;height:24px}.wstar path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.wstar[aria-pressed=true]{color:#F5A524}.wstar[aria-pressed=true] path{fill:#F5A524;stroke:#F5A524}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:60;background:#1B2559;color:#fff;font-weight:700;padding:10px 18px;border-radius:22px;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.tmr.low{animation:none}}
 .srch{display:block;margin-bottom:16px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .srch input{width:100%;font:inherit;font-size:16px;padding:14px 20px;border:1.5px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink)}
 .srch input:focus{outline:3px solid #9db8ff;border-color:var(--g)}
