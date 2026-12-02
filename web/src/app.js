@@ -278,7 +278,6 @@ function settings(state){
     <div class="arow"><span>Contact</span><a href="mailto:engr.abrar096@gmail.com">engr.abrar096@gmail.com</a></div>
     <div class="arow"><span>Developer</span><a href="https://www.linkedin.com/in/abrar-khan-35b456b0" target="_blank" rel="noopener">Muhammad Abrar Khan <svg class="li" viewBox="0 0 24 24" aria-label="LinkedIn"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" /></svg></a></div>
   </section>
-  <p class="note">Bolo English · Urdu bolne walon ke liye English</p>
   </main>`;
   $('#view').innerHTML=h;acStatus();
 }
