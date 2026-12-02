@@ -7,7 +7,9 @@ const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
 try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
+if(+S.cfg.timer>30)S.cfg.timer=30;
 const QL=()=>+S.cfg.qlen||10;
+const LOWT=()=>+S.cfg.timer<=10?3:5;
 let AC=null,OUT=null,OUTG=null;
 function ctx(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   if(!OUT){const c=AC.createDynamicsCompressor();c.threshold.value=-20;c.knee.value=10;c.ratio.value=5;c.attack.value=.002;c.release.value=.25;
@@ -212,7 +214,7 @@ function vLearned(c){
 function settings(state){
   view='settings';quiz=null;head('SETTINGS',true,false);$('#sp').hidden=true;
   const sw=(k,label,sub,on)=>`<div class="srow"><div class="stx"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div><button class="sw" role="switch" aria-checked="${on}" aria-label="${label}" data-sw="${k}"><span></span></button></div>`;
-  const seg=(k,label,opts)=>`<div class="sblock"><b>${label}</b><div class="seg" role="radiogroup" aria-label="${label}">${opts.map(([v,l])=>`<button role="radio" aria-checked="${String(S.cfg[k])===String(v)}" data-seg="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
+  const seg=(k,label,opts)=>`<div class="sblock"><b>${label}</b><div class="seg${opts.length>5?' many':''}" role="radiogroup" aria-label="${label}">${opts.map(([v,l])=>`<button role="radio" aria-checked="${String(S.cfg[k])===String(v)}" data-seg="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
   const avg=S.st.q?Math.round(S.st.sum/S.st.q):0;
   let h=`<main class="settings">
   <h2 class="sh">Sound & feel</h2><section class="card scard">
@@ -223,7 +225,7 @@ function settings(state){
   <h2 class="sh">Learning</h2><section class="card scard">
     ${seg('goal','Daily new words',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}
     ${seg('qlen','Quiz length',[[5,'5'],[10,'10'],[20,'20']])}
-    ${seg('timer','Time per question',[[0,'Off'],[30,'30 sec'],[60,'60 sec']])}
+    ${seg('timer','Time per question',[[0,'Off'],[5,'5s'],[10,'10s'],[15,'15s'],[20,'20s'],[25,'25s'],[30,'30s']])}
     ${seg('exp','Explanation language',[['both','Urdu + English'],['ur','Roman Urdu'],['en','English']])}
     ${sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
@@ -336,11 +338,11 @@ function start(k){
 let qT=null;
 function stopTimer(){if(qT){clearInterval(qT);qT=null}}
 function drawTimer(){const n=document.getElementById('tmrn'),bar=document.getElementById('tbar'),box=document.getElementById('tmr');if(!n||!quiz)return;
-  n.textContent=quiz.left;bar.style.width=(quiz.left/(+S.cfg.timer)*100)+'%';const low=quiz.left<=5;box.classList.toggle('low',low);bar.parentNode.classList.toggle('low',low)}
+  n.textContent=quiz.left;bar.style.width=(quiz.left/(+S.cfg.timer)*100)+'%';const low=quiz.left<=LOWT();box.classList.toggle('low',low);bar.parentNode.classList.toggle('low',low)}
 function runTimer(){stopTimer();if(!(+S.cfg.timer)||!quiz||quiz.done)return;
   qT=setInterval(()=>{if(!quiz||quiz.done||view!=='quiz'){stopTimer();return}
     quiz.left--;drawTimer();
-    if(quiz.left<=0){stopTimer();pick(-1)}else sfx(quiz.left<=5?'tick2':'tick')},1000)}
+    if(quiz.left<=0){stopTimer();pick(-1)}else sfx(quiz.left<=LOWT()?'tick2':'tick')},1000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimer();else if(view==='quiz'&&quiz&&!quiz.done)runTimer()});
 function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}
   el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(()=>el.className='toast',1600)}
