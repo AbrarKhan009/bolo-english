@@ -1,13 +1,13 @@
 {
   "content": {
-    "version": 6,
+    "version": 7,
     "url": "https://abrarkhan009.github.io/bolo-english/app/index.html",
     "minApk": 14
   },
   "apk": {
-    "code": 14,
-    "name": "2.3",
+    "code": 15,
+    "name": "2.4",
     "url": "https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk",
-    "notes": "Automatic updates, Parts of Speech and a new bottom menu."
+    "notes": "Sign in with Google or email to save your progress online."
   }
 }

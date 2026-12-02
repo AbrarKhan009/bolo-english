@@ -35,6 +35,7 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 - **Progress**: words learned, quizzes taken, average score and a daily streak.
 - **Sound and feel**: correct, wrong and lesson-complete sounds synthesised with the Web Audio API (no audio files), confetti and optional vibration.
 - **Settings**: light, dark or system theme, text size, explanation language, quiz length, Urdu script on/off and progress reset.
+- **Accounts and online progress**: sign in with Google, email or just a username. Progress is saved to Firestore automatically and restored on any phone. The developer sees a *Learner progress* overview of everyone who signed in (users are told this when they sign in).
 - **In-app feedback** that is emailed to the developer.
 - **Works offline** and **updates itself** (see below).
 

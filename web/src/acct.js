@@ -1,6 +1,6 @@
 /* Accounts and online progress (Firebase Auth + Firestore over REST, no SDK).
    Sign in with email, username or Google. Progress syncs to users/{uid}.
-   Admin emails can open "Family progress" to see everyone who signed in. */
+   Admin emails can open "Learner progress" to see everyone who signed in. */
 const FBC={key:'AIzaSyA8_Rju9zWBtwl4Z-XHGVQA4YrHfzOiFg8',proj:'bolo-english-2d94e'};
 const ADMINS=['engrabrar1990@gmail.com','engr.abrar096@gmail.com'];
 const AK='bolo-auth',UDOM='@users.boloenglish.app';
@@ -79,9 +79,9 @@ function acCard(){
     <div class="who"><span class="av">${esc(ini)}</span><div><b>${esc(nm)}</b><small>${esc(isUser(AU.email)?'Username: '+shownId(AU.email):AU.email)}</small></div></div>
     <p id="acs" class="acs"></p>
     <p class="tiny">Your progress is shared with the developer (Abrar).</p>
-    ${ADMINS.includes(String(AU.email).toLowerCase())&&!AU.verified?`<div class="confirm"><p><b>Verify your email</b> to open Family progress. Open the link we emailed you, then tap “I have verified”.</p><div class="two"><button class="ubtn" data-acct="verify">Send link again</button><button class="ubtn" data-acct="recheck">I have verified</button></div></div>`:''}
-    ${isAdmin()?`<button class="pill" data-acct="family">FAMILY PROGRESS<span class="sub">See who is learning</span></button>`:''}
-    <div class="two"><button class="ubtn" data-acct="sync">Save now</button><button class="ubtn" data-acct="out">Sign out</button></div></section>`}
+    ${ADMINS.includes(String(AU.email).toLowerCase())&&!AU.verified?`<div class="confirm"><p><b>Verify your email</b> to open Learner progress. Open the link we emailed you, then tap “I have verified”.</p><div class="two"><button class="ubtn" data-acct="verify">Send link again</button><button class="ubtn" data-acct="recheck">I have verified</button></div></div>`:''}
+    ${isAdmin()?`<button class="pill" data-acct="family">LEARNER PROGRESS<span class="sub">See how everyone is doing</span></button>`:''}
+    <button class="ubtn wide" data-acct="out">Sign out</button></section>`}
 
 function acShow(msg,cls){acOpen=true;let m=document.getElementById('acm');if(!m){m=document.createElement('div');m.id='acm';m.className='modal';document.body.appendChild(m)}
   const up=acMode==='up',rs=acMode==='reset';
@@ -120,7 +120,7 @@ window.onGoogleToken=async tok=>{try{toast('Signing in…');
   catch(e){toast(errMsg(e))}};
 window.onGoogleError=m=>{if(m&&m!=='cancel')toast('Google sign-in failed: '+m)};
 
-async function family(refresh){view='family';quiz=null;head('FAMILY PROGRESS',true,false);
+async function family(refresh){view='family';quiz=null;head('LEARNER PROGRESS',true,false);
   const v=$('#view');if(!famData||refresh){v.innerHTML='<main class="fam"><p class="empty">Loading…</p></main>';
     try{famData=await fsList()}catch(e){if(view!=='family')return;v.innerHTML=`<main class="fam"><p class="empty">Could not load. ${esc(e.status===403?'Your account is not allowed to see this.':errMsg(e))}</p><button class="pill mix" data-acct="famre">TRY AGAIN</button></main>`;return}}
   if(view!=='family')return;
