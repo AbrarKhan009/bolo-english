@@ -9,6 +9,9 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import java.util.Locale;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -45,6 +48,32 @@ public class MainActivity extends Activity {
     static final String G_CLIENT = "147337014640-40ikj8cg2puc440pcs8miaf7m9iudmgo.apps.googleusercontent.com";
     static final String G_REDIRECT = "https://abrarkhan009.github.io/bolo-english/auth/";
     private String pendingAuthJs = null;
+    // Text to speech for listening practice and word audio
+    private TextToSpeech tts;
+    private volatile String ttsStatus = "init";
+    private void initTts() {
+        try {
+            tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+                public void onInit(int status) {
+                    if (status != TextToSpeech.SUCCESS || tts == null) { ttsStatus = "error"; return; }
+                    int r = tts.setLanguage(Locale.US);
+                    if (r < 0) r = tts.setLanguage(Locale.UK);
+                    if (r < 0) r = tts.setLanguage(Locale.ENGLISH);
+                    ttsStatus = r < 0 ? "nolang" : "ok";
+                    tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                        public void onStart(String id) {}
+                        public void onDone(String id) { ttsDone(id); }
+                        public void onError(String id) { ttsDone(id); }
+                    });
+                }
+            });
+        } catch (Exception e) { ttsStatus = "error"; }
+    }
+    private void ttsDone(final String id) {
+        runOnUiThread(new Runnable() { public void run() {
+            if (id != null && id.matches("[A-Za-z0-9_]{1,40}")) js("window.ttsDone && window.ttsDone('" + id + "')");
+        }});
+    }
     private boolean pageReady = false;
     private static String rnd() {
         byte[] b = new byte[24]; new SecureRandom().nextBytes(b);
@@ -215,6 +244,22 @@ public class MainActivity extends Activity {
             try { return new JSONObject().put("code", myCode()).put("name", myName()).put("content", loadedContent).toString(); }
             catch (Exception e) { return "{}"; }
         }
+        @JavascriptInterface public String ttsState() { return ttsStatus; }
+        @JavascriptInterface public void speak(String text, float rate, float pitch, String id) {
+            if (tts == null || !"ok".equals(ttsStatus) || text == null) { ttsDone(id); return; }
+            try {
+                tts.setSpeechRate(Math.max(0.4f, Math.min(1.5f, rate)));
+                tts.setPitch(Math.max(0.5f, Math.min(1.6f, pitch)));
+                tts.speak(text.length() > 600 ? text.substring(0, 600) : text, TextToSpeech.QUEUE_FLUSH, null, id);
+            } catch (Exception e) { ttsDone(id); }
+        }
+        @JavascriptInterface public void stopSpeak() { try { if (tts != null) tts.stop(); } catch (Exception e) {} }
+        @JavascriptInterface public void openTtsSettings() {
+            runOnUiThread(new Runnable() { public void run() {
+                try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
+                catch (Exception e) { try { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception e2) {} }
+            }});
+        }
         @JavascriptInterface public void googleSignIn() {
             runOnUiThread(new Runnable() { public void run() { startGoogle(); } });
         }
@@ -259,9 +304,22 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
+        initTts();
         loadContent();
         handleAuthIntent(getIntent());
         checkUpdates(false);
+    }
+
+    @Override
+    protected void onDestroy() {
+        try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) {}
+        super.onDestroy();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        try { if (tts != null) tts.stop(); } catch (Exception e) {}
     }
 
     @Override

@@ -10,7 +10,7 @@ rel = json.load(open(os.path.join(ROOT, 'release.json')))
 src = os.path.join(ROOT, 'web', 'src')
 order = ['data.js', 'pos.js', 'vocab.js', 'vocab2.js', 'xdef.js']
 order += sorted((os.path.basename(f) for f in glob.glob(os.path.join(src, 'vb*.js'))), key=lambda f: int(re.findall(r'\d+', f)[0]))
-order += ['en.js', 'acct.js', 'app.js']
+order += ['en.js', 'pro.js', 'acct.js', 'proapp.js', 'app.js']
 js = '\n'.join(open(os.path.join(src, f), encoding='utf-8').read() for f in order)
 tpl = open(os.path.join(ROOT, 'web', 'template.html'), encoding='utf-8').read()
 html = tpl.replace('/*__SCRIPTS__*/', js)

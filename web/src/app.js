@@ -5,8 +5,8 @@ const CONTENT_VER=__CONTENT_VER__,CONTENT_DATE='__CONTENT_DATE__',WEB_APK='__APK
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
-let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
+let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{}}}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
 try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
 const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
@@ -135,7 +135,7 @@ let curG='tense';
 let tab='topic',quiz=null,view='home',cur=null;
 
 function head(title,back,star){
-  if(view!=='quiz')stopTimer();document.documentElement.classList.remove('showur');
+  if(view!=='quiz')stopTimer();if(view!=='pq'&&typeof stopSay==='function')stopSay();document.documentElement.classList.remove('showur');
   if(title==='HOME')$('#title').innerHTML='<span class="brand"><img src="'+LOGO+'" alt="" width="34" height="34">Bolo English</span>';else $('#title').textContent=title;
   $('#back').style.visibility=back?'visible':'hidden';
   $('#star').hidden=!star;$('#sp').hidden=star;sndBtn();setNav();
@@ -148,7 +148,7 @@ function home(){
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
   if(tab==='topic'){
     body=nudge()+`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
-      '<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
+      `<button class="pill pro" data-pro="home">English Pro<span class="sub">English only · level test, weekly challenge, listening${S.pro&&S.pro.lvl?' · your level: '+S.pro.lvl:''}</span></button>`+'<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
       `<button class="pill" data-go="pos">Parts of Speech<span class="sub">${LX('Noun, verb, adjective aur 5 aur','Noun, verb, adjective and 5 more')}</span></button>`+
       others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}${SOME()?'':`<span class="sub">${esc(T[i].u)}</span>`}</button>`).join('');
   }else if(tab==='quiz'){
@@ -191,7 +191,7 @@ function tQuiz(g){
   $('#view').innerHTML=html+'</main>';
 }
 const learned=id=>S.lw.includes(id);
-const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
+const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}${spk(w.w+'. '+w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
 function vocab(){
   view='vocab';quiz=null;head('VOCABULARY',true,false);
   const t=curSet('today'),n=S.lw.length;
@@ -338,7 +338,7 @@ function lesson(i){
   h+=`<section class="card"><h3>${E?'When to use':'Kab use karte hain?'}</h3><ul>${(E?E.u:L.use).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${E?`<ul class="urx">${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`;
   if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v],j)=>{const o=E&&E.f&&E.f[j];return `<div class="frow"><span class="fk">${esc(o?o[0]:k)}</span><span class="fv">${esc(o?o[1]:v)}</span></div>`}).join('')}</section>`;
   if(L.w)h+=L.w.map(([w,ur,ro,sy,op,ex])=>`<section class="card word"><div class="wh"><h3>${esc(w)}</h3><span class="ur" lang="ur" dir="rtl">${esc(ur)}</span></div><p class="ro">${esc(ro)}</p><div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(sy)}</span></div><div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(op)}</span></div><p class="wex">${esc(ex)}</p></section>`).join('');
-  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
+  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)} ${spk(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
   if(L.note)h+=`<section class="card tip"><h3>${E?'Remember':'Yaad rakhein'}</h3><p>${esc(E&&E.n||L.note)}</p>${E&&E.n?ux(L.note):''}</section>`;
   if(L.m)h+=`<section class="card mist"><h3>${E?'Common mistake':'Aam ghalti'}</h3><p class="wr">${E?'Wrong':'Ghalat'}: ${esc(L.m[0])}</p><p class="rt">${E?'Right':'Sahi'}: ${esc(L.m[1])}</p><p>${esc(E&&E.m||L.m[2])}</p>${E&&E.m?ux(L.m[2]):''}</section>`;
   h+=`<div class="go"><button class="pill" data-start="${i}">START QUIZ<span class="sub">${t.q.length} questions</span></button></div></main>`;
@@ -416,6 +416,7 @@ function result(){
     <button class="pill mix" id="home">BACK TO HOME</button></main>`;
 }
 function back(){
+  if(['pro','pq','pres','plb'].includes(view)){proBack();return}
   if((view==='quiz'||view==='result')&&quiz&&quiz.from==='tquiz')tQuiz(curG);
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='home'){home()}
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='vcat')vCat(curCat);
@@ -456,6 +457,12 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.pro){proClick(b);nav=false}
+  else if(b.dataset.plv){S.cfg.plv=b.dataset.plv;save();proHome();nav=false}
+  else if(b.dataset.po!=null&&view==='pq'){const j=+b.dataset.po;pqAnswer(pq.opts[j].ok,{j});nav=false}
+  else if(b.dataset.chip!=null){fillTap(+b.dataset.chip);nav=false}
+  else if(b.dataset.bl!=null){blankTap(+b.dataset.bl);nav=false}
+  else if(b.dataset.say!=null){say([{t:b.dataset.say}]);nav=false}
   else if(b.dataset.urt){const r=document.documentElement;r.classList.toggle('showur');const on=r.classList.contains('showur');document.querySelectorAll('.urbtn').forEach(x=>x.textContent=on?'Hide Urdu':'Urdu mein samjhein');nav=false}
   else if(b.dataset.mean){const c=b.closest('.word');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Hide meaning':'Show meaning';nav=false}
   else if(b.dataset.lvlset){S.cfg.lvl=b.dataset.lvlset;S.cfg.nudged=1;save();applyLvl();sfx('complete');toast('Urdu help: Some ✓ (change it in Settings)');home();nav=false}
