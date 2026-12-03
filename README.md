@@ -6,103 +6,153 @@
 
 <p align="center">
   <b>English seekhein, apni zubaan mein.</b><br>
-  A free Android app that teaches English to Urdu and Roman Urdu speakers.
+  A free, offline Android app that teaches English to Urdu and Roman Urdu speakers — every rule, example and mistake explained in Roman Urdu and English.
 </p>
 
 <p align="center">
-  <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><b>Download APK</b></a> ·
-  <a href="https://abrarkhan009.github.io/bolo-english/">Project page</a> ·
-  <a href="https://abrarkhan009.github.io/bolo-english/app/">Try in browser</a>
+  <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-1F7A4D?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://abrarkhan009.github.io/bolo-english/app/"><img alt="Try in browser" src="https://img.shields.io/badge/Try%20it-in%20your%20browser-F2B705?style=for-the-badge"></a>
+  <a href="https://abrarkhan009.github.io/bolo-english/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-2.4-6B7280?style=for-the-badge">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="200" alt="Home screen">
-  <img src="docs/screenshots/lesson.png" width="200" alt="Tense lesson">
-  <img src="docs/screenshots/quiz.png" width="200" alt="Quiz with explanation">
+  <img src="docs/screenshots/home.png" width="200" alt="Home screen">&nbsp;
+  <img src="docs/screenshots/lesson.png" width="200" alt="Tense lesson">&nbsp;
+  <img src="docs/screenshots/quiz.png" width="200" alt="Quiz with explanation">&nbsp;
   <img src="docs/screenshots/dark.png" width="200" alt="Dark mode">
 </p>
 
-## Why
+---
+
+## 💡 Why
 
 Millions of Urdu speakers know some English but struggle with grammar rules, word meanings and the confidence to speak. Most learning apps explain everything in English only. **Bolo English** explains every rule, example and mistake in **Roman Urdu and English**, and links grammar to patterns learners already know from Urdu (for example *"ta hai, raha hai, chuka hai"* for the present tenses).
 
-## Features
+## ✨ Features
 
-- **3,010 vocabulary words** in 38 categories: Urdu script, Roman Urdu, synonyms, opposites and an example sentence for each. Learned words disappear and new ones take their place; a daily goal of 5 to 20 new words.
-- **12 tenses** with "when to use", formulas (positive, negative, question), Roman Urdu examples, common mistakes and a quiz for each.
-- **8 parts of speech** (noun to interjection), plus articles, prepositions, active/passive voice and direct/indirect speech.
-- **Quizzes with explanations**: every answer explains why it is right or wrong, in Roman Urdu and English. Wrong answers and starred questions are saved for review.
-- **Progress**: words learned, quizzes taken, average score and a daily streak.
-- **Sound and feel**: correct, wrong and lesson-complete sounds synthesised with the Web Audio API (no audio files), confetti and optional vibration.
-- **Urdu help levels**: *Full* (default, everything in Roman Urdu and English) or *Some* (lessons, hints and explanations in English, with Urdu meanings one tap away). Learners who are doing well get a gentle suggestion to try *Some*.
-- **Settings**: light, dark or system theme, text size, Urdu help level, quiz length, Urdu script on/off and progress reset.
-- **Accounts and online progress**: sign in with Google, email or just a username. Progress is saved to Firestore automatically and restored on any phone. The developer sees a *Learner progress* overview of everyone who signed in (users are told this when they sign in).
-- **In-app feedback** that is emailed to the developer.
-- **Works offline** and **updates itself** (see below).
+| | |
+|---|---|
+| 📚 **3,010 words** | 38 categories with Urdu script, Roman Urdu, synonyms, opposites and an example sentence; learned words disappear, daily goal of 5–20 new words |
+| ⏱ **12 tenses** | "When to use", formulas (positive, negative, question), Roman Urdu examples, common mistakes and a quiz for each |
+| 🧩 **Grammar** | 8 parts of speech, plus articles, prepositions, active/passive voice and direct/indirect speech |
+| ✅ **Quizzes that teach** | Every answer explains why it is right or wrong, in Roman Urdu and English; wrong and starred questions are saved for review |
+| 📈 **Progress** | Words learned, quizzes taken, average score and a daily streak |
+| 🔊 **Sound & feel** | Correct, wrong and lesson-complete sounds made with the Web Audio API (no audio files), confetti and optional vibration |
+| 🗣 **Urdu help levels** | *Full* (everything in Roman Urdu and English) or *Some* (English first, Urdu one tap away) — good learners get a gentle nudge to try *Some* |
+| ⚙️ **Settings** | Light, dark or system theme, text size, Urdu help level, quiz length, Urdu script on/off, progress reset |
+| ☁️ **Accounts & online progress** | Sign in with Google, email or a username — progress saves online automatically and comes back on any phone |
+| ✉️ **In-app feedback** | Feedback is emailed straight to the developer |
+| 📴 **Offline & self-updating** | Works without internet; new lessons arrive over the air from GitHub Pages — no Play Store needed |
 
-## Over-the-air updates
+## 🔄 How updates work
 
-The app does not need the Play Store to stay up to date.
-
-```
- App starts ──► GET docs/version.json (GitHub Pages)
-                 │
-                 ├─ newer content? ──► download docs/app/index.html
-                 │                      validate (version tag, size, </html>)
-                 │                      save to private storage ──► "Restart" banner
-                 │
-                 └─ newer APK? ───────► "New version available" banner
-                                        └─► docs/download/BoloEnglish.apk
+```mermaid
+flowchart LR
+    A[App starts] --> B{Fetch version.json<br/>GitHub Pages}
+    B -->|content.version newer<br/>and minApk ≤ installed| C[Download app/index.html]
+    C --> D{Valid?<br/>version tag · size · &lt;/html&gt;}
+    D -->|yes| E[Save to private storage]
+    E --> F[Banner: Restart to update]
+    D -->|no| G[Keep bundled content]
+    B -->|apk.code newer| H[Banner: New version → Download APK]
+    B -->|offline / error| G
 ```
 
 - Lessons, words, design and bug fixes ship as **content updates** that apply without reinstalling.
-- Content is always loaded with the same base URL, so **saved progress is kept** across updates.
-- Each content build declares the minimum APK it needs (`min-apk`), so an old APK never loads content it cannot run.
+- Content always loads from the same base URL, so **saved progress is kept** across updates.
+- Each content build declares the minimum APK it needs (`minApk`), so an old APK never loads content it cannot run.
 - If the download fails or is invalid, the app keeps using the copy bundled in the APK.
 
-## How it's built
+## ☁️ Accounts and online progress
 
-| Part | Tech |
+- **Firebase Auth + Firestore over REST** straight from the WebView — no Firebase SDK, no Gradle.
+- Sign in with **Google** (Chrome Custom Tab → `docs/auth/` page → `boloenglish://auth` back into the app), **email**, or a **username** (stored as a hidden `name@users.boloenglish.app` address).
+- Progress is saved **automatically** a few seconds after each change and restored on a new phone.
+- One document per learner at `users/{uid}`. Security rules: learners can only read and write their own document; the developer's verified emails can read all of them.
+- A **Learner progress** page (developer only) shows everyone who signed in — learners are told this when they sign in.
+
+```mermaid
+flowchart LR
+    A[App] -- email / username --> B[Firebase Auth REST]
+    A -- Google --> C[Custom Tab: Google sign-in] --> D[GitHub Pages /auth] -- boloenglish://auth --> A
+    A -- id_token --> B
+    B -- ID token --> A
+    A -- auto-save / restore --> E[(Firestore users/uid)]
+    F[Developer: Learner progress] -- verified admin email --> E
+```
+
+## 🛠 Tech stack
+
+| Layer | Technology |
 |---|---|
-| App UI | Single-page app in plain HTML, CSS and JavaScript (no framework) |
-| Android shell | Java `WebView` activity with a small JavaScript bridge (theme, updates, links) |
-| Build | `aapt`, `javac`, `d8/dx`, `zipalign`, `apksigner`: no Gradle needed |
-| Updates | GitHub Pages (`docs/`) for content, `version.json` and the APK download |
-| Feedback | Web3Forms API |
-| Icon | Adaptive icon (separate background and foreground layers) |
+| App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) |
+| Android | **Java WebView** shell with a small JS bridge (theme, updates, links, Google sign-in) |
+| Build | `aapt`, `javac`, `d8/dx`, `zipalign`, `apksigner` — **no Gradle** |
+| Target | `minSdk 21` (Android 5.0) · `targetSdk 34` · adaptive launcher icon |
+| Sound | **Web Audio API** — sounds generated live |
+| Hosting | **GitHub Pages** (`docs/`) for the project page, web version, APK and `version.json` |
+| Accounts | **Firebase Auth + Firestore** via REST (`identitytoolkit`, `securetoken`, `firestore.googleapis.com`) |
+| Feedback | **Web3Forms** API |
+| Analytics | **GoatCounter** — anonymous and cookie-free |
+
+## 📁 Project structure
 
 ```
 bolo-english/
 ├── web/
 │   ├── template.html        # page shell, styles
-│   └── src/                 # lessons, quizzes, 3,000 words, app logic
+│   └── src/
+│       ├── app.js           # navigation, quiz engine, settings, sounds, OTA hooks
+│       ├── acct.js          # accounts, online progress, learner page (Firebase REST)
+│       ├── en.js, pos.js    # tenses and parts of speech
+│       └── vocab*.js, vb*.js# 3,000+ words
 ├── android/
 │   ├── AndroidManifest.xml
 │   ├── res/                 # adaptive icon, strings
 │   ├── src/.../MainActivity.java
 │   └── build.sh             # build + sign the APK
-├── docs/                    # GitHub Pages site
+├── docs/                    # GitHub Pages
 │   ├── index.html           # project page
 │   ├── app/index.html       # latest app content (OTA)
+│   ├── auth/                # Google sign-in redirect page
 │   ├── download/            # latest APK
+│   ├── screenshots/
 │   └── version.json         # what installed apps check
 ├── scripts/build_web.py     # assembles web/src into the app
 └── release.json             # version numbers for the next release
 ```
 
-## Releasing an update
+## 🚀 How to release
 
-1. Make changes in `web/src/` (or `android/` for native changes).
-2. In `release.json`, increase `content.version`. If you changed anything in `android/`, also increase `apk.code`, `apk.name` and set `content.minApk` to the new `apk.code`.
-3. Run `python3 scripts/build_web.py`.
-4. For a new APK: `KEYSTORE=... KEY_ALIAS=... KEY_PASS=... ./android/build.sh`, then copy `dist/BoloEnglish.apk` to `docs/download/BoloEnglish.apk`.
-5. Commit and push. GitHub Pages publishes `docs/`, and installed apps pick up the update on their next launch.
+```bash
+# 1. Edit web/src/ (or android/ for native changes)
 
-The signing key is **not** stored in this repository. Keep it safe: every future APK must be signed with the same key.
+# 2. In release.json: bump content.version
+#    Native change? also bump apk.code + apk.name and set content.minApk = apk.code
 
-## Author
+# 3. Build the app content
+python3 scripts/build_web.py
 
-**Muhammad Abrar Khan**, MSc Embedded Systems (TU Chemnitz)
-[LinkedIn](https://www.linkedin.com/in/abrar-khan-35b456b0) · [GitHub](https://github.com/AbrarKhan009)
+# 4. New APK only
+KEYSTORE=... KEY_ALIAS=... KEY_PASS=... ./android/build.sh
+cp dist/BoloEnglish.apk docs/download/BoloEnglish.apk
 
-Feedback and suggestions are welcome through the app (Settings → Feedback) or GitHub issues.
+# 5. Commit and push — GitHub Pages publishes docs/, phones update on next launch
+```
+
+> The signing key is **never** stored in this repository. Every future APK must be signed with the same key.
+
+## 👤 Author
+
+**Muhammad Abrar Khan** — MSc Embedded Systems, TU Chemnitz
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-abrar--khan-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abrar-khan-35b456b0)
+[![GitHub](https://img.shields.io/badge/GitHub-AbrarKhan009-181717?logo=github)](https://github.com/AbrarKhan009)
+[![Email](https://img.shields.io/badge/Email-engr.abrar096%40gmail.com-EA4335?logo=gmail&logoColor=white)](mailto:engr.abrar096@gmail.com)
+
+Also by me: **[Deutsch Daily](https://github.com/AbrarKhan009/deutsch-daily)** — learn German from A1 to B1 · **[Habit Tracker](https://github.com/AbrarKhan009/Habit-Tracker)** — namaz, qaza and daily habits.
+
+---
+
+<sub>Feedback and suggestions are welcome through the app (Settings → Feedback) or GitHub issues.</sub>
