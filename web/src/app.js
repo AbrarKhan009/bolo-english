@@ -91,7 +91,7 @@ function trackStart(){
 }
 function setNav(){
   const n=document.getElementById('bnav');if(!n)return;
-  const hide=view==='quiz'||view==='result';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
+  const hide=view==='quiz'||view==='result'||view==='pq'||view==='pres';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
   const act=view==='home'?(tab==='quiz'?'quiz':'home'):view==='tquiz'?'quiz':(view==='vocab'||view==='vcat'||view==='vlearn')?'words':(view==='group'&&curG==='tense')||(view==='lesson'&&T[cur]&&T[cur].g==='tense')?'tenses':(view==='settings'||view==='family')?'settings':'home';
   n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===act?'page':'false'));
 }
@@ -433,7 +433,7 @@ function back(){
   else home();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button,[data-bl]');if(!b)return;
   let nav=true;
   if(b.dataset.tab){tab=b.dataset.tab;home()}
   else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='pos'?groupList('pos'):groupList('tense')}

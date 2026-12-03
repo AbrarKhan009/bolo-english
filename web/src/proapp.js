@@ -82,7 +82,7 @@ function pqShow(){view='pq';stopSay();const q=pq.list[pq.i],n=pq.list.length;
 function playQ(){const q=pq.list[pq.i];if(ttsSeq){stopSay();return}
   say(q.t==='listen'?scriptLines(q.sc):[{t:q.s}],pq.slow,()=>{if(pq&&!pq.heard){pq.heard=true;pq.t0=Date.now()}})}
 function fillDraw(){const q=pq.list[pq.i],parts=q.s.split('___');let k=0;
-  $('#pqs').innerHTML=parts.map((p,i)=>esc(p)+(i<parts.length-1?(()=>{const j=k++,f=pq.fill[j];return `<button class="bl${f!=null?' on':''}${j===pq.fill.filter(x=>x!=null).length&&f==null?' cur':''}" data-bl="${j}">${f!=null?esc(pq.chips[f].t):'&nbsp;'}</button>`})():'')).join('');
+  $('#pqs').innerHTML=parts.map((p,i)=>esc(p)+(i<parts.length-1?(()=>{const j=k++,f=pq.fill[j];return `<span role="button" tabindex="0" class="bl${f!=null?' on':''}${j===pq.fill.filter(x=>x!=null).length&&f==null?' cur':''}" data-bl="${j}">${f!=null?esc(pq.chips[f].t):'&nbsp;'.repeat(10)}</span>`})():'')).join('');
   $('#chips').innerHTML=pq.chips.map((c,j)=>`<button class="chip" data-chip="${j}"${c.used||pq.done?' disabled':''}>${c.used?'&nbsp;':esc(c.t)}</button>`).join('')}
 function fillTap(j){if(pq.done)return;const q=pq.list[pq.i];const slot=[...Array(q.a.length).keys()].find(i=>pq.fill[i]==null);if(slot==null)return;
   pq.fill[slot]=j;pq.chips[j].used=true;sfx('pop');fillDraw();
