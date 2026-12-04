@@ -9,6 +9,12 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.content.pm.PackageManager;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
@@ -53,6 +59,49 @@ public class MainActivity extends Activity {
     static final String G_REDIRECT = "https://abrarkhan009.github.io/bolo-english/auth/";
     private String pendingAuthJs = null;
     // Text to speech for listening practice and word audio
+    // Speech recognition for speaking practice
+    private SpeechRecognizer recognizer;
+    private static final int REQ_MIC = 7, REQ_NOTIF = 8;
+    private void speechErr(String code) { js("window.onSpeechErr && window.onSpeechErr(" + JSONObject.quote(code) + ")"); }
+    private void startListening() {
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission("android.permission.RECORD_AUDIO") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, REQ_MIC); return;
+        }
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) { speechErr("unavailable"); return; }
+        try {
+            if (recognizer != null) recognizer.destroy();
+            recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+            recognizer.setRecognitionListener(new RecognitionListener() {
+                public void onReadyForSpeech(Bundle b) {}
+                public void onBeginningOfSpeech() {}
+                public void onRmsChanged(float v) {}
+                public void onBufferReceived(byte[] b) {}
+                public void onEndOfSpeech() {}
+                public void onError(int error) { speechErr(String.valueOf(error)); }
+                public void onResults(Bundle r) {
+                    java.util.ArrayList<String> list = r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    JSONArray arr = new JSONArray();
+                    if (list != null) for (String x : list) arr.put(x);
+                    js("window.onSpeech && window.onSpeech(" + JSONObject.quote(arr.toString()) + ")");
+                }
+                public void onPartialResults(Bundle b) {}
+                public void onEvent(int t, Bundle b) {}
+            });
+            Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US");
+            i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+            recognizer.startListening(i);
+        } catch (Exception e) { speechErr("unavailable"); }
+    }
+    private int pendingRemH = -2;
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+        if (code == REQ_MIC) { if (ok) startListening(); else speechErr("perm"); }
+        if (code == REQ_NOTIF && pendingRemH >= -1) { ReminderReceiver.schedule(this, pendingRemH, 0); pendingRemH = -2;
+            if (!ok) js("window.toast && toast('Please allow notifications for Bolo English in phone settings.')"); }
+    }
     private TextToSpeech tts;
     private volatile String ttsStatus = "init";
     private Voice vWoman, vMan, vDefault;
@@ -286,6 +335,17 @@ public class MainActivity extends Activity {
             catch (Exception e) { return "{}"; }
         }
         @JavascriptInterface public String ttsState() { return ttsStatus; }
+        @JavascriptInterface public void listen() {
+            runOnUiThread(new Runnable() { public void run() { startListening(); } });
+        }
+        @JavascriptInterface public void setReminder(final int hour, final int minute) {
+            runOnUiThread(new Runnable() { public void run() {
+                if (hour >= 0 && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                    pendingRemH = hour; requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIF); return;
+                }
+                ReminderReceiver.schedule(MainActivity.this, hour, minute);
+            }});
+        }
         @JavascriptInterface public void speak(String text, float rate, float pitch, String id) {
             if (tts == null || !"ok".equals(ttsStatus) || text == null) { ttsDone(id); return; }
             try {
@@ -372,6 +432,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception e) {}
+        try { if (recognizer != null) recognizer.destroy(); } catch (Exception e) {}
         super.onDestroy();
     }
 

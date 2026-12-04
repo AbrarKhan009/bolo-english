@@ -42,8 +42,8 @@ async function fsList(){const out=[];let pt='';
     (j.documents||[]).forEach(d=>out.push(undoc(d)));pt=j.nextPageToken||''}while(pt);return out}
 
 function snap(){return{name:AU.name||'',email:AU.email||'',words:S.lw.length,quizzes:S.st.q,avg:S.st.q?Math.round(S.st.sum/S.st.q):0,best:S.st.best,
-  streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
-  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{},ld:S.ld||{}})}}
+  streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',xp:(S.xp||{}).t||0,saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
+  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{},ld:S.ld||{},srs:S.srs||{},xp:S.xp||{},sitd:S.sitd||{},stod:S.stod||{},spk:S.spk||{}})}}
 function syncSoon(ms){if(!AU)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms==null?4000:ms)}
 async function syncNow(){syncT=null;if(!AU||syncing)return false;syncing=true;let ok=false;
   try{await fsPut(AU.uid,snap());AU.synced=Date.now();auSave();ok=true}catch(e){}finally{syncing=false}acStatus();return ok}
@@ -51,6 +51,10 @@ function mergeCloud(c){if(!c||!c.data)return;let d;try{d=JSON.parse(c.data)}catc
   const u=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]));
   S.lw=u(S.lw,d.lw);S.bw=u(S.bw,d.bw);S.bm=u(S.bm,d.bm);S.wr=u(S.wr,d.wr);
   if(d.st){const days=u(S.st.days,d.st.days).sort((a,b)=>a-b).slice(-400);if((+d.st.q||0)>S.st.q)S.st=Object.assign({q:0,sum:0,best:0},d.st);S.st.days=days}
+  if(d.srs){S.srs=S.srs||{};for(const k in d.srs)if(!S.srs[k]||d.srs[k][0]>S.srs[k][0])S.srs[k]=d.srs[k]}
+  if(d.xp&&(d.xp.t||0)>((S.xp||{}).t||0))S.xp=d.xp;
+  ['sitd','stod'].forEach(n=>{if(d[n]){S[n]=S[n]||{};for(const k in d[n])S[n][k]=Math.max(S[n][k]||0,d[n][k])}});
+  if(d.spk&&(!S.spk||d.spk.n>S.spk.n))S.spk=d.spk;
   if(d.ld){S.ld=S.ld||{};for(const k in d.ld)S.ld[k]=Math.max(S.ld[k]||0,d.ld[k])}
   if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk;if(d.pro.seen){p.seen=p.seen||{};for(const k in d.pro.seen)p.seen[k]=Math.max(p.seen[k]||0,d.pro.seen[k])}if(d.pro.wr)p.wr=Array.from(new Set([...(p.wr||[]),...d.pro.wr])).slice(0,300)}
   if(!AU.name&&c.name)AU.name=c.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}auSave()}
@@ -132,7 +136,7 @@ async function family(refresh){view='family';quiz=null;head('LEARNER PROGRESS',t
     <button class="ubtn" data-acct="famre">Refresh</button>`;
   h+=us.length?us.map(u=>{const gap=Date.now()-Date.parse(u.last||0),cls=gap<2*day?'on':gap<5*day?'mid':'off';
     return `<section class="card fu"><div class="who"><span class="av">${esc(((u.name||shownId(u.email)).trim()[0]||'?').toUpperCase())}</span><div><b>${esc(u.name||shownId(u.email)||'No name')}</b><small>${esc(isUser(u.email)?'Username: '+shownId(u.email):u.email||'')}</small></div></div>
-      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span>${u.level?`<span>Level <b>${esc(u.level)}</b></span>`:''}</div>
+      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span>${u.level?`<span>Level <b>${esc(u.level)}</b></span>`:''}${u.xp?`<span><b>${u.xp}</b> XP</span>`:''}</div>
       <p class="la ${cls}">Last active: ${u.last?esc(ago(u.last)):'-'} · ${u.days||0} days learned in total</p></section>`}).join(''):'<p class="empty">Nobody has signed in yet.</p>';
   v.innerHTML=h+'<p class="note">Only people who signed in are listed.</p></main>'}
 

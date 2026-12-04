@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="content-version" content="13">
+<meta name="content-version" content="14">
 <meta name="min-apk" content="14">
 <title>Bolo English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -258,6 +258,22 @@ body.hasnav main{padding-bottom:96px}body.hasnav .go{bottom:72px}
 .edc ol{margin:0;padding-left:22px}.edc li{margin:6px 0;line-height:1.45}.edc li i{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
 .edsy{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chipx{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:4px 12px;font:inherit;font-size:13.5px;min-height:34px;cursor:pointer}
 .edsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mission{padding:16px 18px}.mission .mhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.mission .mhd b{font-size:18px}.xpb{font-size:13px;font-weight:700;color:#d98a00}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:9px 0;text-align:left;border-top:1px solid var(--line);cursor:pointer}.mrow:disabled{cursor:default;opacity:1}
+.mck{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}.mrow.ok .mck{background:var(--ok);border-color:var(--ok)}.mrow.ok .ml{text-decoration:line-through;color:var(--mut)}
+.ml{flex:1;font-size:15.5px}.mv{font-size:14px;font-weight:700;color:var(--mut)}.mdone{margin:8px 0 0;font-weight:700;color:var(--ok)}
+.hcard.due .hico{background:#fff3cd}.hcard.due small b{color:#d98a00}
+.rvc{text-align:center;padding:30px 18px;min-height:170px}.rvc h2{font-size:30px;margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:6px}.rvc .ro{font-size:20px;font-weight:700;margin:6px 0}.rvc .ur{font-size:24px;margin:4px 0}
+.two .pill.okb,.two .pill.badb{flex:1;margin:0}
+.dlg .dl{display:flex;align-items:flex-start;gap:10px;margin:10px 0}.dl b{flex:0 0 28px;font-size:22px}.dl span{flex:1;padding:10px 14px;border-radius:16px;background:var(--bg);line-height:1.45}.dl.W span{background:rgba(236,72,153,.10)}.dl.M span{background:rgba(37,99,235,.10)}.dl .spk{flex:0 0 auto}
+.kp{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.kp:first-child{border-top:0}.kp>div{flex:1}.kp b{display:block;font-size:16px}.kp small{color:var(--mut);font-size:14px}
+.story p{font-size:18px;line-height:1.75;margin:0 0 14px}.tw{cursor:pointer;border-radius:4px}.tw.on{background:#fff3cd;color:#000}
+.twpop{position:fixed;left:12px;right:12px;bottom:84px;z-index:60}.twin{background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:40vh;overflow:auto}.twh{display:flex;justify-content:space-between;align-items:center}.twh b{font-size:20px}.twin p{margin:6px 0}.twin i{color:var(--acc);font-style:normal;font-weight:700;margin-right:4px}
+.spkc{display:flex;align-items:center;gap:10px}.spks{flex:1;font-size:22px;line-height:1.5;margin:0}.sg{color:var(--ok);font-weight:700}.sb{color:var(--red);text-decoration:underline}
+.spkr{text-align:center;font-weight:700;margin:6px 0}.spkr.g{color:var(--ok)}.spkr.r{color:#d98a00}
+.mic{display:grid;place-items:center;width:84px;height:84px;margin:18px auto 6px;border-radius:50%;border:0;background:var(--g);box-shadow:0 8px 24px rgba(37,99,235,.35);cursor:pointer}.mic svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.mic.on{background:var(--red);animation:mp 1.2s ease-in-out infinite}
+@keyframes mp{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 16px rgba(220,38,38,0)}}
+.plvseg.s4{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
@@ -3941,8 +3957,8 @@ async function fsList(){const out=[];let pt='';
     (j.documents||[]).forEach(d=>out.push(undoc(d)));pt=j.nextPageToken||''}while(pt);return out}
 
 function snap(){return{name:AU.name||'',email:AU.email||'',words:S.lw.length,quizzes:S.st.q,avg:S.st.q?Math.round(S.st.sum/S.st.q):0,best:S.st.best,
-  streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
-  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{},ld:S.ld||{}})}}
+  streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',xp:(S.xp||{}).t||0,saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
+  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{},ld:S.ld||{},srs:S.srs||{},xp:S.xp||{},sitd:S.sitd||{},stod:S.stod||{},spk:S.spk||{}})}}
 function syncSoon(ms){if(!AU)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms==null?4000:ms)}
 async function syncNow(){syncT=null;if(!AU||syncing)return false;syncing=true;let ok=false;
   try{await fsPut(AU.uid,snap());AU.synced=Date.now();auSave();ok=true}catch(e){}finally{syncing=false}acStatus();return ok}
@@ -3950,6 +3966,10 @@ function mergeCloud(c){if(!c||!c.data)return;let d;try{d=JSON.parse(c.data)}catc
   const u=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]));
   S.lw=u(S.lw,d.lw);S.bw=u(S.bw,d.bw);S.bm=u(S.bm,d.bm);S.wr=u(S.wr,d.wr);
   if(d.st){const days=u(S.st.days,d.st.days).sort((a,b)=>a-b).slice(-400);if((+d.st.q||0)>S.st.q)S.st=Object.assign({q:0,sum:0,best:0},d.st);S.st.days=days}
+  if(d.srs){S.srs=S.srs||{};for(const k in d.srs)if(!S.srs[k]||d.srs[k][0]>S.srs[k][0])S.srs[k]=d.srs[k]}
+  if(d.xp&&(d.xp.t||0)>((S.xp||{}).t||0))S.xp=d.xp;
+  ['sitd','stod'].forEach(n=>{if(d[n]){S[n]=S[n]||{};for(const k in d[n])S[n][k]=Math.max(S[n][k]||0,d[n][k])}});
+  if(d.spk&&(!S.spk||d.spk.n>S.spk.n))S.spk=d.spk;
   if(d.ld){S.ld=S.ld||{};for(const k in d.ld)S.ld[k]=Math.max(S.ld[k]||0,d.ld[k])}
   if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk;if(d.pro.seen){p.seen=p.seen||{};for(const k in d.pro.seen)p.seen[k]=Math.max(p.seen[k]||0,d.pro.seen[k])}if(d.pro.wr)p.wr=Array.from(new Set([...(p.wr||[]),...d.pro.wr])).slice(0,300)}
   if(!AU.name&&c.name)AU.name=c.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}auSave()}
@@ -4031,7 +4051,7 @@ async function family(refresh){view='family';quiz=null;head('LEARNER PROGRESS',t
     <button class="ubtn" data-acct="famre">Refresh</button>`;
   h+=us.length?us.map(u=>{const gap=Date.now()-Date.parse(u.last||0),cls=gap<2*day?'on':gap<5*day?'mid':'off';
     return `<section class="card fu"><div class="who"><span class="av">${esc(((u.name||shownId(u.email)).trim()[0]||'?').toUpperCase())}</span><div><b>${esc(u.name||shownId(u.email)||'No name')}</b><small>${esc(isUser(u.email)?'Username: '+shownId(u.email):u.email||'')}</small></div></div>
-      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span>${u.level?`<span>Level <b>${esc(u.level)}</b></span>`:''}</div>
+      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span>${u.level?`<span>Level <b>${esc(u.level)}</b></span>`:''}${u.xp?`<span><b>${u.xp}</b> XP</span>`:''}</div>
       <p class="la ${cls}">Last active: ${u.last?esc(ago(u.last)):'-'} · ${u.days||0} days learned in total</p></section>`}).join(''):'<p class="empty">Nobody has signed in yet.</p>';
   v.innerHTML=h+'<p class="note">Only people who signed in are listed.</p></main>'}
 
@@ -4166,7 +4186,7 @@ function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].us
 
 function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
-  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  pq.res.push({l:q.l,t:q.t,ok});if(ok&&typeof addXP==='function')addXP(5);{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
   if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
   if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
@@ -4246,13 +4266,264 @@ function proClick(b){const a=b.dataset.pro;
   else if(a==='lb')proLb();
   else if(a==='mlist'){proMist();scrollTo(0,0)}
   else if(a==='mist')proStart('mist');
-  else if(a==='play')playQ();
-  else if(a==='slow'){pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
+  else if(a==='play'){if(view==='sit')sitPlay();else playQ()}
+  else if(a==='slow'){if(view==='sit'){sitSlow=!sitSlow;b.setAttribute('aria-pressed',sitSlow);stopSay();sitPlay();return}pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
   else if(a==='idk'){const q=pq.list[pq.i];pqAnswer(false,q.t==='dict'?{typed:''}:null)}
   else if(a==='dcheck')dictCheck();
   else if(a==='next')pqNext();
   else if(a==='ttsset'){try{window.AndroidApp.openTtsSettings()}catch(e){}}}
 function proBack(){if(view==='pq'&&pq&&pq.kind==='mist'){proMist();return true}if(view==='pq'||view==='pres'||view==='plb'||view==='pmis'){proHome();return true}if(view==='pro'){home();return true}return false}
+
+/* Real-life situations and graded reading stories.
+   SIT: {t:title, i:icon, l:level, d:[[speaker W/M, line]], p:[[phrase, roman urdu]], q:[[question,[correct,wrong,wrong]]]}
+   STO: {t:title, l:level, x:text (paragraphs split by \n), ru:roman urdu summary, q:[[question,[correct,wrong,wrong]]]} */
+const SIT=[
+{t:'Job interview',i:'💼',l:'B1',d:[
+['W','Good morning, please have a seat. Could you tell me a little about yourself?'],
+['M','Good morning. My name is Ahmed. I studied computer science and I have three years of experience in IT support.'],
+['W','Why do you want to work for our company?'],
+['M','I have read a lot about your projects, and I would like to grow in a team that uses modern technology.'],
+['W','What is your biggest strength?'],
+['M','I am good at solving problems under pressure, and I stay calm when customers are stressed.'],
+['W','Thank you. Do you have any questions for us?'],
+['M','Yes. What does a typical day look like in this role?']],
+p:[['Could you tell me a little about yourself?','Kya aap apne baare mein thora bata sakte hain?'],['I have three years of experience in…','Mujhe … mein teen saal ka tajurba hai.'],['I would like to grow in a team that…','Main aisi team mein aage barhna chahta hoon jo…'],['I am good at solving problems under pressure.','Main dabao mein masle hal karne mein acha hoon.'],['What does a typical day look like in this role?','Is role mein aam din kaisa hota hai?']],
+q:[['How much experience does Ahmed have?',['Three years','Five years','No experience']],['What is his biggest strength?',['Solving problems under pressure','Speaking many languages','Working alone']],['What does Ahmed ask at the end?',['What a typical day looks like','How much the salary is','When he can start']]]},
+{t:'At the doctor',i:'🩺',l:'A2',d:[
+['W','Hello, what seems to be the problem?'],
+['M','I have had a sore throat and a high temperature since Monday.'],
+['W','Do you have a cough as well?'],
+['M','Yes, a little, especially at night.'],
+['W','Let me check. It looks like a throat infection. I will give you some medicine. Take one tablet three times a day after meals.'],
+['M','For how many days?'],
+['W','For five days. Drink plenty of water and get some rest. If you don\'t feel better, come back next week.']],
+p:[['What seems to be the problem?','Kya masla hai? / Kya takleef hai?'],['I have had a sore throat since Monday.','Somwar se mera gala kharab hai.'],['Take one tablet three times a day after meals.','Khane ke baad din mein teen dafa ek goli lein.'],['Get some rest.','Aaraam karein.'],['If you don\'t feel better, come back next week.','Agar behtar mehsoos na ho to agle hafte dobara aayein.']],
+q:[['Since when has he been ill?',['Since Monday','Since yesterday','For two weeks']],['How often should he take the tablet?',['Three times a day','Once a day','Twice a week']],['What should he do if he doesn\'t feel better?',['Come back next week','Go to hospital today','Stop the medicine']]]},
+{t:'At the bank',i:'🏦',l:'B1',d:[
+['M','Good afternoon. How can I help you?'],
+['W','Hi, I would like to open a current account.'],
+['M','Certainly. Do you have your ID card and proof of address with you?'],
+['W','Yes, here is my ID card and a recent electricity bill.'],
+['M','Thank you. Would you also like a debit card and online banking?'],
+['W','Yes, please. Is there a monthly fee?'],
+['M','There is no fee if you keep a minimum balance of ten thousand rupees.'],
+['W','That\'s fine. How long will it take to get the card?'],
+['M','It will arrive by post within seven working days.']],
+p:[['I would like to open an account.','Main ek account khulwana chahti hoon.'],['Do you have proof of address?','Kya aap ke paas pate ka saboot hai?'],['Is there a monthly fee?','Kya koi mahana fees hai?'],['minimum balance','kam se kam raqam jo account mein rakhni ho'],['It will arrive within seven working days.','Yeh saat kaam ke dinon mein pohanch jayega.']],
+q:[['What does the woman want?',['To open a current account','To take a loan','To change money']],['When is there no monthly fee?',['If she keeps a minimum balance','If she uses online banking','Only for students']],['How will the card arrive?',['By post','At the branch the next day','By email']]]},
+{t:'At the airport',i:'✈️',l:'A2',d:[
+['W','Good evening. Can I see your passport and ticket, please?'],
+['M','Here you are.'],
+['W','Thank you. Do you have any bags to check in?'],
+['M','Yes, just this one suitcase.'],
+['W','Please put it on the scale. It is twenty-two kilos, so that\'s fine. Would you like a window or an aisle seat?'],
+['M','A window seat, please.'],
+['W','Here is your boarding pass. Boarding starts at nine fifteen from gate B twelve. Have a nice flight.']],
+p:[['Can I see your passport, please?','Kya main aap ka passport dekh sakti hoon?'],['Do you have any bags to check in?','Kya aap ke paas jama karwane wala saamaan hai?'],['a window seat / an aisle seat','khirki wali seat / raste wali seat'],['boarding pass','jahaaz mein sawaar hone ka card'],['Boarding starts at 9:15 from gate B12.','Sawaari 9:15 par gate B12 se shuru hogi.']],
+q:[['How heavy is the suitcase?',['22 kilos','12 kilos','30 kilos']],['Which seat does he want?',['A window seat','An aisle seat','Any seat']],['Which gate is his flight?',['B12','B15','A9']]]},
+{t:'Phone call to an office',i:'📞',l:'B1',d:[
+['W','Good morning, Green Solutions, Sara speaking. How may I help you?'],
+['M','Hello, this is Bilal Ahmed. I\'m calling about my order from last week. It hasn\'t arrived yet.'],
+['W','I\'m sorry to hear that. Could you give me your order number, please?'],
+['M','Yes, it\'s four seven two nine.'],
+['W','Thank you. I can see it was delayed at the warehouse. It will be delivered tomorrow before noon.'],
+['M','Great. Could you send me a confirmation by email?'],
+['W','Of course. Is there anything else I can help you with?'],
+['M','No, that\'s all. Thank you for your help.']],
+p:[['How may I help you?','Main aap ki kya madad kar sakti hoon?'],['I\'m calling about…','Main … ke baare mein call kar raha hoon.'],['Could you give me your order number?','Kya aap apna order number bata sakte hain?'],['Could you send me a confirmation by email?','Kya aap mujhe email par tasdeeq bhej sakti hain?'],['Is there anything else I can help you with?','Kya main aap ki kisi aur cheez mein madad kar sakti hoon?']],
+q:[['Why is Bilal calling?',['His order has not arrived','He wants a job','He wants to cancel an order']],['When will the order be delivered?',['Tomorrow before noon','Next week','Today in the evening']],['What does Bilal ask for?',['A confirmation by email','A refund','The manager\'s number']]]},
+{t:'Returning something in a shop',i:'🛍️',l:'B1',d:[
+['W','Hi, can I help you?'],
+['M','Yes, I bought this shirt on Saturday, but it\'s too small. Can I exchange it?'],
+['W','Sure. Do you have the receipt?'],
+['M','Yes, here it is.'],
+['W','We have it in medium and large. Would you like to try one on?'],
+['M','Yes, I\'ll try the large one.'],
+['M','It fits perfectly. I\'ll take it.'],
+['W','Great. There\'s no extra charge because the price is the same.']],
+p:[['Can I exchange it?','Kya main ise badal sakta hoon?'],['It\'s too small.','Yeh bohat chhota hai.'],['Do you have the receipt?','Kya aap ke paas raseed hai?'],['Would you like to try it on?','Kya aap ise pehen kar dekhna chahenge?'],['It fits perfectly.','Yeh bilkul theek aata hai.']],
+q:[['What is the problem with the shirt?',['It is too small','It is broken','It is the wrong colour']],['What does she ask for?',['The receipt','His ID card','His phone number']],['Does he pay extra?',['No, the price is the same','Yes, five euros','Yes, he pays double']]]},
+{t:'Asking for directions',i:'🗺️',l:'A2',d:[
+['M','Excuse me, how do I get to the train station?'],
+['W','Go straight along this road, then take the second turning on the left.'],
+['M','The second on the left. And then?'],
+['W','Walk past the park. The station is on your right, opposite a big supermarket.'],
+['M','Is it far?'],
+['W','No, it\'s about a ten-minute walk.'],
+['M','Thank you very much.'],
+['W','You\'re welcome.']],
+p:[['How do I get to…?','… tak kaise pohanchun?'],['Go straight along this road.','Is sarak par seedha chalein.'],['Take the second turning on the left.','Baayein taraf doosra mor lein.'],['It\'s on your right, opposite…','Yeh aap ke daayein taraf, … ke saamne hai.'],['It\'s about a ten-minute walk.','Paidal taqreeban das minute ka raasta hai.']],
+q:[['Where does he want to go?',['The train station','The park','The supermarket']],['Where is the station?',['Opposite a supermarket','Next to the park','Behind the bank']],['How long is the walk?',['About ten minutes','Two minutes','Half an hour']]]},
+{t:'Ordering food',i:'🍽️',l:'A2',d:[
+['M','Good evening. Are you ready to order?'],
+['W','Yes. I\'d like the chicken karahi, please, and a plain naan.'],
+['M','Would you like anything to drink?'],
+['W','A fresh lime soda, please. Is the karahi very spicy?'],
+['M','It\'s medium, but we can make it mild if you like.'],
+['W','Mild, please. And could we have some water for the table?'],
+['M','Of course. Your food will be ready in about fifteen minutes.']],
+p:[['Are you ready to order?','Kya aap order dene ke liye tayyar hain?'],['I\'d like…, please.','Mujhe … chahiye, meherbani.'],['Is it very spicy?','Kya yeh bohat teekha hai?'],['We can make it mild.','Hum ise kam mirch wala bana sakte hain.'],['Could we have some water for the table?','Kya hamein mez ke liye paani mil sakta hai?']],
+q:[['What does she order to eat?',['Chicken karahi and naan','Biryani','A burger']],['How does she want her food?',['Mild','Very spicy','Cold']],['How long will the food take?',['About fifteen minutes','Five minutes','An hour']]]}
+];
+const STO=[
+{t:'The first day',l:'A2',x:'Ali started a new job on Monday. He works in a small office near the city centre. He woke up early, put on his best shirt and took the bus at eight o\'clock.\nWhen he arrived, his manager, Mrs Khan, showed him his desk and introduced him to the team. Everyone was friendly. At lunch, two colleagues invited him to eat with them.\nIn the afternoon, Ali learned how to use the new computer system. It was difficult at first, but a colleague helped him. At five o\'clock he went home tired but happy. He called his mother and told her about his day.',
+ru:'Ali ne naya kaam shuru kiya. Pehla din mushkil tha lekin sab dostana the, aur woh thaka hua magar khush ghar gaya.',
+q:[['How did Ali go to work?',['By bus','By car','On foot']],['Who showed Ali his desk?',['His manager, Mrs Khan','His mother','A customer']],['How did Ali feel at the end of the day?',['Tired but happy','Angry','Bored']]]},
+{t:'The lost phone',l:'A2',x:'Sara was in a hurry. She ran to the station and jumped on the train just before the doors closed. She sat down and reached for her phone, but it was not in her bag.\nShe felt worried. All her photos and contacts were on that phone. At the next station, she got off and went to the information desk. The man there was very kind. He called the first station and asked about the phone.\nTen minutes later, he smiled. A cleaner had found a black phone on a bench. Sara went back and got her phone. Since that day, she always checks her bag before she leaves.',
+ru:'Sara jaldi mein apna phone station par bhool gayi. Ek safai karne wale ko phone mila aur use wapas mil gaya.',
+q:[['Where did Sara lose her phone?',['At the first station','On the train','At home']],['Who found the phone?',['A cleaner','A police officer','Her friend']],['What does Sara do now?',['She checks her bag before she leaves','She never takes the train','She has two phones']]]},
+{t:'A new city',l:'B1',x:'When Hamza moved from Lahore to Berlin for his studies, everything felt strange. The weather was colder, the shops closed early on Saturdays and almost everything was closed on Sundays. He also missed his family and the food he grew up with.\nIn the first few weeks, he spent most evenings alone in his room. Then a classmate suggested that he join a football team. Hamza was nervous because his German was still weak, but he decided to try.\nThe team welcomed him, and after training they often went for dinner together. His German improved quickly because he had to use it every day. Six months later, Hamza realised that the city no longer felt strange. It had started to feel like home.',
+ru:'Hamza ko naye shehar mein shuru mein akelapan mehsoos hua, lekin football team join karne se dost bane aur German behtar hui.',
+q:[['Why was Hamza nervous about joining the team?',['His German was still weak','He couldn\'t play football','The team was far away']],['How did his German improve?',['He had to use it every day','He took an online course','His family taught him']],['How did he feel after six months?',['The city felt like home','He wanted to go back','He was still lonely']]]},
+{t:'The email mistake',l:'B1',x:'Maria had worked late to finish a report for an important client. Just before midnight, she attached the file, typed a short message and pressed send. Then she went to bed, relieved that the work was done.\nThe next morning, her phone was full of messages. She had sent the report to the wrong person: a colleague with the same first name as the client. Even worse, the file was an old version with several errors.\nMaria felt terrible, but instead of hiding the problem, she called her manager straight away and explained what had happened. She sent the correct report to the client with a polite apology. Her manager thanked her for being honest. Since then, Maria always checks the recipient and the file name before she clicks send.',
+ru:'Maria ne ghalti se report ghalat shakhs ko bhej di. Us ne chhupane ke bajaye foran manager ko bataya aur maafi ke saath sahi report bheji.',
+q:[['What was the mistake?',['She sent the report to the wrong person','She forgot to write the report','She was late for work']],['What did Maria do first in the morning?',['She called her manager','She deleted the email','She went back to sleep']],['What did her manager thank her for?',['Being honest','Working late','Sending flowers']]]},
+{t:'Working from home',l:'B2',x:'When Omar\'s company allowed employees to work from home three days a week, he was delighted. No more crowded buses, no more expensive lunches and, above all, more time with his children.\nWithin a month, however, he noticed some unexpected problems. Without a clear start and end to the day, he often found himself answering emails late at night. He also missed the quick, informal conversations with colleagues that used to solve problems in minutes.\nRather than giving up on the idea, Omar decided to set some rules. He started work at the same time every day, took a proper lunch break away from his desk and switched off notifications after six. He also suggested a short video call each morning so the team could stay connected. His productivity improved, and so did his mood. Working from home, he concluded, works best when you treat it as seriously as working in the office.',
+ru:'Omar ko ghar se kaam pasand tha lekin din ki hadood khatam ho gayi. Us ne asool banaye: waqt par kaam shuru, lunch break, aur shaam chhe baje ke baad notifications band.',
+q:[['What problem did Omar notice?',['He answered emails late at night','He had no internet','His children were too loud']],['Which rule did he set?',['Switching off notifications after six','Working only at night','Never taking breaks']],['What is his conclusion?',['Treat home working as seriously as office work','Home working never works','Video calls are a waste of time']]]},
+{t:'The power of small habits',l:'C1',x:'Most people overestimate what they can achieve in a week and underestimate what they can achieve in a year. This simple observation lies at the heart of a growing body of research on habits: lasting change rarely comes from dramatic decisions, but from small actions repeated consistently.\nConsider someone who resolves to learn a language. Ambitious plans, such as studying for two hours every evening, tend to collapse within a fortnight, because they depend on motivation, which is notoriously unreliable. A modest routine, such as learning five new words with breakfast, is far easier to sustain. Over a year, those five words add up to more than eighteen hundred.\nThe key, psychologists argue, is to attach the new behaviour to an existing one and to make it so easy that skipping it feels more awkward than doing it. Progress may be barely noticeable from one day to the next, yet the cumulative effect can be remarkable. In other words, it is not intensity but consistency that ultimately makes the difference.',
+ru:'Bari tabdeeli chhoti aadaton se aati hai jo roz dohrayi jayein. Roz paanch alfaaz seekhna saal mein 1,800 se zyada ban jaata hai; asal cheez mustaqil mizaji hai.',
+q:[['According to the text, why do ambitious plans often fail?',['They depend on unreliable motivation','They are too cheap','They need a teacher']],['How many words would five a day add up to in a year?',['More than 1,800','About 500','Exactly 5,000']],['What makes the difference in the end?',['Consistency','Intensity','Talent']]]}
+];
+
+/* Smart review (spaced repetition), daily mission + XP, real-life situations,
+   reading stories (tap a word for its meaning), speaking practice and daily reminders. */
+const SRI=[1,3,7,21,60];/* days until next review for stage 0..4; after stage 4 the word is mastered */
+function srsInit(){S.srs=S.srs||{};const d=dayNo();let k=0;
+  S.lw.forEach(id=>{if(!S.srs[id]){S.srs[id]=[1,d+1+(k++%7)]}});}
+function srsLearn(id,on){S.srs=S.srs||{};if(on)S.srs[id]=[0,dayNo()+SRI[0]];else delete S.srs[id]}
+const srsDue=()=>{const d=dayNo(),s=S.srs||{};return Object.keys(s).filter(id=>s[id][0]<SRI.length&&s[id][1]<=d&&S.lw.includes(id)).sort((a,b)=>s[a][1]-s[b][1])};
+const srsMastered=()=>Object.values(S.srs||{}).filter(x=>x[0]>=SRI.length).length;
+/* ---------- XP ---------- */
+function addXP(n){S.xp=S.xp||{t:0,d:{}};const d=dayNo();S.xp.t+=n;S.xp.d[d]=(S.xp.d[d]||0)+n;
+  const ks=Object.keys(S.xp.d);if(ks.length>40)ks.sort().slice(0,ks.length-40).forEach(k=>delete S.xp.d[k])}
+const xpToday=()=>((S.xp||{}).d||{})[dayNo()]||0;
+const XPGOAL=50;
+function missionCard(){const goal=+S.cfg.goal||10,t=curSet('today'),wDone=Math.max(0,goal-t.length),due=srsDue().length,x=xpToday(),rv=(S.rvd||{})[dayNo()]||0;
+  const items=[[wDone>=goal,`Learn today's words`,`${wDone}/${goal}`,'data-vcat="today"'],[due===0,`Review your words`,due?`${due} due`:(rv?`${rv} reviewed ✓`:'nothing due'),due?'data-gr="review"':''],[x>=XPGOAL,`Earn ${XPGOAL} XP`,`${Math.min(x,XPGOAL)}/${XPGOAL}`,'']];
+  const done=items.filter(i=>i[0]).length;
+  return `<section class="card mission"><div class="mhd"><b>Daily mission</b><span class="xpb">⚡ ${x} XP today · ${(S.xp||{}).t||0} total</span></div>
+    ${items.map(([ok,l,v,a])=>`<button class="mrow${ok?' ok':''}" ${a||'disabled'}><span class="mck">${ok?'✓':''}</span><span class="ml">${l}</span><span class="mv">${v}</span></button>`).join('')}
+    ${done===3?'<p class="mdone">🎉 Mission complete! See you tomorrow.</p>':''}</section>`}
+/* ---------- smart review ---------- */
+let rv=null;
+function reviewStart(){const ids=srsDue().slice(0,20);if(!ids.length){toast('Nothing to review right now ✓');return}rv={ids,i:0,ok:0,show:false};reviewShow()}
+function reviewShow(){view='review';head('REVIEW',true,false);const n=rv.ids.length;
+  if(rv.i>=n){$('#view').innerHTML=`<div class="prog"><span style="width:100%"></span></div><main class="res"><div class="ring" style="--p:${Math.round(rv.ok/n*100)}"><b>${rv.ok}/${n}</b></div><h2>Review done!</h2><p class="mut">Words you knew come back later; words you forgot come back tomorrow. ${srsMastered()} words mastered so far.</p><button class="pill" data-nav="home">BACK HOME</button></main>`;
+    sfx('complete');if(rv.ok>=n/2)confetti();return}
+  const w=wById(rv.ids[rv.i]),st=(S.srs[w.id]||[0])[0];
+  $('#view').innerHTML=`<div class="prog"><span style="width:${rv.i/n*100}%"></span></div><main class="rv"><p class="pqn">${rv.i+1} / ${n} · stage ${Math.min(st+1,5)} of 5</p>
+    <section class="card rvc"><h2>${esc(w.w)} ${spk(w.w)}</h2>${rv.show?`<p class="ro">${esc(w.ro)}</p>${S.cfg.urdu?`<p class="ur" lang="ur" dir="rtl">${esc(w.ur)}</p>`:''}${w.ex?`<p class="wex">${esc(w.ex)}</p>`:''}`:'<p class="mut">Do you remember the meaning? Say it in your head, then check.</p>'}</section>
+    ${rv.show?'<div class="two"><button class="pill badb" data-gr="forgot">I FORGOT</button><button class="pill okb" data-gr="knew">I KNEW IT</button></div>':'<button class="pill" data-gr="showmean">SHOW MEANING</button>'}</main>`}
+function reviewGrade(knew){const id=rv.ids[rv.i],s=S.srs[id]||[0,0],d=dayNo();
+  if(knew){const st=s[0]+1;S.srs[id]=[st,st<SRI.length?d+SRI[st]:d+9999];rv.ok++;addXP(3);sfx('ok')}else{S.srs[id]=[0,d+1];addXP(1);sfx('bad')}
+  S.rvd=S.rvd||{};S.rvd[d]=(S.rvd[d]||0)+1;markDay();save();rv.i++;rv.show=false;reviewShow()}
+/* ---------- situations ---------- */
+let sit=null;
+function sitList(){view='sitlist';head('REAL-LIFE ENGLISH',true,false);const dn=S.sitd||{};
+  $('#view').innerHTML='<main><p class="lead">Short conversations for everyday situations. Listen, learn the key phrases, then check your understanding.</p>'+
+    SIT.map((s,i)=>hCard(`data-gr="sit:${i}"`,s.i,esc(s.t),`${s.l} · ${s.p.length} key phrases`,dn[i]!=null?`Best: ${dn[i]}/${s.q.length}`:'',dn[i]!=null?dn[i]:0,s.q.length)).join('')+'</main>'}
+function sitShow(i){const s=SIT[i];sit={i,step:0,qi:0,ok:0};view='sit';head(s.t.toUpperCase(),true,false);
+  $('#view').innerHTML=`<main class="sit"><p class="kick">${s.l} · Step 1: listen</p>${audBox()}
+    <section class="card dlg">${s.d.map(([v,t])=>`<p class="dl ${v}"><b>${v==='W'?'👩':'👨'}</b><span>${esc(t)}</span>${spk(t)}</p>`).join('')}</section>
+    <h2 class="hsec">Step 2: key phrases</h2><section class="card">${s.p.map(([e,r])=>`<div class="kp"><div><b>${esc(e)}</b><small>${esc(r)}</small></div>${spk(e.replace(/…/g,''))}</div>`).join('')}</section>
+    <button class="pill" data-gr="sitq">STEP 3: CHECK UNDERSTANDING</button>${typeof hasMic==='function'&&hasMic()?`<button class="pill mix" data-gr="sitspeak">SAY THE PHRASES 🎤</button>`:''}</main>`}
+let sitSlow=false;function sitPlay(){const s=SIT[sit.i];if(ttsSeq){stopSay();return}say(s.d.map(([v,t])=>({t,v})),sitSlow)}
+function sitQ(){const s=SIT[sit.i];view='sitq';head(s.t.toUpperCase(),true,false);
+  if(sit.qi>=s.q.length){S.sitd=S.sitd||{};S.sitd[sit.i]=Math.max(S.sitd[sit.i]||0,sit.ok);addXP(10+sit.ok*5);markDay();save();
+    $('#view').innerHTML=`<main class="res"><div class="ring" style="--p:${Math.round(sit.ok/s.q.length*100)}"><b>${sit.ok}/${s.q.length}</b></div><h2>${sit.ok===s.q.length?'Perfect!':'Good practice!'}</h2><p class="mut">+${10+sit.ok*5} XP</p><button class="pill" data-gr="sit:${sit.i}">BACK TO THE CONVERSATION</button><button class="pill mix" data-gr="sits">MORE SITUATIONS</button></main>`;sfx('complete');return}
+  const [q,o]=s.q[sit.qi];sit.opts=shuf(o.map((t,j)=>({t,ok:j===0})));
+  $('#view').innerHTML=`<div class="prog"><span style="width:${sit.qi/s.q.length*100}%"></span></div><main class="pq"><p class="pqn">${sit.qi+1} / ${s.q.length}</p><p class="pqi">${esc(q)}</p><div class="opts">${sit.opts.map((x,j)=>`<button class="opt" data-sq="${j}">${esc(x.t)}</button>`).join('')}</div><div id="sqf"></div></main>`}
+function sitAns(j){const ok=sit.opts[j].ok;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(sit.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
+  if(ok)sit.ok++;sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="sqnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
+/* ---------- reading stories ---------- */
+let sto=null;
+function stoList(){view='stolist';head('READING',true,false);const dn=S.stod||{};
+  $('#view').innerHTML='<main><p class="lead">Short stories from A2 to C1. Tap any word to see its meaning, then answer three questions.</p>'+
+    STO.map((s,i)=>hCard(`data-gr="sto:${i}"`,['📗','📘','📙','📕','📓','📔'][i%6],esc(s.t),`${s.l} · ${s.x.split(/\s+/).length} words`,dn[i]!=null?`Best: ${dn[i]}/${s.q.length}`:'',dn[i]!=null?dn[i]:0,s.q.length)).join('')+'</main>'}
+function stoShow(i){const s=STO[i];sto={i,qi:0,ok:0};view='sto';head(s.t.toUpperCase(),true,false);
+  const tok=p=>p.split(/(\s+)/).map(t=>{const m=t.match(/^([^A-Za-z']*)([A-Za-z'’-]+)([^A-Za-z']*)$/);return m?`${esc(m[1])}<span class="tw" data-tw="${esc(m[2])}">${esc(m[2])}</span>${esc(m[3])}`:esc(t)}).join('');
+  $('#view').innerHTML=`<main class="sto"><p class="kick">${s.l} · tap a word for its meaning</p><div class="two"><button class="ubtn" data-gr="stoplay">🔊 Listen</button><button class="ubtn" data-gr="storu">Roman Urdu summary</button></div>
+    <p class="pru" id="storu" hidden><span>Roman Urdu</span>${esc(s.ru)}</p>
+    <section class="card story">${s.x.split('\n').map(p=>`<p>${tok(p)}</p>`).join('')}</section><div id="twbox"></div>
+    <button class="pill" data-gr="stoq">ANSWER 3 QUESTIONS</button></main>`}
+function twShow(el,w){document.querySelectorAll('.tw.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');say([{t:w,v:'N'}]);
+  const lw=w.toLowerCase().replace(/[’]/g,"'").replace(/'s$/,''),app=W.find(x=>x.w.toLowerCase()===lw);
+  let box=document.getElementById('twpop');if(!box){box=document.createElement('div');box.id='twpop';box.className='twpop';document.body.appendChild(box)}
+  box.innerHTML=`<div class="twin"><div class="twh"><b>${esc(lw)}</b><button class="ib x" data-gr="twclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${app?`<p class="ro">${esc(app.ro)}</p>`:''}<div id="twdef" class="mut small">Looking up…</div></div>`;box.hidden=false;
+  edLoad(lw[0]).then(d=>{const al=!d.w[lw]&&d.a[lw];return al?edLoad(al[0]).then(d2=>[al,d2.w[al]]):[lw,d.w[lw]]}).then(([k,e])=>{const t=document.getElementById('twdef');if(!t)return;
+    t.innerHTML=e?`${k!==lw?`<p>from “${esc(k)}”</p>`:''}${e.slice(0,2).map(s=>`<p><i>${PNAME[s[0]]}</i> ${esc(s[1])}</p>`).join('')}`:(app?'':'No definition found.')}).catch(()=>{const t=document.getElementById('twdef');if(t)t.textContent=app?'':'Meaning not available offline in this version.'})}
+function stoQ(){const s=STO[sto.i];view='stoq';head(s.t.toUpperCase(),true,false);const pop=document.getElementById('twpop');if(pop)pop.hidden=true;
+  if(sto.qi>=s.q.length){S.stod=S.stod||{};S.stod[sto.i]=Math.max(S.stod[sto.i]||0,sto.ok);addXP(10+sto.ok*5);markDay();save();
+    $('#view').innerHTML=`<main class="res"><div class="ring" style="--p:${Math.round(sto.ok/s.q.length*100)}"><b>${sto.ok}/${s.q.length}</b></div><h2>${sto.ok===s.q.length?'Perfect!':'Well read!'}</h2><p class="mut">+${10+sto.ok*5} XP</p><button class="pill" data-gr="sto:${sto.i}">READ AGAIN</button><button class="pill mix" data-gr="stos">MORE STORIES</button></main>`;sfx('complete');return}
+  const [q,o]=s.q[sto.qi];sto.opts=shuf(o.map((t,j)=>({t,ok:j===0})));
+  $('#view').innerHTML=`<div class="prog"><span style="width:${sto.qi/s.q.length*100}%"></span></div><main class="pq"><p class="pqn">${sto.qi+1} / ${s.q.length}</p><p class="pqi">${esc(q)}</p><div class="opts">${sto.opts.map((x,j)=>`<button class="opt" data-stq="${j}">${esc(x.t)}</button>`).join('')}</div><div id="sqf"></div></main>`}
+function stoAns(j){const ok=sto.opts[j].ok;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(sto.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
+  if(ok)sto.ok++;sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="stnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
+/* ---------- speaking practice ---------- */
+const nativeMic=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.listen)}catch(e){return false}};
+const hasMic=()=>nativeMic()||!!(window.webkitSpeechRecognition||window.SpeechRecognition);
+let spk1=null,webRec=null;
+function speakHome(){view='speak';head('SPEAKING',true,false);const lv=S.cfg.slv||'A2';
+  $('#view').innerHTML=`<main><p class="lead">Read a sentence aloud. The app listens and shows which words it understood. Find a quiet place and speak clearly.</p>
+    ${hasMic()?'':'<section class="card note2"><b>Update needed</b><p>Speaking practice needs the latest version of the app (2.7 or newer).</p></section>'}
+    <div class="seg plvseg s4">${['A2','B1','B2','C1'].map(v=>`<button data-slv="${v}" aria-pressed="${lv===v}">${v}</button>`).join('')}</div>
+    ${hCard('data-gr="spk:sit"','💬','Everyday phrases','Phrases from the real-life situations','',null,null)}
+    ${hCard('data-gr="spk:sen"','🗣️','Sentences · '+lv,'Sentences at your chosen level','',null,null)}
+    <p class="note">Best score so far: ${(S.spk||{}).best||0}% · ${(S.spk||{}).n||0} sentences spoken</p></main>`}
+function speakStart(src){let list;if(src==='sit'){list=[];SIT.forEach(s=>s.p.forEach(([e])=>{if(!/…/.test(e)&&e.split(' ').length>2)list.push(e)}))}
+  else list=PRO.dict.filter(x=>x[0]===(S.cfg.slv||'A2')).map(x=>x[1]);
+  spk1={list:shuf(list).slice(0,8),i:0,sum:0,res:null};speakShow()}
+function speakShow(){view='speakq';head('SPEAKING',true,false);const n=spk1.list.length;
+  if(spk1.i>=n){const avg=Math.round((spk1.best||[]).reduce((a,b)=>a+(b||0),0)/n);S.spk=S.spk||{n:0,best:0};S.spk.best=Math.max(S.spk.best,avg);save();
+    $('#view').innerHTML=`<main class="res"><div class="ring" style="--p:${avg}"><b>${avg}%</b></div><h2>${avg>=80?'Clear speaking!':avg>=50?'Good, keep practising.':'Keep going, it gets easier.'}</h2><button class="pill" data-gr="speak">PRACTISE AGAIN</button></main>`;sfx('complete');return}
+  const s=spk1.list[spk1.i],r=spk1.res;
+  $('#view').innerHTML=`<div class="prog"><span style="width:${spk1.i/n*100}%"></span></div><main class="pq"><p class="pqn">${spk1.i+1} / ${n}</p><p class="pqi">Say this sentence:</p>
+    <section class="card spkc"><p class="spks">${r?r.html:esc(s)}</p>${spk(s,'big')}</section>
+    ${r?`<p class="spkr ${r.pc>=80?'g':'r'}">${r.pc}% · you said: “${esc(r.said)}”</p>`:''}
+    <button class="mic${spk1.on?' on':''}" data-gr="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+    <p class="mut small" style="text-align:center">${spk1.on?'Listening… speak now':r?'Tap the mic to try again':'Tap the mic and read the sentence'}</p>
+    ${r?`<button class="pill ${r.pc>=80?'okb':''}" data-gr="spnext">${spk1.i+1>=n?'SEE RESULT':'NEXT SENTENCE'}</button>`:''}</main>`}
+function speakScore(said){const s=spk1.list[spk1.i],exp=s.split(/\s+/),got=normT(said).split(' ');const pool=got.slice();let hit=0;
+  const html=exp.map(w=>{const k=normT(w);const j=pool.indexOf(k);if(k&&j>=0){pool.splice(j,1);hit++;return `<span class="sg">${esc(w)}</span>`}return k?`<span class="sb">${esc(w)}</span>`:esc(w)}).join(' ');
+  const tot=exp.filter(w=>normT(w)).length,pc=Math.round(hit/tot*100);return{html,pc,said}}
+function micStart(){if(spk1.on)return;stopSay();spk1.on=true;speakShow();
+  if(nativeMic()){try{window.AndroidApp.listen()}catch(e){spk1.on=false;speakShow()}return}
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){spk1.on=false;toast('Speaking needs app version 2.7');speakShow();return}
+  webRec=new R();webRec.lang='en-US';webRec.maxAlternatives=3;webRec.onresult=e=>window.onSpeech(JSON.stringify([...e.results[0]].map(a=>a.transcript)));webRec.onerror=e=>window.onSpeechErr(e.error);webRec.onend=()=>{if(spk1&&spk1.on){spk1.on=false;speakShow()}};webRec.start()}
+window.onSpeech=j=>{if(!spk1||view!=='speakq')return;let alts=[];try{alts=JSON.parse(j)}catch(e){alts=[String(j)]}
+  let best=null;alts.forEach(a=>{const r=speakScore(a);if(!best||r.pc>best.pc)best=r});spk1.on=false;
+  if(best){spk1.res=best;spk1.best=spk1.best||[];spk1.best[spk1.i]=Math.max(spk1.best[spk1.i]||0,best.pc);
+    S.spk=S.spk||{n:0,best:0};S.spk.n++;if(best.pc>=80)addXP(5);markDay();save();sfx(best.pc>=80?'ok':'meh')}
+  speakShow()};
+window.onSpeechErr=m=>{if(!spk1)return;spk1.on=false;if(m==='perm')toast('Please allow the microphone to practise speaking.');else if(m&&m!=='no-speech'&&m!=='7'&&m!=='6')toast('Could not hear you. Try again in a quiet place.');else toast('I didn\'t hear anything. Tap the mic and speak.');speakShow()};
+function speakNext(){spk1.i++;spk1.res=null;speakShow()}
+/* ---------- daily reminder ---------- */
+const hasReminder=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.setReminder)}catch(e){return false}};
+function reminderApply(){if(!hasReminder())return;const v=S.cfg.rem||'off';try{window.AndroidApp.setReminder(v==='off'?-1:+v,0)}catch(e){}}
+function remSettings(){if(!hasReminder())return '';const opts=[['off','Off'],['8','8:00'],['13','13:00'],['18','18:00'],['21','21:00']];
+  return `<h2 class="sh">Daily reminder</h2><section class="card scard"><div class="sblock"><b>Remind me to practise</b><div class="seg" role="radiogroup">${opts.map(([v,l])=>`<button role="radio" aria-checked="${String(S.cfg.rem||'off')===v}" data-rem="${v}">${l}</button>`).join('')}</div></div><p class="segnote">A short notification once a day to keep your streak going.</p></section>`}
+/* ---------- home sections ---------- */
+function homeExtra(){const due=srsDue().length;
+  return `<h2 class="hsec">Practice</h2>`+
+    hCard('data-gr="review"','🔁','Smart review',due?`<b>${due} words due</b> · ${srsMastered()} mastered`:`Nothing due · ${srsMastered()} mastered`,'Words come back after 1, 3, 7, 21 and 60 days',null,null,due?'due':'')+
+    hCard('data-gr="sits"','💬','Real-life English',`${SIT.length} situations · ${Object.keys(S.sitd||{}).length} done`,'Interview · doctor · bank · airport…',Object.keys(S.sitd||{}).length,SIT.length)+
+    hCard('data-gr="stos"','📖','Reading stories',`${STO.length} stories · ${Object.keys(S.stod||{}).length} read`,'Tap any word to see its meaning',Object.keys(S.stod||{}).length,STO.length)+
+    hCard('data-gr="speak"','🎤','Speaking practice',hasMic()?`Read aloud and get instant feedback`:'Needs app version 2.7','',null,null)}
+function growClick(b){const a=b.dataset.gr;
+  if(a==='review')reviewStart();else if(a==='showmean'){rv.show=true;reviewShow()}else if(a==='knew')reviewGrade(true);else if(a==='forgot')reviewGrade(false);
+  else if(a==='sits')sitList();else if(a.indexOf('sit:')===0){sitShow(+a.slice(4));scrollTo(0,0)}else if(a==='sitq'){sit.qi=0;sit.ok=0;sitQ()}else if(a==='sqnext'){sit.qi++;sitQ()}
+  else if(a==='sitspeak'){spk1={list:SIT[sit.i].p.map(x=>x[0]).filter(e=>!/…/.test(e)),i:0,sum:0};speakShow()}
+  else if(a==='stos')stoList();else if(a.indexOf('sto:')===0){stoShow(+a.slice(4));scrollTo(0,0)}else if(a==='stoq'){sto.qi=0;sto.ok=0;stoQ()}else if(a==='stnext'){sto.qi++;stoQ()}
+  else if(a==='stoplay'){if(ttsSeq){stopSay();return}say(STO[sto.i].x.split(/(?<=[.!?])\s+/).map(t=>({t,v:'N'})))}
+  else if(a==='storu'){const e=document.getElementById('storu');if(e)e.hidden=!e.hidden}
+  else if(a==='twclose'){const p=document.getElementById('twpop');if(p)p.hidden=true;document.querySelectorAll('.tw.on').forEach(x=>x.classList.remove('on'))}
+  else if(a==='speak'){speakHome();scrollTo(0,0)}else if(a==='spk:sit'||a==='spk:sen')speakStart(a.slice(4));else if(a==='mic')micStart();else if(a==='spnext')speakNext()}
+function growBack(){const p=document.getElementById('twpop');if(p&&!p.hidden){p.hidden=true;return true}
+  if(view==='review'||view==='sitlist'||view==='stolist'||view==='speak'){tab='topic';home();return true}
+  if(view==='sit'||view==='sitq'){stopSay();sitList();return true}
+  if(view==='sto'||view==='stoq'){stopSay();stoList();return true}
+  if(view==='speakq'){speakHome();return true}return false}
 
 /* Home cards with icons + progress, category icons, offline dictionary */
 const CICON={'Daily Life':'☀️','Work & Office':'💼','Feelings':'😊','Describing People':'🧑','Travel':'✈️','Health':'🩺','Shopping & Money':'🛒','Education':'🎓','Common Verbs':'🏃','Useful Adjectives':'🎨','Food & Kitchen':'🍲','Home & Family':'🏠','Time & Weather':'⛅','Body & Senses':'👂','Phone & Internet':'📱','City & Transport':'🚌','Nature & Animals':'🌳','Jobs & Professions':'👷','Phrasal Verbs':'🧩','Useful Adverbs':'⚡','Common Nouns':'📦','Sports & Hobbies':'⚽','Religion & Values':'🕌','Science & Technology':'🔬','Law, Government & News':'⚖️','Business & Marketing':'📈','Office & Formal English':'📝','Clothes & Appearance':'👕','Crime & Safety':'🚨','Academic Words':'📚'};
@@ -4266,11 +4537,12 @@ function homeLearn(others){
   const n=S.lw.length,t=curSet('today'),goal=+S.cfg.goal||10,doneToday=Math.max(0,goal-t.length),pct=Math.min(100,Math.round(doneToday/goal*100));
   const tg=GR.tense.ids,pg=GR.pos.ids,tm=tg.filter(ldone).length,pm=pg.filter(ldone).length;
   let h=`<button class="dsearch" data-go="dict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Dictionary: search any word…</span></button>`;
-  h+=nudge()+`<h2 class="hsec">Vocabulary</h2>
+  h+=missionCard()+nudge()+`<h2 class="hsec">Vocabulary</h2>
     <section class="hero"><div><b>Today's words</b><small>${doneToday} of ${goal} learned · daily goal ${goal}</small></div><div class="ring sm" style="--p:${pct}"><b>${pct}%</b></div>
     ${t.length?'<button class="pill" data-vcat="today">START LEARNING</button>':`<button class="pill" data-more="1">${goal} MORE WORDS</button>`}</section>`;
   h+=hCard('data-go="vocab"','📚','All words & categories',`${n} of ${W.length} learned · ${V.length} categories`,'',n,W.length);
   h+=`<h2 class="hsec">English Pro</h2>`+hCard('data-pro="home"','🚀','English Pro',`English only · ${S.pro&&S.pro.lvl?'your level: <b>'+S.pro.lvl+'</b>':'find your level A2–C1'}`,'Level test · weekly challenge · listening',null,null,'prohc');
+  h+=homeExtra();
   h+=`<h2 class="hsec">Grammar</h2>`;
   h+=hCard('data-go="tenses"','⏳','Tenses',`12 tenses · ${tm} passed`,esc(LX('ta hai · raha hai · chuka hai','I go · I am going · I have gone')),tm,tg.length);
   h+=hCard('data-go="pos"','🧱','Parts of Speech',`8 parts · ${pm} passed`,'noun · verb · adjective…',pm,pg.length);
@@ -4315,12 +4587,12 @@ function dictRun(){const box=$('#dres');if(!box)return;const q=dictQ.trim().toLo
 const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAA60ElEQVR42p29d5glVdX2/Vu7qk7s7ulJDBmUoChJESOCoIAgiKKAYHxE0deAr2L2UcSA6TFhRFAQAVFEEEkKkgwIA4IjSWAkh2GY0NPdJ1Xtvd4/dlWdXad79Pm+ua5mmNPn1KnaYYV73evewv/yj+oRkcj51v9LWP/gGdvF8tA+orN7Oed2NbAV6EKBRFFAEQAcIPh/KKj/vL+oDN8ngDpEBNRfAdXyrcV7dfjp0Tv0lyi/Jr8HFf+iSPA+Le9OtHyZ8n/zi4gMX/SXMKhKKrh14B4W0RUiyZ9cfeK65jZfXDn/WP37P/KfB/5EA59VEdHbb/9lbfsF177a0HsLLt07qckCjEJmIbOoU3/zMvIV6p/U/0pGvlxR1epHNBiZYkRlznjD6OeKtxeDXPxeq49aDn/xFcF1VIPfF7NS3I/iF4gxkEQQReDA9nVKDNc7Sc+KB/ddLDvfOVBV4bOfFTnpJPf/ewLCmcweevMxGPeJqG52BoVORprhREw+5CL+PzIyIBoMjH8Ov+IlX2rhEpT89eKBtXKXMrpUi4nR6u7S/LOCDK+hlSlHtLwjVF15/eFYa2XXhQPmFBXR4gYlMmJoxiCC7WW3Y+2X4p1+c+7/ZjfIfxr87j1HbZe04lOienIwqSPrZjZ/HiOiUpqPytqurLNg9Oeu2uHEBKOs5RKvfk6rOyGc1IrZk+rHg6U995sr79PAHOnIEI1u7eLZXD716lQNcSOJSATbHVwWzXSPl+ddsfLfTYL8u8Hv3XvMYUkrPs3Uk6XZVGrBiYiakSeZ5yqjN6vDFR5+LLTNqvMak/KNTsPZGe6KchdJYL00uAuZY+bUhe8OLF6wI3XOw2npy0QlmDOt3q6qU1WNJuqR62WrXT99Z7Lbb3+zsUkwc4bumn1ikfPt4L6jjquP1S8yzixNpwZWRCMRY8qPCKiRwLkJ8y3P8hUtfm+q7y138og5Cv+4kVkuN4vifWxhKvy1VCSw4oVDl/IrJJzIuftpuHMr/mq4m7W45/kWjagRIUo3dK3BLY1b8UWDFYceJ3K+1Wv2if/tDtBr9oll3+uy7F9HvDMaG/uRnXXOOYcxYipb1n9RZUFWd+xItKLD1VusSmEjJqE0IaM7Q+d5r5amXcI5LBz+yCYqV7f6YS5v0AVmUySYcB0ZrNBEjfy+4qz96845RwRxKzJ22h0X73bxacUYz5mA0uzcc9QhtbH6b91ArcvUGDPiVYV/s3o28u/w4fHOUXTUXFUcRfBA5bLznxWZe10J7bZUbHnxPTISWflrFVtZA/M7MvEy4is2tnk0DJvzSRDFWqcmwpm6iWwnOzTZ/fJLQnNkhqHm+U7vf+u2UTP+qVpVtU6M0Xw5aPA0/2mwdZ7FqnO3soyuAfGrT4ZrW6XqiKUIaYtPGIYTIsHOKpx6bqulyEOCOfbXqppPzT8vuLkDr/M/T8UMjS5OhSgSwalopiq16Kd614HbwvnOj/mID0ht/9S4ES9yA2dFwt+F0YfOc1eh0ZdysxYxtc4bPYy4DAlWkeo8y6sYLy1Nz3CuZRjeqpQRlVRiMynvrUwMRUbsfPXX1a+XkUcP7nPUh1VuX0CMcQO1USNeZAfRqdVAJN8O/X+9+ajauJxnp7NMkbgS0uUBnsy5+kaiWIX5ArnRlHNjr1cy4HzytZJ4SWX+VCV3wOHESh6eutLrECyFIlcYZuMu+LgOYwsX+oh/E8bKPDlKEaAO/VUWj8Wxnc7eEO9+yS9Uj4jEP9O3a+l9N65I2tEOtmedQgQyvImRQddii8/50o3dqIzACqMxx2gox5x9o0GIWGwWp4IRiBLA5JBHeV/F/+tGzGM4gC7wJc5/fypkVjHiw9pyAWowgaWLGEn4KuOiQTSmNq7HJu3Ye5OxbFd2uGIQi6CzK28/pDWZ7Gg3DCxIJEOvNc9qz29FRqMW/Y+ox5yEaSNmtTBlmidfPoLVYAcozkEy7lfnqqcMs70oCHENiORWpghNg0hIhn7S40XF6w6DEkWOZZMZSctipyN/H5LfuwThrGwsgtOKb2O4C6Os72wyWd8x28AhiXBBDELM4O2g6vCGX4MZlHAwqrn6RkICmf/lSkov85oe1SBa0TCGz01zblJUlaTtuPLGOt+7IOLWfw7oDgQTCcZEOSjiHbQM4YPSRYlIBQfyk+FQtaUT3nbLGscekvLWfTu4vsknayQvcKPw1cbMrgSJovN5IfJ24AJZd/+Xtm3rnStiY8dthoopYkQdJk+ycRM4vJ0hDFZJHitwQfVFLbd/iB5oMNjh+x2C4pyStC2nXtzkhG8LkxM1Dn3F7my37abUahHGFKs/Nxligp1QBAhFvFPG6+WPOse6qVkuu+Y2brvzcT54tPKlt82ivWgYtkoAuzipRrKlpc1fD6Yk3xxqYhGX2elIza6xsVP7Jg0znvUyJ2JMaSdF/IqsmBep2tMAeNEg5VcnZXgoo+u/cJhhfKQhilkgpCOrSwzWKUlb+cvtMZ/6YY09d1vK909+Ozttv1WQ2JuqKZp/O84TWzrA5j/w4XcfwEc//zO+fd4Kdtm2xZtf3iGdiYiiwBOF6IpIgFUV5lOGVmMIOIodOBc3k3HbG+wbi0v3JhZEjI6u3MrgSx4SFPiNBHiKiI9EnCFuKdQAK3516Dx5AqMIZpDay3zJehFCRtCCH1/apNmqcdpX38X2227JoDeFmLyOoMEqFQlWfZH9ahkeF/ZcnQsWhOLUMt6u8+VPvYXlK77K6b99giNfYkgM5fVLZEU3Mr9igphqxDyLKJHgVPeOMbor1hZzmJsQNzTIpdMJ/60l7Ct5GGhEkQn4+z0xv/1jxD9WKp1uviPyiMrPm5bOz6l6KDj/KZ1i5ZYNYiLEGMQYojhmxb0ZB7/smWy/7bakgw3ESQ1VizpLFJkAJXVgwtjflbtiuIodGIOqYtXifWLMzGyfBRNjvPrA3fjejx/lwdURO26WkQ2iPHsNjK4yP0goOk9sIogiZApido2NsCWZRYlkJFUcMeBhdaioNuVRtihZTfjqmWN89+fKIBOetvUSFow3vHMzxj97gVJKYa5cvvAVdRrshDDaCsNhg1VHr/cgmy5togpOFXEWcMS1Gr1+ipEAd8oHQkRyd6OYcqEJTr3Ly5yjUa9h04zMI+6oKkuXTDCwMNvXchyKhVdJ3ioZZT5Kbp6cUxR1KpoJgm4Zq0YLsQ4hkmr2psPsbz68rbDj1hG14dM/muCbP8s47MCn86HjDmaXZ2xNoxEFgasGuJxWTFGZ2+aRlhCAaSJlqB4nMU+uXseLDvusH7jcRDqnmKjORz9/DpddfSsTYw2sK3CjPASUakidl49KmLo/GLDFskl+9LX/w+REA5tZRHwu4EJ/p+KtC4GzRcEVEagOh02CSDJ00iKiTlHRhbGgiY4ueqlWjzQIpJRhAuIcJG244q91vnPOgGNeswunfvUdxFGMuhRnbRks60hFS8EPknorUU6AMTm6WTjooZnzdlKCsoLLq1k54mMMk+MtxsdbqIIxUma4ftC13H1oGSchAv1Bwni7iYpgERwREGEwGDEYif1OMsXnpBpcyAgyMadmEmaffuKNkMSqo9iOzLVZlTqIVhIRRfjJJcKSJS0+99HXEhtLr9clifNwQaXqq8QPpgC1pFWgUEQkAGRp1w9eETPnz+IUjEY4Z73py+/boRggsz1O/uQbGOQrVyQE4TRIpoZFGQ0SMnVKnMRkaYa1ikgExIiJiKIYMT5RK0r6Jf5TlFGLAZaNIOeV5DW3Bk6JlSrAJaPR+oinFxmGnVGsrFoTc8sdKQfuuyNbLFtIv98liSLEuRGnlO8mxa+opMFlVy3nkqtvZe26GRZOtHnlvrtx2Cv3xGUD1LkC0gNMnprY4W5QvwNcEM1EYmgm8TwFonkgzWgulGNV6VqfjmrucyQ3V1I47wCCEaTYvvniEioLOgTxggw/LLnGBKuMHAIWlUoGTJnQDDFyVf8QG2YN052MrTZf6Fe2uqDoXi3zSb4SNW7y0S/8nDPOu4okSTBRhCr8+vIbuf7Gu/nqp44BsmEGjMOV+8/iVLHOx+7WORCDkRqnnXMNt91xH+2Wd9BiwOT5TJFBO2txLhj2nOnQ76c865nbcMwR+2Ktw2kOxKtWSC9JJGQ29wMFVDJPkjmnyl8GH5QWRQRiVPJQUUvzMlrvlFFMKEimyENJE4GI86GfmiqEmMf41lqSdovvn3kNp51zJZtvtohyoxhIooizL7iWHbZdzLvfehBpZ4Y4ytd5cY3MRyku/6DTvEarwm9/t5zlt93DggUt/9wmzEC92XJZhnPWP3P+oJGJ6HYHPPz4Oo44fF+cA3VCWnwmX3Q2VZ6aUZYthqwjiBnmHRJYkbKip9XQReYxS/FwlYUJkguYDvMAcsbk4V0eSZRRhisMaoW740MyRxzBurUzfPvHv0MEZmd71OsJDogUprspYiK+c8ZVHHnoi1g4HuMyH2I6lxFZQ+ZSP4DOoijOF6eJI+GM736I9dMdkjj2DrdSHct9hnOFa8K54a+dU8bHWzg1WPVUlcwqNocnYvEO/5j/meT/vq7Loc8fkE2DMVopdVYHWOdiXlWIl1jFmx0NIg4J7VUlLS5suQA+KjDG+J8i2plTqCiyTG8qOt0ee7/o6YjA/Q+vZeUDq6nXYgYDyzO2W8rWWy4hMjH9wQAwqEtzk5f5ZZKv3mJlKgZjIpxzLJoYY/HE4nkA/GqQkZEy3e2hKjiXJ4QIWeb8pIhgFTLnd6066xeAsXR6Nd57SostTlrNc7dJSXtFWXG0eCUbL53IkKQQl8tBq5gdSL6/RxkDAdbuyUFEcUQUGyDyzkp8himF3c0nJEszFk82+MT7X0scR1x0xXK+/J1LaTcbbOh1OOQVu3P4QS8myzIWTSTYtI/mWbkGsEUcRRiJcuccgRPiKOY3v7+JFXc9RKtZw7qhmSrQ4Sgy2Mzykj2fyW67bk+vb8tN6tQNS5OqWCek6h2zU+9rnHXUopRBv8bJ547zi0+sY0hLK5LJYnzn1qfLiKwwWQKxzxI19ElI6WgpCxwVREUY1m8lQsRgiPJdEeWuQVA1Jc5urSOpxdz/6AwHvPF/mJnpUYthrF2n1+/Rbid85XuXcPK3LiaOEy4/+0M8a7sFdHuWHObxq10gSWJMZMrvExMxsBnfPPXX3LxiJWOtujdTSBC5GaLYMLVhhiMO2YsfPPfZdLTraYY6rLqp89bAKlj1O8H7OYs6xyBTmvUBf7834p8PCM/aKiPt+8JQBXbUYRK4MaqOAnFBhJUK/0iGbiDEz4rd4KhERCFmV2A/YcnFqUGMYjPL5kua/OaM95HEEZdedStf/8GlLJxosX5qlo+879UctN9z6Pf7bLlZk16/n8dAxl/T+ME2xhAncZkkptZhTMSPvnUCjz25jiSJgh1TeDIfh2eZZbNNlzDTTVGRHI8KAlTJB96JzwfKyXE+knIKztLNhMfXw7O2sXnQISNFGKqUS4Z5U1gXjwlJSznYFm6egivAnIqbVmgfRRjmE6YhjaT44jSDJI6Y7vQ49Wd/xmYZjz2+ilpssFlGLTZcec3t3HXvapxzfOJ9B7Dl0jpp5ojjCCVC1RCZiMgI/b7FqpJmDmMgG1gmJsdZuHQh6lxlAUhQaTciDPoZvdRWK5Jh1UGLuMaQWYcYITaCy02S4nAq+WQMTZeHUkYccsAC0Qo/SvI8QEbqo4GZGd0dqlSYD8X0uDy+z7HdIPTPP2+E1sQ4agdktkOtZtHYkWVpsHOEJFEWTAjORTh1NJoNGs2ITjcDDGmqLBhvsWTxBMv/vpLpbg+LNwtKhO2naG9QIpUaQioFszkn7Zqy9KFDZFOHaK9Hx5R/3PkACyfqbLagw4aO0O2DiUCzsPCuI0zwAHoIcWupsCHyEGKEXy/DDTtkIKgEzAupfmeBqciwkFJs6YJgZp3hv796EdcvX8nSRRMcecgLOfbofXnhHjvSTzOiyDDIUl645zN5y+v35ohDns8Wyya5+Mq7+Prp15LUGgAMMkdrrMHB++3MTbf+k3N+fS0LJiewEpE5v/ssghrBifdB1inWgYlixJj872hYspQIjHg/ZiKfpZuIZUsWcvW1f+WqvzzAAS+IWbKZ45+PN1g3W6MeS0FKAjHoKH80oEF6E53XUdQEEbEfqHiUkDAEzHTIEttYRSnkSLoA1FBBxeEsNBsxDz6+nlN+/DuWLBxjh2224HX/9S2cZiRJzIKxJmnmGB9v8v2f/I5vnXoZmXX86TcncsX1d3P5dXdy7NH7khhwKDOzXd7+hpdw6dUr+MzJP2Pt+mlec+g+NOsNX440hn5mEQRnHXESE0WGDTMd6nHkV78MQY4hNWXoz9J0wCWXXcU3fngVmy6NOOG1HRDDBTeMkbkYiTM/mVKFPESGmXOZXVYiOKlSHAl9QFAjDc2Q6MjW8gTgYVEGV2I84LDkWIr6gljmoBZHLFkywYZOnwULxtly86Ws2zDts1zr8ht3tJs1mk2I44iJiRb9gWXZ4jZGHIMswyEMepZWq8EPv/wWTvjsuXzpa+dw1tlXsMmShSxYMManP/kOlm6ymG6vT7PZZNDt8aVvnMlNtz5A0mjnQZ0Z6U+I8kFxGITZbo8nVk+x244xX3/HLDvuaPnTjXUuumGCReOgGuV1nqqzVUeA/ubmrkJecMNSZj7asRTVKq3SBCvF5VFycnFhp6hLsZkls3nGahUnQ682yDIWLRpjy2WL+fPye/nMB9rs99KdOeOX17Dp0gn6/dQjlQ7iJOKxVet57cF7sHjRJMtXPMhO2y+lVk9YvyH1dtskTHcdW2yxjLO+9z4uvHw5Nyy/l389tJpbb/8Xq1atYbPNljIx1uLRR1bx+ZNP49Z/3M/uz6ix+aInSTMDviJYLjwPMXueEQLNhvCiZwpHvXSW9rKM2+8wfPD0JRgxeCMXwPcBnZLQ3M/JA6RaR1YP+cVzW4k2QtTRkTC1MDuOPEbOQFOcy7AuKq/prKO9qMWrXr4LJ3/nUq69YQWfPP5w/nzL3dyz8gkmF7Q9pgKsemoDmy1bwOc+ehSX/uEf3Hn3g3zg2P3InJA5wYiPhMQIs10HpsaRr305737TazjtvD/wma+cTaOesGjBGH+4ejknnvxj1q5fT2NiCccfvoZXv2waMoVEqzXpIqjIbTSRN2Wd1YbTL2zw7QsnmenF1BOLtUpkKCt5bAQ1zpljVUKbjjapCHElLg3ISxpOabHiCx/jfGKC+m2n6nwk5JQsAEA130bTMz2Ofs3zOfvXf+YjXziPC07/EBf++ON8+PM/5YZb/kmnOyCJhP1eujNf/fQbGdiIj33h5+y5+zYc8PLnsnZ6gBLjXE6+EoMa72TXTQ3ADBik/uYmxtv8+qJr+PhJp7PdNpvyqgP35Me/+Cv9zOBS4dI/JTz8ZEQjLgiJIdHAL8K+Nax8IuLGu9v86/EmY01oxH7wyxqwkyEBQKVCea2MV1DiLQtawbzEowzfMooqbFkO3apUS5FDOt8QJ3f4zHFYcfR+ZKaXsnTpIr70iaP4rw+dxuuP+yZf+8ybOfMbH+SRJ9fw5FPrWDTZZJvNF/Pnv63kvZ/8CdOzHX70jXcS1xrMdvpEJkY1KuPzshBiDEpEZh3tVoszz/09l/z+BnbacUu++7X38897H+D7Z16HcxGmBmdd3eaSP08wOaa4IioJ8hXNQ1ARodUQJsc8NG3dkNGnEoS4I12JJTlLRkLxgoOqAS9QIJaANkiFfTkc40oxspK5+NBP1ScwAxeTaYRqFDRY+MlcO9XnZS/dnR9+7R18/Avncsibv8z+e+/Kgfs+l8nJFutWzHDldbfy+2v+zhabTvLT7x7Pzs/aganpDnFcx+WD7hBwpuROWCuk1oeXUxtmufiKv3DQy5/HRz5wNMuWLeEvN92BYLyPUphoWhaPKxPjRa1XgmY8DRLSHJJwUumvDPE2I65K0WSeWnER1Oso4UHzTFirbGMJ24J0PhKTG5kk9VkhhoEVUmcoq9Yhs05g9fpZXrbXrvzy9M05+1fXcsXVt3D1n26llsRYB5ssWcBxb9mftx1zAEuXLGRquksUNfwkFxMQ8Hx8WmLYMNtnn5c+l9f/834222wpbznmIDrdlKnpHiYyOKdkmSdeWacMFKzzWW3V8eUZqgbs9ZI6XxQjixYoU0Y6pUEoBlz/U8/ccDTjYYE0qnQY6jz9T6FpERScod2Aet3wxOppMjVkTkouTsnwdkNayVNTPRYuXsiHP3Ak73nnYdy4/G5O+MxpfOQ9R3Dka19GrZbQH2RMTacYqZEVWW3QTOHyRMblr1mbkdTqfORDb8MprJ/pkg4yklqNdetmcDZjvOHAwmxP8iqijNZL83t2QRoqIy1WzN+YUQ6bzNNKO9KEMpJzxQXiWdRsJeDoS9BzqyO8fgWyFDZb4th1u4Sr/ngX71u9gWarQX+QEkUmmIIAVTIRvYEy0+0zPtZm6622JB1kLF68kKTRZvVT60liD7plOiRAhZZvmG0XWD44mzHTSytNId1+n6uvu5Vli4Q9t+uyYa3hX0/UqMVD0xnWyrVKoBlWBEUqQycVVNNUa8Tz9ZsHpN1RJrkv2okOIzGpOiWpGJzqBrJOiRLHOw5RVj60nu+d9luazTYmadLPDL1M6GVC3xoyIhzG23ITE0UJTg2znZTIGLLUMRj4pMiqYZB5AC/NlCz/sVbJrCO1joF1DKwycNC3SubyqEbBxDGTC8f51YW/47obH+bwvR1bPW2W626PeXh1i1bDm0kxfjeIkY1ykMs1rcq8qEGIvWi1ITwkkVcxhWEhPy6J0IHRH3YLuaBYP9LMIz5cTmfgdS8bcOzfmpx61k1YC+9426EsWrzQ0wnzT/V6/eE2LakgflcYEcbHW0yMt1HnfMLFcOVoXiQpmHAe8/FlROdyGyy5U1VYv24d555zIWec8xf22Ek44fApXBfOuGqMOI5RcSXLssKWlmEdRMLOSq3i/CXpKi/Bio70h432mA+ztlJCoYhTh7SUENAbYTNAuI2kdEhlcjFwfPu9HZr1Jqf/6iZ+d83d7PKsLRlv1xkM+uyy89M5+siDSHOMRhWyLGNsLEFEaLaa/PS867jkd7d5WqAMJQRKUNG5nMroyonQ4scVDAZLmllWPvAkT6zewAF7wjeOfYott4bvnz/BX+5cyOS4r3ZhAhMTwpGqRediBTYYYvm+GKUqnlIrIWdC5pB1h4gr1ZbNfJJjEVdd9wXVgnn8iA4RI8058gZQa2hGynfeO8uhL0g4+w9T3HH/FCu7ytr1Kff96zFec+jLqdVrOOurY2PtNqtWreaUH15AL63z1Kp7WP340IaLhqCggtqyfahMMM1wcAyCEUOSRLzoGQmHvTXlyBfPwpjhrMtafOXCxSwYy7mk84CLYccVGtLoGbIvwnEQR6vuPOBV7KK8Ehgiw2VDjgT2P+B0xWUbEG7YqDaPmIOMIqMaNGOLXw12NuKAPTIO2NMx3a2hScw7vtzkvsdbSI4PpZllwYIx/rXyAT71udO56951fOyNGf/3yB5ig91V0EbyLBvNKS9OaTezwnuNsC8EEgNNA+p45KGYU86e4OfXj9OqB0WkkHQpjFDktMqxDX1Bztjrp8KWi/s8e8sU1zM53GwC0zRCxGJYqCFoEhR1BRYURjoyAkVUGzKqENOwO9FgUAODbgxiaBmIGpZYYqw6H4unloULxrjl1jv45BfOZO36Pqd80PK2V/ZxM3HOfAvvZbSyZsjEcslfIgZZRLulpNmwZdUYwAhrZhNuvrfBn+9ssXqqwUTb5tGSH4iwS99poOdSqWYNlSYkX9G+fCxMzcIX3rSBiTHoz0BsmFvQmttCn09EwfQvWBFzs64gWdONCASUrCdETQUwjcSji1YF44aYXeYcSxaPcfkV1/HZr51Pqymc++ke+z8vZbA+wojNkZnADAYNFwWFPaoJHZvwwVNbrFqX0Kzn1HPNKYRGIOdztpuGWk3p9Ar7LBUxDlWlniixcXmLRIg1+mDBOh+NIcIgMyiOTxy1hje/tMdgOsJEEiRkwnxSMBokZ46w310CauKoUFLglKqTKyV7mYB1PIyE863qyPsHfIwxOdHilxdczue+/ht22jbi9I9Ms/O20F8nRFG+8stifxCRhQQxA24gHLmPZa9nr+e0K2JuvLtGZn0k5atUxtcMjUE1yolbIed1WONOEuXRpyLWbEgYb1nSzFV61qyDdtOybGGGQdlmWZ+j9+qw386OtBP5HedCAbCRXEBGwtURzpWWmXCFRDSXJa0VrktVdkZG565CDPCNb41anZ+e/Vu+eerV7PPcmNM/3GHzhUJ/SomjojtmpL6qMrfjPN94/Wlh87Zw4psybD/F5UReKSYBQUuQcBhCh3oRTiGJ4Z4nDO/74UJWPNBm8XiGzfzAREaZ6Qsv3aHDme9fw6AL9boFW6M/kw9+iH4yN0yfv7dOgoBGPK8o5EdXiFdUMLUhgatSnB9pKShMR/6pzEY8/vgGvn36dbxuP+EXn55h83GlP+P7cdGA418wYl1eh67iryV8YCJhYIXedIJLE8TVQRuo1sDFYCPEGsQJUf5jnCAOjAWxEDsl68EzNlV+/Yk1vPqFU6zZEBNFUVnaFIk9b0FjsAm9mTq9ruR0xKB9NqwDzy/AVPUJbsgjNVK5EKXIXQXKluD3I1WzOWohlZwk4kU7WRwDTjgq5YwPdxgTod9zRMaHlepy5pvTcgHoaG+xzoOqGM8H9Ta/oJBX+3+La+Zs2xy6KLpqwIgy6ELbxJz2vmk++Pq1rJs1OGeITdHDH/lCjRMi45PPKuI5ZJWrVDk/jLYGjAjC+IrYqDwY83SijhojCQHXsPNdqt2GHeGjhw94w8v6bL2pol0PnMW5ApaqzpV+C5OaANKtsjekwlsVna+bf8gzruhjabXtzQjYzJFNGz7++g47bDbgo6ctodONSMTlk2cDXRMZkTYbbanTuZxQ3YhWmf9+ndvQnRtMCVWQJKgaVQHheUmwIg40w6aWrRdZsmmLyzIfMzs35N0HnKJwyIfdqaaMbiTKFQuNBOp/1fseqmVJBWQuAgMz2oSoHlg2OPprDa97QcY5J6xiYXuWNeuV/qAgX9mKf3QBdCFlcjWq/qVVREFCJpvfNUaD9t/Rll1GYdlSAqDavitz9Du1bD1FLVnf+cmUIcRRUcwSDRPQSrOaSvCFGjg31ZGm7LlCXhrok5bhbMhyLat3OUfHZPTWOV643YCL/vsJnrvDehrJwM+cVuVqCtHESmFeRtR2RgQBSzJJMDmy4Y736ph5FEdcGRQd7RFDggZK35QhgZSNjkAHosxd1SPmbcioK2HZgBwwHCgTYFBzTF5OByxbVgOpGdG5rbGjTSOh2VD1iKuq0mxYpgeO3gAWNAw4E3hBqTY06jxCsPOYz3D9+DDe5tTEwElo8DUjLWXDrRMqc+UT5COaMHuFLPNUj8hokDUrzvrXarX8Qin0sxxbMsMkz4hgIiVLKbPIqgirDzGtM9Rj5/u+FGwKmfWNtxJk6zKasIZ9z3ny12g7yKDXFxomptnwFkio7qBhrUYrO1DnkK+0+v6QvSI5HC1FyCdBQUKrHrzATUp0Mog4MrVMzeQmJ1+NiYGFE56Ol3Zz/nze3F0bc/S6wsrHPO6/dIGybInAwDAYGCIjECnTA+WptcrWiwRxplKlE1GcMyQJUHc8tUZ4csqQxBlbL1XqbUM2I7iiZy2s+ZYAX3VLZlh+8xfh6Zs4dt1ayNJhk164+gkYcHO1LbQK5ajMUcQLFRpiF8iLybxaYqNyaMPeJ2uV2pjlrMuUk85qsKCl9FN/k/U6bLOp8v7Derxi95RBx2erJrGcfnmdn11Z46EnDGkWsWjS8aKdHR89MmO7TYXBrKHWzPjYj+qcf22Dn5wwzWEvUvrTPgwU8INfg8c3OL5+Zp1r/95k9VRELbZsu1nKEfv0OfblKQx8ECPDwu2QkFvg/E6px/DElPLmr23Cuw+Z4RvHdRgMhDhXX5lDP5ccoR0Rl60GQ1olcc0TDcVzVdO0oo2lc3haQfuRWjCWNesNT62JqImj2fB9umvXRzzwSMTNdzW4+AuW52zjEdcTftLgtIubGGCTxRmTE47Hn2pw3pUxN9414MyPddl9a0FTeOJJQ79neHK9gLF5f7GvBUcJPLTecfSXxrjjvgatZsbmS/t0esItd8fcfIfh9pXKN4/t4lIt5W6KZ3TOLwjrhsbZiLCobWnXfQ7joYyorGGYUJLTeUJv2TEaSOBowB0PzdIc+T0JmHEyX+Cvw3pR2CIkYfjolHpi6afKC3ZO+d7xHQY9w5Mzwnu/Vefmu2pcfEODPXbtcN5lwpmXNlg8obz9kD5v3X/AeB1WPJzxxXPa3H5fnY+eKlx4Ypd2DWqJ73ZPoqDTvVw6jk+f1eLuB2rssl2Pz7xphudum9IZKOdcW+f0S+v87PIau2+T8vZX9OjNOG/a8s6Tegu6PaXZEFxqwAZdPRKBRrQaEdSsnywT0581iCi12IFk2NQM44VcjlfKLvyhXIGMOOIwQjIlbBCwvIq4dtjpUo1nR0NdESFzkNQjJpYaliyGpy1z1GtCpx/Tbvo49/zrWziNeeWLLSe+I2PbRXUmG0323RNOfnuXiXHlzvtj/nI70PAwhnUG54Ypn3NKUrPcfj/8cUWddtPymTfNsP/zMyYiwxZjwsffMMuBe85gneO862r0+t7pF9UzNZbP/aLGSz6ymLd9p83DU4rGnsbuORERNA03PyQc9sVJ9vvUJL+6wVFrWJK68pu/GQ772jhrO84LqLsACXA50JQ79YJDW8DColQoMCYsEGsgpUTBeh5tv1RhlBpgHbTryt//CW/57zpv/mLCgR9rc+s9TQ7fr89xr+qy7omYR56qk9RjDt7T4XoJ3YEHoNO1wnO3g2dsndHpwZ0PC8SuIuJRaEc7BGqOOx4U1k87tlrW5wXbp6RrFUdKd5DhepaD9+hRix2PPCmsWlc0WEOtCedc3+Srv1zEM7ayXL58jBPOGCMTg1OPotYToTMrvPVbi1k/k7BwPOY931nMX1eCa3rU9JrbmqzaABJp2WetGmb3UslRVKtJIaUCuo5ka/4R8yTFlQnHMNMLdBwLZNE64tjx1Hq4+C+GS26IuftBg4oPL2f7MZiIzBlMLEy0fAIVmWH8H4uyaMxhndJNc8EOcVXxy+L7nWO6B4PU0qqlRJqh6rPsyPg68ngL4kjJrA8MShTLKJfc1GLfXXv8/Ntr+dTRPf74jxb9AWy6yGBMQqMOd9wX89ga4fxPTHHh56cYawlX3hoTLRzwnKf3GW+mPLpWhlLaaioocWXhhNFbBfR1xIrOte9lqjxULamEoWUJz28viYROT9hnD8uXjx0w6Bn6OL7164gLrmnx+UnlhyekTIwJ/ceEfz0h7Pt8SzYT4Yynig9S5ZGnDHEsbDJpK6VG6yQ/I8JPgB0oyyZS6nHGo6uFNbOwxZilN/B5R2PcsfJxQ7cvbLGJY7Ltz5gohmHpZMrvlrc569wmD6/xba9nXZcw26uzbiZmQVsZbwtoxCkXt9htuz5jDcdtK2MuvjLmtjubdHoRrVowwKMlx4qUvlTr0DrMs2IZ0d+vlGNU5hVyL7NLHSKTVg2T446ddhGYjmARHPq44/fLhZVP1EGUXZ+u3HJvxE//UOeVLxiwxSYG+gLNjHMui7j3kYTxtuN521voS6mCNda0xOMZY1mOJxt4ztMcixdkPL465vuX1fnyf83Qbnr9ilVPwZlXjoEYdtu+y9JJpTfjE0abxrz30B63rqzz0dMW0mwIzYbhv89aQuZgr11mOHD3lC2XwHEHTfODS9q0GwmNuuGvd41x9a1tMgdvesUG9tzBkXW9WljYfFF2jhaVMBn1wAE1cX5tmzDFkBFeDNWms1xLZ6xheGoq5qLfC2TCdB/O+n0dxbA0X9HvPGjAJcsNdz/Y4OiThSP27rF0gfKPlQ0u/HOTqY7hzfvPsOvWSrZBUWdp11P+fIejNxB6XYOqMNF0HL1vxptePuCL59Y4+/ctHn9K2Xf3Pp2e8qs/trj9/iaTE32Of1UXzXwsH0URaRqxy9aGG0+Z4qb7Yz743UWk2YBffGoanOGZm2e045i0J3zlnTN85PVrOffaBiedtYhPv2E9+z+nT6tmedpSIe35DiHRkfNwtGAUhkVGmcsQVSUuJL3m4CIygixJKMUYEOsMdAdCN41ZfidcdfMQO2rWI7bdPOWE1/dx3Zidt1ZOPb7DCT+Cv9/b4Mbba0TiV067pbx+72lOflOHtGvI1PLEWqXThR9fUud7/VysyQm1hrLHDuv5xOt6rFrv+Pkf2pz7hzZnX9kAhEZN2WbzPl99+yy7b2PodQwm8jF93BBuu99w8S0LuHJ5g7/fF/HN90yzx07AtGJtRJrBwGX88ipYfvcYP7tqjJ2f3uHdh8wyM2U48Rct3nNAj2du4UgHEAUBiVY9bkXISUahckA2/P3dOmYewWlSSbFDqQid56wi35ovxHXDLfdm/PYmoVlPcvjYn2+zZBwO2D1js8V+RalCrQWr1jh+sxzueCCiNzAsmVBe8qyUA3fr41Kw1hJHjtOvNtz3WEyzNkQR0ww2XaQcu++ARuSo1RxX3R5z7T8SVk/F1GLlmVtmHPb8jC0XQ6/je3xVIlKNaE3C9y8W3vvdSV78rD7vPHiGN+8jHi4h88SCKGLGZuzxoQnWrq/z+pdM8cnXddhmqbL8PuGgzy/g/BOm2ffZjn7P5EWaQPVR5xGIEJlzagfq8gmQh3HUAsVaRlBMGYJOAQ5flOKiRKA+bMOsiHX0hdR6PMV6Wg+NBKQxdOKIwsDS7Ra1Xf8w9WaOgrkgl89vKp1V3zTtoFlXSFwFKnA9oZ8ZokhwzuSlDC8sMlD41yrHNpso4y1DdxaMZJicaugwmAhue0CZqFuesXWG6xj6qRLFSid1NGOPkErl/JyAGTFnIvKFawKSs1pk6rb/o+PmYRxxQMMebSyWOaJPITZiRJBkHo0cAc18BBPHgtQ98tnr5ROa1wtqsSOKLVlfyZyU3BlroVVTJC7MpLe7/RSSyDu+yEBch6wPaTbkYHq9OF/MSZo+QUr7pkQ0a40ihLReznIAvZ7DYFEcsSjRmELHm0FTdjApjRaQKf3BSFe1bkxKMSzghdGQDYhZcw4gCHxBQVKaQ5H3BfInp5Xb7nc0a2ZYmxAhtcqOmyvLFsasnnL8dbljhy2VnbYQeh1FsJjYcucjyj8fUfZ+tmOyBVkm1GNHPRFuvDfh9oeE3kDZZMLyop0ytlosdDtCHAtrZ5Xrlht22UbYfguDTX2tVcVjPZnCNX8TJlrKHk8XXCbU60qnl3L9XQmPro1o12G3bVJ22sIx6CiROB5e67h5ubDXMxyL2l7WRvK224tuFJZOwPOfrrhMhgUmkXmVo8tD6kINjUIxa7STvozxC20mHVnYwdayFuIxxy8ui/j46S0WjUfMdnIZllhYu0F54wEdzvq8cu4l8PFTGzxt8z4XfKbPTsug24U4gRPPqXHhNQln//cUb9zHm5XVs8JHz2zzh1sS1mzw2Xar5thqWcZn3jjLES/0+cd5f6jxgW9N8LaDO5xxQp8sjcD4a8QN5ZZ/whFfmuDpm2dceVKfRRPCnY9a3vfDFrfd12C2a4iijKWTKcceMMOHD+nRjB2f+1WDM347znfe/xTvO8Qxvd4w3nb89R7hqK8sYMctLdd8fobJ2GE116uec2KfBOF8cGyKDkunMeUpJblMvLqSglJsOS0TCal0PxYa+hihXY/YdtOMp23hsKkPAdbNKHvt5O17f6BMtCPWb4j44A9ifv3ffWI8p1QMtNu5/huQKrz3h20uvzFhk8mMN74iZeGY4+Z7Y1bcV+ed30zY5KQNvOx5XkuuscDkKmka4Fg5LcYp402IjfE9BCbjk2c1uPmeMZ67fZ/9njfNo08YLvlrnRN/PMGStuU9h/aY6RuSNqTWYz2F7FRvIEw0hTgyZKlgkiG1TSvaVmHKGxRknFQYD7E/qoAkJNrKvEc2UGk6G1LcfQF+Q1d5/rN6fONjCmuNJ984h+srzDoiVfqDiGWTyl//kfA/Fww48ZgBvW6CyfV5VB004bzfN/nDLTU2mUz56nEdjnypg4Fjbd/x2XNb3PtQnU0X+jA4SrzE2JB5VVXfjURz0SWlVVMeXS3c81idseaAz//XNC99MTDd5ZRfdbnhDuFVz+ng+hBFSqaOuKaYGjQShyRQq+fy3qJeiSAQOffKBDpi82VeOD/vyExjo9k6YrMJGRVyo8xpBZGRNlYq53xFImzoGB57MKM3lWv8G2Vxy9GuZWU3YqupLByzfP83dV68U8b+z/G8TClISqpceVtMbwAHvaDPkS+zTK+JGWsJixZEnPK+AZgMsgiswZg4iNLmlT0t/1gnjLcstTgjos4PLk7odHrstFnG8YdlHH+YJVvn/bLLkcv1HeWJtY7pDTCRwlOdPB8JusJGFeAL/1g9sjEg7ioaxYjLdF3ssI8QyyZ5y+BIs4eOkOcZlhx02CHoHLSbcP2tTV7ybr/yrVP6qeWik2Z40VKvHzEzC/vt6eh1lZ9cXOcTP2mx28mzNOpeJCkyPnx8ZI0X3dtlW4cbRNRqhp9dX+fm+xIaNa/jvOu2A951uMs7KDd+no1Xy/VP1k8dmy4yvHX/Lp87u8ZvbxjjihtrbL50wI5b9Hjrvl0O3i3LBf2EiRb8+IqFnHZpflRKTuJpJLnmdNgRGco9lNzZUdWsYe+RREbcQB+JUVlBFD3X9/CbalVfQlr6UOt/2Dzhci1lv8XHWxnLJi028/bcOkuzlkd6+a2kfeUzb+lz/W0Jdz8Y86Vf1KjX/YqL4hgpKCAmInUmP7005gdXjHHTXQkLJzI6A2WvZynvem2nZEyoyAizdbgePV7vMMaSzsYcf5Bjx03XctENMXc9ZLjnoYRHVtW4dkWL04/fwOF79yDy8sULxlPGG3h7bzy6+9iauLTzOh+3NhTAmns4Tn58q8GJWxGr1K7HmbeJSiAsJSNN29UErRrn+hBstuvYffs+P/5wn+6GPMYVS5YKDIZ8qtmusukiy+ffOsNx32xz0fUNGg1lrOWhY6krmy22RPfVuOneGpL0iLKIbx03Q08d19+R8PVf1lk86VUYRYzfky5oWRLrHad12EywmQOX4dyAWCw2U171POVVz+uxZkr5+8N1vnhek9vurXPxTS0Of3mfRi1iNo1524E9PnBIn6m1ynhLue6f8PovLCnzjLBTYt66o46eHFv0XzliI9ebHhPXpF07bWIxYV/EHCG1UKw6rA1oBs6iuY4CsdKILY3EEZXlO/XnC+SsY7dBee3zLcfsN2D9TK7NVnS8GDjoeSlxzfCX21t875IEjTNe8GzLPntYXG6f0zQgieEpb9Kw1Gt94rhPLeljotRTY5xFNSPSjHXdlGO/E/H6LyY8OQWLJw377TVgt+169DJBIl/8NcYQRYZIahhXpyZ1YkmI1eRNHi7o4tEKMU61Kuo9fNGbkjgyJu276chyTbzZc77yQP/vr/mjtOKDdDp1Bonma9EcHrwgVI8hcqSZpZlYbrtHOOrTMS6fjE5X2GXblC+/O8U5yaWD/W7odYQTj+lx0z0xDz9ZI4kUE8XQjTh6b8dVK3pc+tc2Xzx3IZfc2GfTxRmPPZVw10MJzjmesaWDyK/uVs1x5wMxR36uhU29oOuGGcP7Dk3ZdDG51LEjNo4n1ggX3dDApjGvXRPxgp0sa2eEP93RBlH2eXbqzynIPF3HZkPERPHtsEYMgq2YFhll9WvQi0ARYThUcdKKDDP2j7LvdQ/E+QD/BMzBooILoYZQ+TYgHLnirK1y8Tn6meXx1XDvQ96BRkaY7hqmugbwonzOJrTr3h6lVlg0HvHNd2W8+WsNOtNCu+nhkEQNP3pPjy8scfz6z3X+9I+YQZbQrMFWmwx4zyFd3vvKFGaEmklxNmLVGrjv4Rp+aytr18Xss2vCjlv0Sy2JNBN22lz5xcc28LnzWtz9UI2b7haSRFi2yHHC4VMc/WILM4Zm3fuxhW2fSJk8oWrXDf00op5kNBI3lHMLT+mWUPK5qhckpcw3Pym1l7j3/bV09oEVSTPZIT/MJxrKFYwwgYMCvadqKOs7jntWKXEkeeOCjw5SC5stULaYtKzvGO5+Ima7TRxLxjz7QDHUa3DPKljXMey6BSRGyJySGIiajpWPO1Y8mDDbNywdd+y6dcpmi5VBRxAs6zqWlU8qxviTMQq+ZpbB9sugncDfHoIFTeWZmziyTGk0lemecNtDMaunI2qJstPmju0217zzRVg1Izy0Tth5c6VuvPSyQcmc45YHlSVtZfslYDMNeEMBUC8yn8ibTeqRSbvZvckWjV3Z4YrB8CjDfxxyVK1VP89OZxn5UYaEReawW7ykMvocMIqct506Dws0E9JMiCIwNfXgnIuGZFYr1BLffmgHRaehy0u/Qr3ui/DFCnA96KV+lat63CaOHfM16KYDwTmo55FYL/NYlbWeuZfUhzL2ZEJvUFS3DEnkRyEbBGfO539HNU9fHKSeJjCarhbnlJWdkcPTwv1RhjPuDfE+f/BHGZKfpiqcpP1bD72iNlE/INuQZiIaB8pLQ25QYO/KPoCKSBNzZM9EqsdiiWiFT695nVlkWM4rUngvzalBe1pFEjaXGfZ9wiH9oOiINJDTWqiQjEMRkeJgIyND2EBzQaaiGya8X+tCJWGtKO/KSFf8UC1Ls2Qsju10+vto3+teiZ4oIic5H0Z/Nnc0Yt5lO4O1JiZS69xclLSa5oe6tCan7sfis+JISuWvcuC8mQgmUL0SreRwhufJu+BwH4dgiUWJpfrZ8nQOFeKgadxrOHlZMZPbXVMIuIyg87GB2GguvR9IChRnVJqg9yuIDCMpCCdhY0JV5l9KZSeDOnUmNlHWzdZG8C4U+OxJ8x/onN580CFRM/6tS9W6LA93Kyl29W+Zt928eszs8N+uKmZUAoDz6K4FPbui84ln6vznV+pIL5COqsfrRuBiMBUTJhXREkZO5GbOKTJaOWMH8RL/zqlGEc4kJrIz7tBk/+vmHujsv8SfeZ487/JLXLd/XNSQSCJVlyt2aNmQIFROFigBJ1Mp4IQcepXwKLVAAqA4cjA/dE0KuylaNk9IkNgU5qtyXkuF6qcb1++XoUSByEii5AqpsZCI5oa0KheYYmVe7Z+heka+L3z/mzMGjRpR5DruuGT/6y7Ra/aJi8GfF0Apzjwf3HTAcUkzORUL6cBaY3xkVC0+jx7SrCOHec49A0tllOA7z2nUWq1kF85fZO7RuarD5oZSm0f+zZlEOtJrplUXOpe5UOX56Hw1X2VkKkCd2qRmIiJIu/Zdtf2u/9HoefIbRbDK8+X/euBhSSs+zdTipdn0wPoTsMSMHsc7V0VKNn5OrVR1qjUE0TWsxI0edZgfSaUSaFmPakWG1BCd51QjGYEOCqFu3cgxyGHnD4yeQSLhmZtDO+cUNBlPIjfIVqe99J2N/f74m9Ds/McJCCehe/O+2yVx+5SoHh9MqmR9a72zNEZykZ3K2e86t+N+/nMkqTSsFXiJzntAtDKfgkY4OBX5/ULHZ0TDSkd8QeW8l1FMR6s4fkWWOKCLhBxBAeJGHBELtm8vS3vu+ObLr1m5scH/txMAoL88IpIj/Qezvx1yDBJ9ImrGOwMwm5FlvkVd1ImOaP6NKEvMc9w3G9ejnkcOcr4JKQ93Cw/tzvuBQ+ZGGUC7eWTD5hzMLJXQW0buOeSH53MiSWwMjQjEYHv2dpQvxS+96tzRMfz/PAEAeiKGz+aFn9uPqGW2/+oY8xZr2TtKzAKM+kp16lN3nfdo73leK3MA+Te28H/xoo5GXTraeBz0MwQOWbV6IOecYxzDE3sliPqE2OQnL+RniNnUTYnheidyVvzo4ovlyPMHqgifReSk+U+k/19PwKhJKv/9j9dsx8Dt41T3so5dga1Es4WIJnPb28MsWec47eoZ9XMbREJhcQ1OfdKwCO4YEsZGlR5HbJAG/y9zarkbkcwYHsGXAuuAhxFdIUR/imKuk72uWbmxsfp3f/4fL7y2C05av5wAAAAASUVORK5CYII=';
 const K='eng-a2-proto-v3';
 const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d840854';
-const CONTENT_VER=13,CONTENT_DATE='2 December 2026',WEB_APK='2.6';
+const CONTENT_VER=14,CONTENT_DATE='2 December 2026',WEB_APK='2.6';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}};if(d)['srs','xp','sitd','stod','spk','rvd'].forEach(k=>{if(d[k])S[k]=d[k]})}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
 try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
 const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
@@ -4566,7 +4838,7 @@ function settings(state){
     <p class="segnote">${SOME()?'<b>Some:</b> lessons, hints and explanations in English. Urdu meanings and explanations are one tap away.':'<b>Full:</b> everything explained in Roman Urdu and English, with Urdu meanings. Choose <b>Some</b> when you are ready for more English.'}</p>
     ${SOME()?'':sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
-  <h2 class="sh">Display</h2><section class="card scard">
+  ${remSettings()}<h2 class="sh">Display</h2><section class="card scard">
     ${seg('theme','Theme',[['system','System'],['light','Light'],['dark','Dark']])}
     ${seg('size','Text size',[['s','Small'],['m','Medium'],['l','Large']])}
   </section>
@@ -4700,7 +4972,7 @@ function pick(j){
   if(quiz.done)return;quiz.done=true;stopTimer();
   const q=quiz.list[quiz.i],tout=j<0,ok=!tout&&quiz.opts[j].ok;
   document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(quiz.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
-  if(ok){quiz.score++;if(quiz.k==='wr')S.wr=S.wr.filter(x=>x!==q.id)}
+  if(ok){quiz.score++;addXP(2);if(quiz.k==='wr')S.wr=S.wr.filter(x=>x!==q.id)}
   else if(!S.wr.includes(q.id))S.wr.push(q.id);
   save();sfx(ok?'ok':'bad');
   const last=quiz.i+1>=quiz.list.length;
@@ -4727,6 +4999,7 @@ function result(){
     <button class="pill mix" id="home">BACK TO HOME</button></main>`;
 }
 function back(){
+  if(growBack())return;
   if(['pro','pq','pres','plb','pmis'].includes(view)){proBack();return}
   if((view==='quiz'||view==='result')&&quiz&&quiz.from==='tquiz')tQuiz(curG);
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='home'){home()}
@@ -4745,7 +5018,7 @@ function back(){
   else home();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,[data-bl]');if(!b)return;
+  const b=e.target.closest('button,[data-bl],[data-tw]');if(!b)return;
   let nav=true;
   if(b.dataset.tab){tab=b.dataset.tab;home()}
   else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='dict'?dict(''):g==='pos'?groupList('pos'):groupList('tense')}
@@ -4753,7 +5026,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.vcat!==undefined)vCat(b.dataset.vcat);
   else if(b.dataset.vlearned!==undefined)vLearned(b.dataset.vlearned);
   else if(b.dataset.more){S.td={day:dayNo(),ids:(S.td?S.td.ids:[]).concat(pickNew(+S.cfg.goal||10,S.td?S.td.ids:[]))};save();vCat('today')}
-  else if(b.dataset.learn){const id=b.dataset.learn,has=learned(id);S.lw=has?S.lw.filter(x=>x!==id):S.lw.concat(id);if(!has)markDay();save();nav=false;if(!has){const fin=view==='vcat'&&(curCat==='today'?today().every(w=>learned(w.id)):catW(curCat).every(w=>learned(w.id)));if(fin){sfx('complete');confetti()}else sfx('pop')}
+  else if(b.dataset.learn){const id=b.dataset.learn,has=learned(id);S.lw=has?S.lw.filter(x=>x!==id):S.lw.concat(id);srsLearn(id,!has);if(!has){markDay();addXP(5)}save();nav=false;if(!has){const fin=view==='vcat'&&(curCat==='today'?today().every(w=>learned(w.id)):catW(curCat).every(w=>learned(w.id)));if(fin){sfx('complete');confetti()}else sfx('pop')}
     if(view==='vcat'||view==='vlearn'){const card=b.closest('.word');card.classList.add('gone');setTimeout(()=>view==='vcat'?vCat(curCat):vLearned(lCat),320)}
     else document.querySelectorAll(`[data-learn="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',!has);x.textContent=!has?'Learned ✓ · tap to undo':'Mark as learned'})}
   else if(b.dataset.lesson!==undefined)lesson(+b.dataset.lesson);
@@ -4769,6 +5042,12 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.gr){growClick(b);nav=false}
+  else if(b.dataset.sq!=null){sitAns(+b.dataset.sq);nav=false}
+  else if(b.dataset.stq!=null){stoAns(+b.dataset.stq);nav=false}
+  else if(b.dataset.tw){twShow(b,b.dataset.tw);nav=false}
+  else if(b.dataset.slv){S.cfg.slv=b.dataset.slv;save();speakHome();nav=false}
+  else if(b.dataset.rem){const v=b.dataset.rem;S.cfg.rem=v;save();reminderApply();toast(v==='off'?'Reminder off':'Daily reminder at '+v+':00 ✓');settings();nav=false}
   else if(b.dataset.dq!=null){dict(b.dataset.dq);nav=false}
   else if(b.dataset.pro){proClick(b);nav=false}
   else if(b.dataset.plv){S.cfg.plv=b.dataset.plv;save();proHome();nav=false}
@@ -4797,7 +5076,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value);else if(e.target.id==='ds'){dictQ=e.target.value;dictRun()}});
 window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
-applySize();applyTheme();applyLvl();
+applySize();applyTheme();applyLvl();srsInit();setTimeout(reminderApply,2000);
 home();
 setTimeout(trackStart,1500);
 acctInit();

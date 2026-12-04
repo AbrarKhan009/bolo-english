@@ -6,7 +6,7 @@ let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}};if(d)['srs','xp','sitd','stod','spk','rvd'].forEach(k=>{if(d[k])S[k]=d[k]})}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
 try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
 const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
@@ -252,7 +252,7 @@ function settings(state){
     <p class="segnote">${SOME()?'<b>Some:</b> lessons, hints and explanations in English. Urdu meanings and explanations are one tap away.':'<b>Full:</b> everything explained in Roman Urdu and English, with Urdu meanings. Choose <b>Some</b> when you are ready for more English.'}</p>
     ${SOME()?'':sw('urdu','Show Urdu script (اردو)','Show the Urdu spelling on word cards',S.cfg.urdu)}
   </section>
-  <h2 class="sh">Display</h2><section class="card scard">
+  ${remSettings()}<h2 class="sh">Display</h2><section class="card scard">
     ${seg('theme','Theme',[['system','System'],['light','Light'],['dark','Dark']])}
     ${seg('size','Text size',[['s','Small'],['m','Medium'],['l','Large']])}
   </section>
@@ -386,7 +386,7 @@ function pick(j){
   if(quiz.done)return;quiz.done=true;stopTimer();
   const q=quiz.list[quiz.i],tout=j<0,ok=!tout&&quiz.opts[j].ok;
   document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(quiz.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
-  if(ok){quiz.score++;if(quiz.k==='wr')S.wr=S.wr.filter(x=>x!==q.id)}
+  if(ok){quiz.score++;addXP(2);if(quiz.k==='wr')S.wr=S.wr.filter(x=>x!==q.id)}
   else if(!S.wr.includes(q.id))S.wr.push(q.id);
   save();sfx(ok?'ok':'bad');
   const last=quiz.i+1>=quiz.list.length;
@@ -413,6 +413,7 @@ function result(){
     <button class="pill mix" id="home">BACK TO HOME</button></main>`;
 }
 function back(){
+  if(growBack())return;
   if(['pro','pq','pres','plb','pmis'].includes(view)){proBack();return}
   if((view==='quiz'||view==='result')&&quiz&&quiz.from==='tquiz')tQuiz(curG);
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='home'){home()}
@@ -431,7 +432,7 @@ function back(){
   else home();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,[data-bl]');if(!b)return;
+  const b=e.target.closest('button,[data-bl],[data-tw]');if(!b)return;
   let nav=true;
   if(b.dataset.tab){tab=b.dataset.tab;home()}
   else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='dict'?dict(''):g==='pos'?groupList('pos'):groupList('tense')}
@@ -439,7 +440,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.vcat!==undefined)vCat(b.dataset.vcat);
   else if(b.dataset.vlearned!==undefined)vLearned(b.dataset.vlearned);
   else if(b.dataset.more){S.td={day:dayNo(),ids:(S.td?S.td.ids:[]).concat(pickNew(+S.cfg.goal||10,S.td?S.td.ids:[]))};save();vCat('today')}
-  else if(b.dataset.learn){const id=b.dataset.learn,has=learned(id);S.lw=has?S.lw.filter(x=>x!==id):S.lw.concat(id);if(!has)markDay();save();nav=false;if(!has){const fin=view==='vcat'&&(curCat==='today'?today().every(w=>learned(w.id)):catW(curCat).every(w=>learned(w.id)));if(fin){sfx('complete');confetti()}else sfx('pop')}
+  else if(b.dataset.learn){const id=b.dataset.learn,has=learned(id);S.lw=has?S.lw.filter(x=>x!==id):S.lw.concat(id);srsLearn(id,!has);if(!has){markDay();addXP(5)}save();nav=false;if(!has){const fin=view==='vcat'&&(curCat==='today'?today().every(w=>learned(w.id)):catW(curCat).every(w=>learned(w.id)));if(fin){sfx('complete');confetti()}else sfx('pop')}
     if(view==='vcat'||view==='vlearn'){const card=b.closest('.word');card.classList.add('gone');setTimeout(()=>view==='vcat'?vCat(curCat):vLearned(lCat),320)}
     else document.querySelectorAll(`[data-learn="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',!has);x.textContent=!has?'Learned ✓ · tap to undo':'Mark as learned'})}
   else if(b.dataset.lesson!==undefined)lesson(+b.dataset.lesson);
@@ -455,6 +456,12 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.gr){growClick(b);nav=false}
+  else if(b.dataset.sq!=null){sitAns(+b.dataset.sq);nav=false}
+  else if(b.dataset.stq!=null){stoAns(+b.dataset.stq);nav=false}
+  else if(b.dataset.tw){twShow(b,b.dataset.tw);nav=false}
+  else if(b.dataset.slv){S.cfg.slv=b.dataset.slv;save();speakHome();nav=false}
+  else if(b.dataset.rem){const v=b.dataset.rem;S.cfg.rem=v;save();reminderApply();toast(v==='off'?'Reminder off':'Daily reminder at '+v+':00 ✓');settings();nav=false}
   else if(b.dataset.dq!=null){dict(b.dataset.dq);nav=false}
   else if(b.dataset.pro){proClick(b);nav=false}
   else if(b.dataset.plv){S.cfg.plv=b.dataset.plv;save();proHome();nav=false}
@@ -483,7 +490,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value);else if(e.target.id==='ds'){dictQ=e.target.value;dictRun()}});
 window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
-applySize();applyTheme();applyLvl();
+applySize();applyTheme();applyLvl();srsInit();setTimeout(reminderApply,2000);
 home();
 setTimeout(trackStart,1500);
 acctInit();

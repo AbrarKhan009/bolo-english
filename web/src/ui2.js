@@ -10,11 +10,12 @@ function homeLearn(others){
   const n=S.lw.length,t=curSet('today'),goal=+S.cfg.goal||10,doneToday=Math.max(0,goal-t.length),pct=Math.min(100,Math.round(doneToday/goal*100));
   const tg=GR.tense.ids,pg=GR.pos.ids,tm=tg.filter(ldone).length,pm=pg.filter(ldone).length;
   let h=`<button class="dsearch" data-go="dict"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Dictionary: search any word…</span></button>`;
-  h+=nudge()+`<h2 class="hsec">Vocabulary</h2>
+  h+=missionCard()+nudge()+`<h2 class="hsec">Vocabulary</h2>
     <section class="hero"><div><b>Today's words</b><small>${doneToday} of ${goal} learned · daily goal ${goal}</small></div><div class="ring sm" style="--p:${pct}"><b>${pct}%</b></div>
     ${t.length?'<button class="pill" data-vcat="today">START LEARNING</button>':`<button class="pill" data-more="1">${goal} MORE WORDS</button>`}</section>`;
   h+=hCard('data-go="vocab"','📚','All words & categories',`${n} of ${W.length} learned · ${V.length} categories`,'',n,W.length);
   h+=`<h2 class="hsec">English Pro</h2>`+hCard('data-pro="home"','🚀','English Pro',`English only · ${S.pro&&S.pro.lvl?'your level: <b>'+S.pro.lvl+'</b>':'find your level A2–C1'}`,'Level test · weekly challenge · listening',null,null,'prohc');
+  h+=homeExtra();
   h+=`<h2 class="hsec">Grammar</h2>`;
   h+=hCard('data-go="tenses"','⏳','Tenses',`12 tenses · ${tm} passed`,esc(LX('ta hai · raha hai · chuka hai','I go · I am going · I have gone')),tm,tg.length);
   h+=hCard('data-go="pos"','🧱','Parts of Speech',`8 parts · ${pm} passed`,'noun · verb · adjective…',pm,pg.length);

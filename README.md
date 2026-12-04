@@ -42,6 +42,13 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 | 🚀 **English Pro** | English-only section for intermediate and advanced learners: **level test A2–C1** (32 questions, new questions first), **weekly challenge** with a **leaderboard**, practice by level, a timer on every question and a **My mistakes** list |
 | 🎧 **Listening & dictation** | 60 dialogues and announcements read by a man's and a woman's voice (phone text-to-speech), plus 60 listen-and-type sentences with Roman Urdu meanings |
 | 💬 **Explanations** | Every English Pro answer explains *why* it is right and the others are wrong, with a Roman Urdu translation |
+| 🔁 **Smart review** | Spaced repetition: learned words come back after 1, 3, 7, 21 and 60 days until they are mastered |
+| 🎯 **Daily mission & XP** | Learn today's words, review what's due and earn 50 XP — XP for every word, review, quiz and story |
+| 💬 **Real-life English** | 8 situations (job interview, doctor, bank, airport, phone call…) with two-voice dialogues, key phrases in Roman Urdu and a quiz |
+| 📖 **Reading stories** | Graded stories A2–C1 — tap any word for its meaning, listen, Roman Urdu summary and 3 questions |
+| 🎤 **Speaking practice** | Read sentences aloud; Android speech recognition shows which words were understood (APK 2.7+) |
+| 🔔 **Daily reminder** | Optional notification at a time you choose (APK 2.7+) |
+| 📖 **Offline dictionary** | 26,000+ English words with English definitions, examples and synonyms (WordNet 3.1, © Princeton University), plus the app's 3,010 words with Urdu |
 | 📈 **Progress** | Words learned, quizzes taken, average score and a daily streak |
 | 🔊 **Sound & feel** | Correct, wrong and lesson-complete sounds made with the Web Audio API (no audio files), 🔊 pronunciation on every word and example, confetti and optional vibration |
 | 🗣 **Urdu help levels** | *Full* (everything in Roman Urdu and English) or *Some* (English first, Urdu one tap away) — good learners get a gentle nudge to try *Some* |

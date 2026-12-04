@@ -111,7 +111,7 @@ function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].us
 
 function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
-  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  pq.res.push({l:q.l,t:q.t,ok});if(ok&&typeof addXP==='function')addXP(5);{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
   if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
   if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
@@ -191,8 +191,8 @@ function proClick(b){const a=b.dataset.pro;
   else if(a==='lb')proLb();
   else if(a==='mlist'){proMist();scrollTo(0,0)}
   else if(a==='mist')proStart('mist');
-  else if(a==='play')playQ();
-  else if(a==='slow'){pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
+  else if(a==='play'){if(view==='sit')sitPlay();else playQ()}
+  else if(a==='slow'){if(view==='sit'){sitSlow=!sitSlow;b.setAttribute('aria-pressed',sitSlow);stopSay();sitPlay();return}pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
   else if(a==='idk'){const q=pq.list[pq.i];pqAnswer(false,q.t==='dict'?{typed:''}:null)}
   else if(a==='dcheck')dictCheck();
   else if(a==='next')pqNext();
