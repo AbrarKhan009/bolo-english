@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="content-version" content="9">
+<meta name="content-version" content="10">
 <meta name="min-apk" content="14">
 <title>Bolo English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 .brand{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}.brand img{border-radius:9px;flex:none}
-body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0;margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button{font-family:inherit}
 .app{max-width:560px;margin:0 auto;min-height:100vh}
 header{background:var(--hdr);backdrop-filter:blur(8px);color:var(--ink);padding:16px 10px 10px;display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:2}
@@ -54,7 +54,7 @@ main{padding:26px 18px 48px}
 .count{color:var(--mut);font-size:14px;margin:0 0 10px}
 .qcard{background:var(--card);border-radius:22px;padding:18px 18px 22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(15,23,42,.06)}
 .qs{font-size:22px;line-height:1.35;margin:10px 0 0;font-weight:800;letter-spacing:-.2px}
-.bl{display:inline-block;width:64px;border-bottom:3px solid var(--g);margin:0 4px;vertical-align:middle}
+.bl{display:inline;border-bottom:3px solid var(--line);color:var(--ink);padding:0 .25em 2px;margin:0 .15em;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .opts{display:grid;gap:12px}
 .opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:14px 18px;min-height:54px;font-size:17px;font-weight:600;line-height:1.35;text-align:center;cursor:pointer}
 .opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -204,6 +204,42 @@ body.hasnav main{padding-bottom:96px}body.hasnav .go{bottom:72px}
 .lesson ul.urx,.lesson p.urx{color:var(--mut);font-size:14px;border-left:3px solid var(--line);padding-left:10px;margin-top:8px}
 .segnote{font-size:13px;color:var(--mut);margin:2px 0 12px}
 .nudge{border:2px solid var(--g)}.nudge .two{margin-top:10px}.nudge .pill{margin:0;font-size:16px;padding:14px}
+.pill.pro{background:linear-gradient(135deg,var(--g),#7b4dff)}
+.pro .plv,.plb .plv{display:flex;justify-content:space-between;align-items:center}.plv small{display:block;color:var(--mut);font-size:13px}.plv b{font-size:34px;line-height:1.1;display:block}.plv span{color:var(--mut);font-size:14px}.pls{text-align:right}.pls b{font-size:24px}
+.note2 b{display:block;margin-bottom:4px}.note2 p{margin:0 0 8px;color:var(--mut)}
+.plvseg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}.plvseg button{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px}.plvseg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.pq{padding-bottom:40px}.pqtop{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}.pqn{color:var(--mut);font-weight:700;font-size:14px}
+.idk{border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:15px;border-radius:24px;padding:10px 18px;min-height:44px}.idk:disabled{opacity:.4}
+.pqi{color:var(--g);font-weight:800;font-size:20px;margin:6px 0 18px}
+.pqs{font-size:26px;line-height:1.9;margin:28px 0 26px}
+.bl{display:inline;border-bottom:3px solid var(--line);color:var(--ink);padding:0 .25em 2px;margin:0 .15em;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bl.cur{border-bottom-color:var(--g)}.bl.on{border-bottom-color:var(--g);color:var(--g);font-weight:700}.bl.good{color:var(--ok);border-bottom-color:var(--ok)}.bl.wrong{color:var(--red);border-bottom-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chip{min-width:88px;min-height:58px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:20px;box-shadow:0 3px 0 var(--line)}.chip:disabled{box-shadow:none;opacity:.55}
+.aud{display:flex;align-items:center;gap:14px;background:var(--g);border-radius:40px;padding:10px 14px;margin:6px 0 20px;color:#fff}
+.aplay{flex:0 0 52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.18);display:grid;place-items:center}.aplay svg{width:26px;height:26px;fill:#fff}.aplay .si,.aud.on .pi{display:none}.aud.on .si{display:block}
+.awave{flex:1;display:flex;align-items:center;gap:4px;height:30px}.awave i{flex:1;height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+.aud.on .awave i{animation:aw .9s ease-in-out infinite}.aud.on .awave i:nth-child(2n){animation-delay:.15s}.aud.on .awave i:nth-child(3n){animation-delay:.3s}
+@keyframes aw{0%,100%{height:4px}50%{height:26px}}
+.aslow{border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font:inherit;font-weight:700;font-size:13px;border-radius:18px;padding:6px 12px;min-height:40px}.aslow[aria-pressed=true]{background:#fff;color:var(--g)}
+#dictin{width:100%;box-sizing:border-box;font:inherit;font-size:19px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 14px;resize:vertical}
+.psheet{margin:20px -4px 0;padding:18px 18px 8px;border-radius:24px 24px 18px 18px;background:var(--card);box-shadow:0 -4px 24px rgba(0,0,0,.12)}
+.psheet h3{display:flex;align-items:center;gap:12px;font-size:24px;margin:0 0 10px}.psheet.g h3{color:var(--ok)}.psheet.r h3{color:var(--red)}
+.pic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}.g .pic{background:rgba(22,163,74,.15)}.r .pic{background:rgba(220,38,38,.15)}
+.ppts{margin-left:auto;font-size:16px;color:var(--ok)}
+.pans{display:flex;align-items:center;justify-content:space-between;gap:10px}.pans p{font-size:19px;margin:2px 0 8px}
+.pexp{margin:6px 0 10px}.small{font-size:14px}.miss{color:var(--red);text-decoration-thickness:2px}
+.pill.okb{background:var(--ok)}.pill.badb{background:var(--red)}
+.tr summary{color:var(--acc);font-weight:700;cursor:pointer;padding:6px 0;min-height:40px}.tr p{color:var(--mut);font-size:14px}
+.spk{border:0;background:none;padding:6px;margin-left:4px;vertical-align:middle;min-width:40px;min-height:40px;cursor:pointer}.spk svg{width:22px;height:22px;fill:var(--acc);stroke:var(--acc);stroke-width:1.6;stroke-linecap:round}.spk svg path+path{fill:none}.spk.big svg{width:30px;height:30px}
+.ring.big{width:150px;height:150px}.ring.big b{font-size:38px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) 2fr auto;gap:10px;align-items:center;margin:10px 0;font-size:14px}.bt{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bt i{display:block;height:100%;background:var(--g);border-radius:5px}
+.lbl{list-style:none;padding:0;margin:14px 0}.lbl li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);margin-bottom:8px}.lbl li.me{outline:2px solid var(--g)}.lbl .rk{width:34px;text-align:center;font-weight:800;font-size:18px}.lbl .nm{flex:1;overflow-wrap:anywhere;font-weight:600}.lbl b{font-size:18px}
+.pans b{margin:0 .18em}.pans i{padding-right:.06em}
+.pru{margin:4px 0 8px;font-size:15px}.pru span{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.pqs,.psheet{letter-spacing:0;word-spacing:.04em}
+.ptm{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.ptm span{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.ptm i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width 1s linear}.ptm b{min-width:38px;text-align:right;font-size:15px}.ptm.low i{background:var(--red)}.ptm.low b{color:var(--red)}
+.pwhy{margin:4px 0 10px;font-size:15px}.pwhy span,.pexp+.pru span{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.mcard .mhd{display:flex;justify-content:space-between;align-items:center}.mtag{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}.mq{font-size:18px;margin:6px 0 8px}.mans{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -3468,6 +3504,381 @@ const LEN=[
  m:'Use an exclamation mark (!) to express feelings.'}
 ];
 
+/* English Pro: English-only content for intermediate learners.
+   fill:   [level, sentence with ___ blanks, [answers in order], [distractors], explanation]
+   listen: [level, script (lines "A: ..." / "B: ..." / narrator), question, [correct, wrong, wrong], explanation]
+   dict:   [level, sentence to hear and type] */
+const PRO={fill:[
+['A2','Where ___ you this morning?',['were'],['was','did','are'],'With "you", the past of "be" is "were".'],
+['A2','She ___ to work by bus every day.',['goes'],['go','going','is go'],'A daily habit with "she" uses the present simple with -es: goes.'],
+['A2','I ___ my keys. Can you help me find them?',['have lost'],['lose','losing','am lost'],'The present perfect shows a past action with a result now: I can\'t find them.'],
+['A2','There ___ two apples on the table.',['are'],['is','be','has'],'"Two apples" is plural, so use "there are".'],
+['A2','He is ___ than his brother.',['taller'],['tall','tallest','more tall'],'Short adjectives add -er to compare two people: taller.'],
+['A2','We ___ dinner when the phone rang.',['were having'],['had','have','are having'],'The past continuous shows an action in progress when something else happened.'],
+['A2','I don\'t have ___ money left.',['any'],['some','many','a'],'Use "any" in negative sentences.'],
+['A2','My birthday is ___ June.',['in'],['on','at','by'],'Use "in" with months.'],
+['A2','The meeting starts ___ 9 o\'clock.',['at'],['in','on','to'],'Use "at" with clock times.'],
+['A2','___ you like a cup of tea?',['Would'],['Do','Will','Are'],'"Would you like...?" is the polite way to offer something.'],
+['A2','I ___ my previous company and ___ travelling.',['left','went'],['leave','did'],'Both actions are finished in the past, so use the past simple: left, went.'],
+['A2','She can ___ three languages.',['speak'],['speaks','speaking','to speak'],'After "can", use the base form of the verb.'],
+['A2','This is the ___ film I have ever seen.',['best'],['good','better','most good'],'"Good" is irregular: good, better, best.'],
+['A2','How ___ sugar do you want?',['much'],['many','long','often'],'"Sugar" is uncountable, so use "how much".'],
+['A2','They ___ football every Saturday.',['play'],['plays','playing','are play'],'With "they", the present simple has no -s.'],
+['A2','I\'m tired because I ___ well last night.',['didn\'t sleep'],['don\'t sleep','not slept','haven\'t sleep'],'"Last night" is finished time, so use the past simple negative: didn\'t sleep.'],
+['A2','Look! It ___ outside.',['is snowing'],['snows','snow','snowed'],'"Look!" shows it is happening now: present continuous.'],
+['A2','I will call you ___ I get home.',['when'],['while','during','until'],'"When" connects a future action to a moment: when I get home.'],
+['A2','Does she live ___ London?',['in'],['at','on','to'],'Use "in" with cities and countries.'],
+['A2','He ___ breakfast yet.',['hasn\'t had'],['didn\'t have','doesn\'t have','not had'],'"Yet" goes with the present perfect in negatives: hasn\'t had.'],
+['A2','Can you turn ___ the light, please? It\'s dark.',['on'],['off','up','in'],'"Turn on" means to start a light or machine.'],
+['A2','I\'m looking forward ___ you.',['to seeing'],['to see','seeing','see'],'"Look forward to" is followed by verb-ing: to seeing.'],
+['A2','My sister is ___ engineer.',['an'],['a','the','one'],'"Engineer" starts with a vowel sound, so use "an".'],
+['A2','We have lived here ___ 2019.',['since'],['for','from','ago'],'Use "since" with a starting point in time.'],
+['A2','It\'s cold, so put ___ your jacket.',['on'],['in','up','off'],'"Put on" means to start wearing clothes.'],
+['A2','If it ___ tomorrow, we will stay at home.',['rains'],['will rain','rained','raining'],'First conditional: if + present simple, will + verb.'],
+['A2','Neither Ali ___ Sara was at the party.',['nor'],['or','and','but'],'"Neither" goes with "nor".'],
+['A2','I usually ___ coffee, but today I\'m drinking tea.',['drink'],['am drinking','drinks','drank'],'"Usually" shows a habit: present simple.'],
+['A2','The shop is ___ the bank and the post office.',['between'],['among','next','behind of'],'Use "between" for something in the middle of two places.'],
+['A2','She asked me ___ I was hungry.',['if'],['that','what','so'],'Reported yes/no questions use "if" or "whether".'],
+['B1','We\'re running ___ of time.',['out'],['in','off','away'],'"Run out of" means to have none left.'],
+['B1','He has studied English ___ two months.',['for'],['since','during','from'],'Use "for" with a length of time.'],
+['B1','If I ___ more time, I would learn to play the guitar.',['had'],['have','will have','would have'],'Second conditional: if + past simple, would + verb.'],
+['B1','The report ___ by the manager yesterday.',['was written'],['wrote','is written','has written'],'Passive in the past: was/were + past participle.'],
+['B1','I wish I ___ speak French.',['could'],['can','will','would'],'"I wish" + could for an ability you don\'t have now.'],
+['B1','She ___ here for ten years by the end of this month.',['will have worked'],['will work','has worked','works'],'Future perfect: an action finished by a future point.'],
+['B1','You ___ wear a seatbelt in the car. It\'s the law.',['must'],['might','could','would'],'"Must" expresses a strong obligation or rule.'],
+['B1','By the time we arrived, the film ___.',['had started'],['started','has started','starts'],'Past perfect: the earlier of two past actions.'],
+['B1','He apologised ___ being late.',['for'],['about','of','to'],'"Apologise for" + noun or verb-ing.'],
+['B1','I\'m not used ___ up so early.',['to getting'],['to get','getting','get'],'"Be used to" + verb-ing means to be familiar with something.'],
+['B1','The man ___ car was stolen called the police.',['whose'],['who','which','that'],'"Whose" shows possession in a relative clause.'],
+['B1','She suggested ___ a taxi.',['taking'],['to take','take','took'],'"Suggest" is followed by verb-ing.'],
+['B1','It\'s ___ hot to go outside.',['too'],['very','enough','so'],'"Too" + adjective means more than is good.'],
+['B1','He isn\'t old ___ to drive.',['enough'],['too','very','so'],'Adjective + "enough" means as much as needed.'],
+['B1','I\'d rather ___ at home tonight.',['stay'],['to stay','staying','stayed'],'"Would rather" + base verb.'],
+['B1','The new rules will ___ next month.',['come into force'],['come in force','take force','make force'],'"Come into force" means a law or rule starts to apply.'],
+['B1','We need to ___ a decision soon.',['make'],['do','take on','give'],'The collocation is "make a decision".'],
+['B1','Could you ___ me a favour?',['do'],['make','give','take'],'The collocation is "do someone a favour".'],
+['B1','Despite ___ tired, she finished the race.',['being'],['be','she was','to be'],'"Despite" is followed by a noun or verb-ing.'],
+['B1','I haven\'t seen him ___ ages.',['for'],['since','from','during'],'"For ages" means for a very long time.'],
+['B1','The flight was cancelled ___ the storm.',['because of'],['because','although','so'],'"Because of" + noun; "because" + clause.'],
+['B1','He told me that he ___ the email the day before.',['had sent'],['sent','has sent','sends'],'Reported speech moves the past simple back to the past perfect.'],
+['B1','Let\'s ___ the meeting until Friday.',['put off'],['put on','put up','put out'],'"Put off" means to postpone.'],
+['B1','She is responsible ___ training new staff.',['for'],['of','about','to'],'"Responsible for" + noun or verb-ing.'],
+['B1','I can\'t ___ the noise any longer.',['put up with'],['put off','get on with','look after'],'"Put up with" means to tolerate.'],
+['B1','You ___ have told me earlier! Now it\'s too late.',['should'],['must','would','can'],'"Should have" + past participle expresses regret or criticism.'],
+['B1','Hardly ___ arrived when it started to rain.',['had we'],['we had','did we','we have'],'After "hardly" at the start, invert the subject and auxiliary.'],
+['B1','The museum is worth ___.',['visiting'],['to visit','visit','visited'],'"Worth" is followed by verb-ing.'],
+['B1','He was accused ___ stealing the money.',['of'],['for','with','about'],'"Accuse someone of" + verb-ing.'],
+['B1','My phone needs ___.',['charging'],['to charge','charge','charged'],'"Need" + verb-ing has a passive meaning: it needs to be charged.'],
+['B2','Had I known about the traffic, I ___ earlier.',['would have left'],['would leave','had left','will leave'],'Third conditional with inversion: Had I known..., I would have + past participle.'],
+['B2','Not only ___ late, but he also forgot the documents.',['was he'],['he was','did he','he did'],'After "not only" at the start, use inversion.'],
+['B2','The project, ___ was approved last week, starts in May.',['which'],['that','what','who'],'Non-defining relative clauses (with commas) use "which", not "that".'],
+['B2','She is said ___ the best doctor in town.',['to be'],['being','be','that she is'],'Passive reporting: subject + is said + to-infinitive.'],
+['B2','I\'d rather you ___ smoke in here.',['didn\'t'],['don\'t','won\'t','not'],'"I\'d rather" + another person + past simple.'],
+['B2','It\'s high time we ___ home.',['went'],['go','will go','going'],'"It\'s high time" + past simple for something that should happen now.'],
+['B2','The company has ___ its prices by 10%.',['raised'],['risen','rose','arisen'],'"Raise" takes an object (raise prices); "rise" does not.'],
+['B2','Under no circumstances ___ the door unlocked.',['should you leave'],['you should leave','leave you','you leave'],'Negative adverbials at the start need inversion.'],
+['B2','He denied ___ the window.',['having broken'],['to break','to have broken','break'],'"Deny" + verb-ing; the perfect -ing shows an earlier action.'],
+['B2','The more you practise, the ___ you become.',['more fluent'],['most fluent','fluenter','fluent'],'"The more..., the more..." comparative structure.'],
+['B2','We ___ the tickets online; it would have been cheaper.',['should have bought'],['must have bought','should buy','had bought'],'"Should have" + past participle for a past mistake.'],
+['B2','She must ___ the train; she\'s not here yet.',['have missed'],['miss','missed','be missing'],'"Must have" + past participle for a logical conclusion about the past.'],
+['B2','The results were ___ worse than we expected.',['far'],['very','much more','too'],'Use "far" or "much" to make a comparative stronger.'],
+['B2','I object ___ being treated like a child.',['to'],['for','against','at'],'"Object to" + verb-ing.'],
+['B2','The meeting was called ___ because the manager was ill.',['off'],['out','up','in'],'"Call off" means to cancel.'],
+['B2','Little ___ that the surprise party was for her.',['did she know'],['she knew','she did know','knew she'],'"Little" at the start for emphasis needs inversion.'],
+['B2','Should you ___ any questions, please contact us.',['have'],['had','having','to have'],'"Should you have" is a formal inversion of "if you have".'],
+['B2','He took ___ his father in both looks and character.',['after'],['up','over','on'],'"Take after" means to resemble an older relative.'],
+['B2','She managed to ___ the problem quickly.',['sort out'],['sort off','sort up','sort in'],'"Sort out" means to solve or organise.'],
+['B2','No sooner had we sat down ___ the lights went out.',['than'],['when','then','that'],'"No sooner... than" is a fixed structure.'],
+['B2','The documents need to be submitted ___ Friday at the latest.',['by'],['until','till','on'],'"By" means not later than a deadline.'],
+['B2','I regret ___ you that your application was unsuccessful.',['to inform'],['informing','inform','to have informed'],'"Regret to" + verb for announcing bad news formally.'],
+['B2','He is ___ to win the election.',['likely'],['probably','possible','maybe'],'"Be likely to" + verb expresses probability.'],
+['B2','The new policy has ___ a lot of criticism.',['come in for'],['come up with','come across','come round'],'"Come in for" means to receive (criticism).'],
+['B2','Were it not ___ your help, we would have failed.',['for'],['with','by','from'],'"Were it not for" = if it were not for.'],
+['B2','She speaks English as ___ she were a native speaker.',['if'],['like','so','when'],'"As if" + past form for an unreal comparison.'],
+['B2','It\'s no use ___ about it now.',['complaining'],['to complain','complain','complained'],'"It\'s no use" is followed by verb-ing.'],
+['B2','By this time next year, I ___ my degree.',['will have finished'],['will finish','finish','am finishing'],'Future perfect for something completed before a future time.'],
+['B2','He insisted ___ paying for the meal.',['on'],['to','for','in'],'"Insist on" + verb-ing.'],
+['B2','The sooner we leave, the ___ we will arrive.',['earlier'],['earliest','more early','early'],'"The sooner..., the earlier..." comparative structure.']
+,
+['C1','The minister was forced to ___ after the scandal broke.',['step down'],['step up','step in','step out'],'"Step down" means to resign from an important position.'],
+['C1','Seldom ___ such a convincing performance.',['have I seen'],['I have seen','I saw','did I saw'],'"Seldom" at the start of a sentence needs inversion: have I seen.'],
+['C1','The plan sounds good on paper, but it doesn\'t ___ in practice.',['hold water'],['hold on','keep water','take water'],'"Not hold water" means an idea or argument does not work or is not convincing.'],
+['C1','She is ___ to be offered the position; she\'s by far the strongest candidate.',['bound'],['tended','liable to be','sure of'],'"Be bound to" means something is almost certain to happen.'],
+['C1','The company\'s profits have ___ by 40% since the new strategy was introduced.',['soared'],['sored','raised','arisen'],'"Soar" means to rise very quickly to a high level.'],
+['C1','It was ___ a long shot, but we decided to apply anyway.',['something of'],['some of','anything of','a something'],'"Something of a..." means "to some degree": something of a long shot.'],
+['C1','We\'ll have to ___ the cost of the repairs ourselves.',['bear'],['bare','carry on','hold'],'"Bear the cost" means to pay for it; "bare" means uncovered.'],
+['C1','Only after the results were published ___ how serious the problem was.',['did we realise'],['we realised','we did realise','realised we'],'"Only after..." at the start needs inversion: did we realise.'],
+['C1','The negotiations reached a ___ and both sides walked away.',['stalemate'],['checkmate','standstill point','deadline'],'"Stalemate" is a situation where no progress is possible.'],
+['C1','I\'d sooner resign ___ accept those conditions.',['than'],['then','that','rather'],'"Would sooner... than" expresses a strong preference.'],
+['C1','His comments were taken ___ of context by the press.',['out'],['off','away','apart'],'"Taken out of context" means quoted in a way that changes the meaning.'],
+['C1','Much ___ I admire his work, I can\'t agree with his methods.',['as'],['though','like','so'],'"Much as I admire..." means "although I admire... a lot".'],
+['C1','The new manager has really ___ the team; morale has never been higher.',['turned around'],['turned down','turned up','turned over'],'"Turn around" a team or company means to make it successful again.'],
+['C1','The report ___ the importance of early intervention.',['highlights'],['highlightes','lights up','enlightens'],'"Highlight" means to draw attention to something important.'],
+['C1','She was ___ for the role, given her years of experience abroad.',['ideally suited'],['ideal suited','ideally suit','idealy suited'],'Adverb + past participle: ideally suited.'],
+['C1','It\'s not worth ___ over spilt milk.',['crying'],['to cry','cry','cried'],'Idiom: "There\'s no use crying over spilt milk" = don\'t worry about what can\'t be changed.'],
+['C1','The figures don\'t ___; someone must have made a mistake.',['add up'],['add on','sum on','count up'],'"Add up" means to make sense or to be correct when calculated.'],
+['C1','In ___, the decision to expand was a mistake.',['hindsight'],['sight','foresight','insight'],'"In hindsight" means looking back now, with what we know.'],
+['C1','The CEO\'s speech did little to ___ fears of job losses.',['allay'],['alley','ally','relay'],'"Allay fears" means to make people less worried.'],
+['C1','Not until the next morning ___ that her phone was missing.',['did she notice'],['she noticed','noticed she','she did notice'],'"Not until..." at the start needs inversion: did she notice.'],
+['C1','The project went ___ budget by more than half a million euros.',['over'],['above of','beyond of','out'],'"Go over budget" means to spend more than planned.'],
+['C1','They\'re ___ to announce the merger any day now.',['expected'],['expecting','expect','to expect'],'Passive: "They are expected to..." = people think they will.'],
+['C1','The evidence was ___ at best, so the case was dropped.',['flimsy'],['flimsily','solid','firm'],'"Flimsy" evidence is weak and not convincing.'],
+['C1','He tends to ___ around the bush instead of saying what he means.',['beat'],['hit','walk','run'],'Idiom: "beat around the bush" = avoid saying something directly.'],
+['C1','She has ___ her reputation as one of the best surgeons in the country.',['cemented'],['cemented on','built up on','fixed in'],'"Cement a reputation" means to make it strong and lasting.'],
+['C1','The more ___ the instructions, the fewer mistakes people make.',['concise'],['concisely','conciser','concision'],'After "the more", use the adjective: the more concise.'],
+['C1','The software update is long ___.',['overdue'],['over due','late due','delayed due'],'"Long overdue" means it should have happened a long time ago.'],
+['C1','I\'m ___ two minds about whether to accept the offer.',['in'],['of','on','at'],'Idiom: "be in two minds" = be unable to decide.'],
+['C1','The study ___ a link between sleep and memory.',['points to'],['points at','points on','points out'],'"Point to" means to suggest or show that something is true.'],
+['C1','Given the circumstances, I think we did the best we ___.',['could'],['can','could have','would'],'Past ability in a past situation: the best we could.']],
+listen:[
+['A2','A: Hi, is this the right bus for the city centre?\nB: No, sorry. You need the number 12. It stops across the road.','Which bus goes to the city centre?',['Number 12','This bus','Number 2'],'The speaker says: "You need the number 12."'],
+['A2','A: What would you like to drink?\nB: Just water, please. I\'m driving.','Why does the man want water?',['He is driving','He is not thirsty','He doesn\'t like coffee'],'He says: "Just water, please. I\'m driving."'],
+['A2','A: Hello, I\'d like to book a table for four people at eight o\'clock.\nB: I\'m sorry, we\'re full at eight. Is half past eight OK?','What time can they have a table?',['8:30','8:00','4:00'],'"Half past eight" means 8:30.'],
+['A2','Good morning everyone. Today\'s weather will be sunny in the morning, but it will rain in the afternoon, so take an umbrella.','What will the weather be like in the afternoon?',['Rainy','Sunny','Snowy'],'The speaker says it will rain in the afternoon.'],
+['A2','A: Where is Nancy today?\nB: She called this morning. She has a bad cold, so she is staying at home.','Where is Nancy?',['She is off sick at home','She is at her desk','She is on holiday'],'Nancy has a cold and is staying at home: she is off sick.'],
+['A2','A: How much is this jacket?\nB: It was eighty euros, but today it\'s half price.','How much is the jacket today?',['40 euros','80 euros','18 euros'],'Half of 80 is 40.'],
+['A2','A: Excuse me, where is the train station?\nB: Go straight on, then turn left at the traffic lights. It\'s next to the supermarket.','Where is the station?',['Next to the supermarket','Opposite the supermarket','Behind the traffic lights'],'"It\'s next to the supermarket."'],
+['A2','A: Are you free on Saturday? We\'re having a barbecue.\nB: Oh, I\'d love to come, but I\'m visiting my grandmother.','What does the woman do?',['She declines the invitation','She accepts the invitation','She makes an invitation'],'"I\'d love to, but..." is a polite way to say no.'],
+['A2','A: What\'s your new flat like?\nB: It\'s small but very bright, and it\'s only five minutes from my office.','What does she say about her flat?',['It is close to her office','It is big and dark','It is far from her office'],'"Only five minutes from my office" means it is close.'],
+['A2','Attention please. The train to Manchester will leave from platform six, not platform two.','Which platform does the train leave from?',['Platform 6','Platform 2','Platform 12'],'The announcement changes it to platform six.'],
+['A2','A: Did you enjoy the film?\nB: Not really. It was too long and a bit boring.','What did he think of the film?',['He didn\'t like it','He loved it','He didn\'t see it'],'"Not really... boring" shows he didn\'t enjoy it.'],
+['A2','A: Can I speak to Mr Khan, please?\nB: I\'m afraid he\'s in a meeting. Can I take a message?','Why can\'t Mr Khan answer?',['He is in a meeting','He is at lunch','He is on holiday'],'"He\'s in a meeting."'],
+['A2','A: How often do you go to the gym?\nB: Three times a week, usually on Monday, Wednesday and Friday.','How often does she go to the gym?',['Three times a week','Every day','Once a week'],'She says "three times a week".'],
+['A2','A: What time does the shop close?\nB: At six on weekdays, but at two on Saturdays.','When does the shop close on Saturday?',['At 2 pm','At 6 pm','It doesn\'t open'],'"At two on Saturdays."'],
+['A2','A: Is Ahmed coming to the party?\nB: Yes, but he\'ll be a bit late. He finishes work at nine.','Why will Ahmed be late?',['He works until nine','His car broke down','He forgot'],'He finishes work at nine.'],
+['B1','A: Hi Bobby, it\'s Lucy. Are you doing anything on Friday evening?\nB: Not yet. Why?\nA: There\'s a new Italian restaurant in town. Would you like to come with me?','Why is Lucy calling Bobby?',['To make an invitation','To decline an invitation','To accept an invitation'],'Lucy asks "Would you like to come with me?": she is inviting him.'],
+['B1','A: I\'m sorry, but your flight has been delayed by two hours.\nB: Two hours? Then I\'ll miss my connection in Dubai.\nA: Don\'t worry, we\'ll rebook you on the next one.','What will the airline do?',['Put him on the next flight','Give him a refund','Cancel his trip'],'"We\'ll rebook you on the next one."'],
+['B1','A: How was the job interview?\nB: It went better than I expected. They\'ve asked me to come back for a second interview next week.','How did the interview go?',['Well, there is a second interview','Badly, she failed','She hasn\'t had it yet'],'It went better than expected and she was invited back.'],
+['B1','A: Could you send me the report by Thursday?\nB: Thursday might be difficult. Would Friday morning be OK?\nA: Fine, but no later than ten.','When must the report arrive?',['Friday before 10 am','Thursday evening','Friday afternoon'],'They agree on Friday, no later than ten.'],
+['B1','The museum is open every day except Monday. Entry is free for children under twelve, and students get a fifty percent discount.','Who gets in for free?',['Children under 12','Students','Everyone on Monday'],'Entry is free for children under twelve.'],
+['B1','A: I can\'t believe it. I left my wallet on the train.\nB: Have you called the lost property office?\nA: Not yet. I\'ll do it right now.','What will the man do next?',['Call the lost property office','Go back to the train','Buy a new wallet'],'"I\'ll do it right now" refers to calling lost property.'],
+['B1','A: Shall we take the car or the train to the conference?\nB: Let\'s take the train. The traffic is terrible on Mondays, and we can work on the way.','Why do they choose the train?',['Traffic is bad and they can work','The car is broken','The train is cheaper'],'Two reasons: terrible traffic and working on the way.'],
+['B1','A: My landlord wants to increase the rent again.\nB: Again? That\'s the second time this year. Maybe you should start looking for a new place.','What does the woman suggest?',['Looking for a new flat','Talking to the landlord','Paying the higher rent'],'"Maybe you should start looking for a new place."'],
+['B1','A: Did you hear that Sara got promoted?\nB: Really? Good for her. She\'s worked so hard this year.','How does the man feel about the news?',['Happy for Sara','Jealous','Surprised and angry'],'"Good for her" shows he is happy for her.'],
+['B1','Thank you for calling. Our office is currently closed. Our opening hours are Monday to Friday, nine to five. Please call back during these hours or leave a message after the tone.','What can the caller do now?',['Leave a message','Speak to an assistant','Visit the office'],'The office is closed, so the caller can leave a message.'],
+['B1','A: I\'ve been feeling really tired lately.\nB: Maybe you\'re working too much. You should take a few days off.\nA: I wish I could, but we have a big deadline.','Why can\'t he take time off?',['There is a big deadline','His boss said no','He has no holidays left'],'"We have a big deadline."'],
+['B1','A: Excuse me, this soup is cold.\nB: I\'m so sorry. I\'ll bring you a fresh one straight away.','What is the problem?',['The soup is cold','The soup is too salty','The order is wrong'],'"This soup is cold."'],
+['B1','A: What did the doctor say?\nB: Nothing serious. I just need to rest and drink plenty of water for a few days.','What does the woman need to do?',['Rest and drink water','Take strong medicine','Go to hospital'],'"I just need to rest and drink plenty of water."'],
+['B1','A: Are you still learning German?\nB: Yes, I\'ve got my B1 exam in March. I study for an hour every evening after work.','When is the exam?',['In March','This evening','After work'],'"I\'ve got my B1 exam in March."'],
+['B1','A: Why did you move to Chemnitz?\nB: Mainly for work. I found a good job there, and the rent is much cheaper than in Munich.','Why did she move?',['For a job and cheaper rent','To study','To be near family'],'Work, plus cheaper rent than Munich.'],
+['B2','A: I\'ve read your proposal, and overall it\'s very strong. My only concern is the budget. It seems a little optimistic.\nB: That\'s fair. I could add a more detailed breakdown of the costs.','What is the manager\'s concern?',['The budget may be unrealistic','The proposal is too long','The deadline is too short'],'"A little optimistic" means the budget may be too low to be realistic.'],
+['B2','A: Have you made up your mind about the job offer?\nB: Not quite. The salary is great, but I\'d have to relocate, and my kids have just started a new school.','Why is he unsure about the job?',['He would have to move his family','The salary is too low','He doesn\'t like the company'],'Relocating would affect his children\'s new school.'],
+['B2','Due to essential maintenance work, the northern line will be suspended this weekend. Replacement buses will run between the affected stations every ten minutes.','What will happen this weekend?',['Buses will replace the trains','The trains will be faster','The stations will be closed all week'],'"Replacement buses will run between the affected stations."'],
+['B2','A: Weren\'t you supposed to be on holiday this week?\nB: I was, but the client brought the deadline forward, so I postponed it until next month.','Why didn\'t she go on holiday?',['The deadline was moved earlier','She was ill','Her flight was cancelled'],'"Brought the deadline forward" means made it earlier.'],
+['B2','A: To be honest, I thought the presentation dragged on a bit.\nB: I know what you mean. The first half was fascinating, but the second half was rather repetitive.','What do they agree about?',['The presentation was too long in parts','The presentation was excellent','The speaker was late'],'"Dragged on" and "repetitive" mean it was too long and boring in parts.'],
+['B2','A: Our sales went up by twelve percent last quarter, mainly thanks to online orders.\nB: That\'s impressive, especially considering the shops were closed for two weeks.','What caused most of the growth?',['Online orders','New shops','Lower prices'],'"Mainly thanks to online orders."'],
+['B2','A: I\'m not sure I can make it to the workshop tomorrow.\nB: That\'s a shame. It\'ll be recorded, though, so you can catch up later.','What does the woman tell him?',['He can watch the recording later','The workshop is cancelled','He must attend'],'"It\'ll be recorded, so you can catch up later."'],
+['B2','A: Did the negotiations go well?\nB: We reached a compromise in the end. They lowered the price slightly, and we agreed to a longer contract.','What was the result of the negotiations?',['Both sides gave something','They paid the full price','There was no agreement'],'A compromise: lower price for a longer contract.'],
+['B2','A: I keep putting off my tax return.\nB: You\'d better not leave it too late. The deadline is at the end of the month, and there\'s a fine if you miss it.','What is the woman warning him about?',['A fine for missing the deadline','A higher tax rate','Losing his job'],'"There\'s a fine if you miss it."'],
+['B2','Applicants should have at least three years of experience in a similar role. Fluency in English is essential, and knowledge of German would be an advantage.','What is essential for the job?',['Fluent English','Fluent German','Five years of experience'],'English is "essential"; German is only "an advantage".'],
+['B2','A: The new software was supposed to save us time, but it keeps crashing.\nB: I\'ve reported it to IT. They reckon there\'ll be an update by Friday.','What does IT expect?',['An update by Friday','The software will be replaced','Nothing can be done'],'"They reckon there\'ll be an update by Friday."'],
+['B2','A: You look exhausted. Rough night?\nB: The neighbours had a party until three. I barely slept a wink.','Why is she tired?',['Noise from the neighbours','She worked late','She was ill'],'The neighbours\' party kept her awake: "barely slept a wink".'],
+['B2','A: Would you be willing to work some weekends during the busy season?\nB: Occasionally, yes, as long as I get the time back during the week.','What is his condition?',['Time off during the week in return','Extra pay','Only Saturdays'],'"As long as I get the time back during the week."'],
+['B2','A: I hear the company is planning to cut jobs.\nB: That\'s just a rumour. The CEO said in the meeting that there are no plans for redundancies.','What did the CEO say?',['There are no plans to cut jobs','Some jobs will be cut','The meeting was cancelled'],'"No plans for redundancies" means no job cuts.'],
+['B2','A: How did you find the course?\nB: Challenging, but worthwhile. The teacher pushed us hard, and my writing has improved enormously.','What does she think of the course?',['Difficult but useful','Easy and boring','Too expensive'],'"Challenging, but worthwhile."']
+,
+['C1','A: I\'m not saying the idea is without merit, but the timing couldn\'t be worse. We\'re in the middle of a restructuring.\nB: So you\'d rather we shelved it until things settle down?\nA: Exactly. Bring it back in six months.','What does the manager want to do with the idea?',['Postpone it','Reject it completely','Start it immediately'],'"Shelve it until things settle down" and "bring it back in six months" mean postpone.'],
+['C1','A: The figures look impressive, but they don\'t tell the whole story. Most of the growth came from a single client.\nB: Which makes us rather vulnerable if they decide to leave.','What concern do they share?',['Depending too much on one client','Falling sales','Losing staff'],'Most growth came from a single client, so losing that client would be a big risk.'],
+['C1','A: Did you manage to get through to the supplier?\nB: Eventually. They admitted the delay was their fault and have offered to waive the delivery fee.','What did the supplier offer?',['Free delivery','A full refund','A faster product'],'"Waive the delivery fee" means not charge for delivery.'],
+['C1','Recent research suggests that the benefits of remote work depend largely on the type of task. Creative collaboration still seems to work best face to face, while focused individual work often benefits from fewer interruptions at home.','According to the research, what works best at home?',['Focused individual work','Creative teamwork','All types of work'],'The speaker says focused individual work benefits from fewer interruptions at home.'],
+['C1','A: I take your point about the cost, but cheaper isn\'t always better in the long run.\nB: Fair enough. If the more expensive option lasts twice as long, it may well work out cheaper.','What do they conclude?',['The expensive option may save money over time','The cheaper option is better','Cost is not important'],'If it lasts twice as long, the expensive option "may work out cheaper".'],
+['C1','A: How did the board react to the proposal?\nB: Lukewarm, to be honest. Nobody objected outright, but nobody was particularly enthusiastic either.','How did the board react?',['Without much enthusiasm','Very positively','Very negatively'],'"Lukewarm" means not very interested or enthusiastic.'],
+['C1','A: You seem to have taken the criticism in your stride.\nB: Well, there\'s no point getting defensive. Some of it was actually quite constructive.','How did she react to the criticism?',['Calmly, and found some of it useful','Angrily','She ignored it'],'"Taken it in your stride" means dealt with it calmly; she found some of it constructive.'],
+['C1','Passengers are advised that, owing to a signalling fault, services between the airport and the city centre are subject to delays of up to forty minutes. We apologise for any inconvenience.','What is causing the delays?',['A signalling problem','Bad weather','A strike'],'"Owing to a signalling fault."'],
+['C1','A: Is the merger definitely going ahead?\nB: Nothing\'s set in stone yet. The regulators still have to give it the green light.','What is the situation with the merger?',['It still needs approval','It has been cancelled','It is completed'],'"Not set in stone" and the regulators must still give the green light: it is not final.'],
+['C1','A: I\'ve been asked to give a talk at the conference, but public speaking really isn\'t my forte.\nB: You\'ll be fine. Just keep it short and rehearse it a few times beforehand.','What is the man\'s problem?',['He is not confident speaking in public','He has no time to prepare','He doesn\'t know the topic'],'"Not my forte" means not something I am good at.'],
+['C1','A: The new policy was supposed to cut costs, but it seems to have had the opposite effect.\nB: Yes, the extra paperwork alone has added hours to everyone\'s week.','What happened after the new policy?',['Costs and workload went up','Costs went down','Nothing changed'],'"The opposite effect" of cutting costs, plus extra paperwork.'],
+['C1','A: Do you think she\'ll accept the offer?\nB: I wouldn\'t bank on it. She\'s had several better offers from competitors.','What does the woman think?',['She probably won\'t accept','She will definitely accept','She has already accepted'],'"I wouldn\'t bank on it" means don\'t expect it.'],
+['C1','A: Your report was excellent, though I\'d tone down the conclusion a little.\nB: Too strongly worded?\nA: Slightly. The data supports a cautious conclusion, not a definite one.','What change does he suggest?',['Make the conclusion more cautious','Add more data','Make it longer'],'"Tone down" means make it less strong, because the data supports only a cautious conclusion.'],
+['C1','A: I hear you\'re moving to the Berlin office.\nB: That\'s the plan, although the details are still being ironed out.','What does she say about the move?',['Some details are not yet finalised','It has been cancelled','It happened last month'],'"Being ironed out" means small problems are still being solved.'],
+['C1','A: The launch event was a bit of a damp squib, wasn\'t it?\nB: Unfortunately, yes. After all that build-up, hardly anyone turned up.','How was the launch event?',['Disappointing','A great success','Too crowded'],'"A damp squib" is an event that is much less impressive than expected.']],
+dict:[
+['A2','I usually get up at seven o\'clock.','Main aam taur par saat baje uthta hoon.'],
+['A2','She works in a big hospital.','Woh ek bare hospital mein kaam karti hai.'],
+['A2','We are going to the park this afternoon.','Hum aaj dopahar park ja rahe hain.'],
+['A2','Can you open the window, please?','Kya aap meherbani karke khirki khol sakte hain?'],
+['A2','My brother lives in Dubai.','Mera bhai Dubai mein rehta hai.'],
+['A2','I didn\'t have breakfast this morning.','Maine aaj subah nashta nahi kiya.'],
+['A2','The weather is very nice today.','Aaj mausam bohat acha hai.'],
+['A2','How much does this cost?','Yeh kitne ka hai?'],
+['A2','They are watching a film at home.','Woh ghar par film dekh rahe hain.'],
+['A2','I have two sisters and one brother.','Meri do behnein aur ek bhai hai.'],
+['A2','The bus was late again.','Bus phir se late thi.'],
+['A2','Where do you want to go?','Aap kahan jana chahte hain?'],
+['A2','He is reading a book in the garden.','Woh baagh mein kitaab parh raha hai.'],
+['A2','I will call you tomorrow.','Main aap ko kal call karunga.'],
+['A2','This coffee is too hot.','Yeh coffee bohat garam hai.'],
+['B1','I have been learning English for three years.','Main teen saal se English seekh raha hoon.'],
+['B1','If it rains tomorrow, we will stay at home.','Agar kal baarish hui to hum ghar par rahenge.'],
+['B1','She has already finished her homework.','Woh apna homework pehle hi khatam kar chuki hai.'],
+['B1','The meeting was postponed until next week.','Meeting agle hafte tak mulatvi kar di gayi.'],
+['B1','Could you tell me where the station is?','Kya aap mujhe bata sakte hain ke station kahan hai?'],
+['B1','I was cooking dinner when you called.','Jab aap ne call kiya to main raat ka khana bana raha tha.'],
+['B1','He is the man who helped me yesterday.','Yeh woh aadmi hai jis ne kal meri madad ki.'],
+['B1','We need to make a decision quickly.','Hamein jaldi faisla karna hoga.'],
+['B1','I am looking forward to meeting you.','Main aap se milne ka intezar kar raha hoon.'],
+['B1','The house was built in nineteen ninety.','Yeh ghar unnees sau nabbe mein bana tha.'],
+['B1','You should have told me earlier.','Aap ko mujhe pehle bata dena chahiye tha.'],
+['B1','I am not used to working at night.','Mujhe raat ko kaam karne ki aadat nahi hai.'],
+['B1','She asked me if I was ready.','Us ne mujh se poocha ke kya main tayyar hoon.'],
+['B1','It is too cold to go swimming.','Tairne jaane ke liye bohat thand hai.'],
+['B1','I have never been to London.','Main kabhi London nahi gaya.'],
+['B2','Had I known about the problem, I would have helped.','Agar mujhe masle ka pata hota to main madad karta.'],
+['B2','The project was completed ahead of schedule.','Project waqt se pehle mukammal ho gaya.'],
+['B2','Not only is she talented, but she is also hardworking.','Woh na sirf qabil hai balke mehnati bhi hai.'],
+['B2','The company has decided to postpone the launch.','Company ne launch mulatvi karne ka faisla kiya hai.'],
+['B2','I would rather you did not tell anyone.','Behtar hoga ke aap kisi ko na batayein.'],
+['B2','He must have forgotten about the appointment.','Woh zaroor appointment bhool gaya hoga.'],
+['B2','The more you practise, the more confident you become.','Jitni zyada practice karenge, utna zyada aitmaad aayega.'],
+['B2','Applicants are required to submit their documents by Friday.','Umeedwaron ko apne documents Jumma tak jama karwane hain.'],
+['B2','Despite the heavy traffic, we arrived on time.','Shadeed traffic ke bawajood hum waqt par pohanch gaye.'],
+['B2','It is high time we started taking this seriously.','Ab waqt aa gaya hai ke hum ise sanjeedgi se lein.'],
+['B2','Under no circumstances should you share your password.','Kisi bhi soorat mein apna password share na karein.'],
+['B2','The results were far better than we had expected.','Nataij hamari tawaqqo se kahin behtar the.'],
+['B2','She is said to be the best candidate for the job.','Kaha jata hai ke woh is naukri ke liye behtareen umeedwar hai.'],
+['B2','We reached a compromise after long negotiations.','Lambi guftagu ke baad hum samjhaute par pohanch gaye.'],
+['B2','I regret to inform you that the position has been filled.','Afsos se batana parta hai ke yeh aasami pur ho chuki hai.'],
+['C1','The proposal was met with considerable scepticism.','Is tajweez ko kaafi shak ki nigah se dekha gaya.'],
+['C1','Were it not for her persistence, the deal would have collapsed.','Agar us ki mustaqil mizaji na hoti to yeh deal toot jaati.'],
+['C1','The findings shed new light on the causes of the disease.','Yeh nataij bimari ki wujoohat par nayi roshni daalte hain.'],
+['C1','He has a tendency to underestimate how long things take.','Us ki aadat hai ke woh kaamon ke waqt ka kam andaza lagata hai.'],
+['C1','The government has come under fire for its handling of the crisis.','Hukoomat ko bohran se nimatne ke tareeqe par tanqeed ka saamna hai.'],
+['C1','It goes without saying that safety is our top priority.','Yeh batane ki zaroorat nahi ke safety hamari sab se pehli tarjeeh hai.'],
+['C1','The new regulations are bound to have far-reaching consequences.','Naye qawaneen ke door-ras asraat zaroor honge.'],
+['C1','She managed to strike a balance between work and family life.','Woh kaam aur ghar ki zindagi mein tawazun qaim karne mein kamyab rahi.'],
+['C1','Few people realise how much effort goes into a single performance.','Kam log jaante hain ke ek performance mein kitni mehnat lagti hai.'],
+['C1','The issue was swept under the carpet for years.','Is masle ko saalon tak chhupaya jata raha.'],
+['C1','Had the warning been heeded, the accident could have been avoided.','Agar warning par dhyan diya jata to hadsa tal sakta tha.'],
+['C1','The company is poised to expand into new markets next year.','Company agle saal naye bazaaron mein phailne ke liye tayyar hai.'],
+['C1','His argument, while persuasive, overlooks several key facts.','Us ki daleel qaail karne wali hai, magar kai aham haqaiq nazarandaaz karti hai.'],
+['C1','We need to address the root causes rather than the symptoms.','Hamein alamaat ke bajaye asal wujoohat ko hal karna hoga.'],
+['C1','The deadline is non-negotiable, so plan your time accordingly.','Deadline mein koi tabdeeli nahi ho sakti, is liye apna waqt usi hisaab se rakhein.']
+]};
+
+/* Extra help for PRO.fill, same order: [Roman Urdu meaning, longer "why" explanation]. */
+const PROX=[
+['Aap aaj subah kahan the?','"This morning" is finished time, so we need the past of "be". "Was" goes with I/he/she/it; with "you" it is always "were". "Did" needs a main verb, and "are" is present.'],
+['Woh roz bus se kaam par jaati hai.','"Every day" shows a habit, so use the present simple. With he/she/it the verb takes -s/-es: go → goes. "Is go" is never correct.'],
+['Meri chaabiyan kho gayi hain. Kya aap dhoondne mein madad karenge?','The keys are still lost now, so use the present perfect (have + past participle). "Lose" is present, and "am lost" means "I don\'t know where I am".'],
+['Mez par do seb hain.','"There are" is used with plural nouns (two apples). "There is" is for one thing; "has" and "be" don\'t work after "there" here.'],
+['Woh apne bhai se lamba hai.','When we compare two people with "than", short adjectives add -er: tall → taller. "Tallest" compares three or more, and "more tall" is wrong for short adjectives.'],
+['Jab phone baja hum khana kha rahe the.','The longer action (having dinner) was in progress when the short action (the phone rang) happened: past continuous (was/were + -ing). "Had" would mean the dinner started after the call.'],
+['Mere paas koi paisa nahi bacha.','In negative sentences we use "any": I don\'t have any money. "Some" is for positive sentences, "many" needs a countable noun, and "a" can\'t go with "money".'],
+['Meri saalgirah June mein hai.','Use "in" for months, years and seasons (in June, in 2025). "On" is for days and dates (on Monday, on 5 June); "at" is for clock times.'],
+['Meeting 9 baje shuru hoti hai.','Use "at" with exact clock times: at 9 o\'clock, at noon. "In" is for longer periods (in the morning) and "on" is for days.'],
+['Kya aap chai ka ek cup lena pasand karenge?','"Would you like...?" is the polite way to offer. "Do you like tea?" asks about your taste in general, not an offer now.'],
+['Maine apni pichhli company chhori aur ghoomne chala gaya.','Both actions are finished in the past, so both verbs are in the past simple: leave → left, go → went. "Went travelling" is a fixed phrase.'],
+['Woh teen zabaanein bol sakti hai.','After modal verbs (can, must, should, will) use the base form with no -s and no "to": can speak.'],
+['Yeh sab se behtareen film hai jo maine kabhi dekhi.','"The ... I have ever seen" compares this film with all others, so we need the superlative. "Good" is irregular: good → better (compare two) → best (the top). "Most good" is never used.'],
+['Aap ko kitni cheeni chahiye?','"Sugar" is uncountable (you can\'t say "two sugars" here), so we ask "how much". "How many" is only for countable nouns like apples or people.'],
+['Woh har Hafte football khelte hain.','A regular habit uses the present simple. With "they" there is no -s: they play. "Plays" is only for he/she/it.'],
+['Main thaka hua hoon kyunke raat ko theek se soya nahi.','"Last night" is finished time, so use the past simple negative: didn\'t + base verb (didn\'t sleep). The present perfect (haven\'t slept) can\'t go with "last night".'],
+['Dekho! Bahar barf gir rahi hai.','"Look!" tells us it is happening right now, so we use the present continuous: is + verb-ing. "Snows" would be a general fact.'],
+['Ghar pohanch kar main aap ko call karunga.','"When" points to the moment something happens (when I get home). "While" is for two things at the same time, and "during" needs a noun (during the night).'],
+['Kya woh London mein rehti hai?','Use "in" with cities and countries: in London, in Pakistan. "At" is for a specific point or address (at the station, at home).'],
+['Us ne abhi tak nashta nahi kiya.','"Yet" is used with the present perfect in negatives and questions: hasn\'t had... yet. "Didn\'t have" with "yet" is American usage only and not the best answer here.'],
+['Kya aap light jala denge? Andhera hai.','"Turn on" = start a light or machine; "turn off" = stop it. It\'s dark, so we want the light on.'],
+['Main aap se milne ka intezar kar raha hoon.','In "look forward to", the word "to" is a preposition, so it is followed by verb-ing: to seeing. "To see" is a very common mistake.'],
+['Meri behan engineer hai.','"An" goes before a vowel sound: an engineer, an hour. We use "a/an" for jobs: she is a doctor, he is an engineer.'],
+['Hum 2019 se yahan reh rahe hain.','"Since" + a starting point (since 2019, since Monday). "For" + a length of time (for five years). "Ago" goes after the time: five years ago.'],
+['Thand hai, apni jacket pehen lo.','"Put on" means to start wearing clothes. "Take off" is the opposite. "Put in" and "put up" have other meanings.'],
+['Agar kal baarish hui to hum ghar par rahenge.','First conditional (a real possibility): if + present simple, will + verb. We don\'t use "will" in the "if" part: NOT "if it will rain".'],
+['Na Ali party par tha na Sara.','"Neither" always pairs with "nor": neither A nor B. "Either" pairs with "or".'],
+['Main aam taur par coffee peeta hoon, lekin aaj chai pi raha hoon.','"Usually" describes a habit, so use the present simple (I drink). The second part, "today I\'m drinking tea", is the temporary change.'],
+['Dukaan bank aur post office ke darmiyan hai.','"Between" is for something in the middle of two things. "Among" is for a group of three or more, and "next" needs "to" (next to).'],
+['Us ne mujh se poocha ke kya mujhe bhook lagi hai.','A yes/no question in reported speech uses "if" or "whether": "Are you hungry?" → She asked me if I was hungry. "That" is for statements.'],
+['Hamare paas waqt khatam ho raha hai.','"Run out of" means to use all of something until none is left: run out of time, money or petrol.'],
+['Woh do maheene se English parh raha hai.','"For" + a period of time (for two months). "Since" + a starting point (since March). "During" means within a period, not how long.'],
+['Agar mere paas zyada waqt hota to main guitar seekhta.','Second conditional (unreal or imaginary): if + past simple, would + verb. The past "had" here doesn\'t mean past time; it shows the situation isn\'t real.'],
+['Report kal manager ne likhi thi.','The report didn\'t write itself, so we need the passive: was/were + past participle. "Yesterday" tells us it is past, so "was written", not "is written".'],
+['Kaash main French bol sakta.','After "I wish" we go one step back in time: can → could. "I wish I could speak French" = I can\'t, and I\'m sorry about it.'],
+['Is maheene ke aakhir tak usay yahan kaam karte das saal ho jayenge.','"By the end of this month" is a future deadline, so use the future perfect: will have + past participle. It looks back from a future point.'],
+['Gaari mein seatbelt pehenna zaroori hai. Yeh qanoon hai.','"Must" is for strong obligations and rules (It\'s the law). "Might" and "could" only show possibility.'],
+['Jab tak hum pohanche, film shuru ho chuki thi.','Two past actions: the film started first, then we arrived. The earlier action uses the past perfect: had + past participle.'],
+['Us ne der se aane par maafi maangi.','The verb "apologise" is always followed by "for": apologise for something or for doing something. You apologise "to" a person.'],
+['Mujhe itni jaldi uthne ki aadat nahi hai.','"Be used to" means "be familiar with", and "to" is a preposition, so add verb-ing: used to getting up. Compare: "I used to get up early" = a past habit.'],
+['Woh aadmi jis ki gaari chori hui thi, us ne police ko bulaya.','"Whose" shows possession (the man\'s car → the man whose car). "Who" would need its own verb, and "which/that" are not used for possession here.'],
+['Us ne taxi lene ka mashwara diya.','"Suggest" is followed by verb-ing (suggest taking) or "that someone do". "Suggest to take" is a common mistake.'],
+['Bahar jaane ke liye bohat garmi hai.','"Too + adjective + to" means more than is good, so it\'s not possible: too hot to go out. "Very" doesn\'t carry this negative meaning.'],
+['Woh gaari chalane ke liye kaafi bara nahi hai.','"Adjective + enough + to" = as much as needed. "Enough" comes AFTER the adjective: old enough, not "enough old".'],
+['Main aaj raat ghar par rehna pasand karunga.','"Would rather" is followed by the base form with no "to": I\'d rather stay. Compare "I\'d prefer to stay".'],
+['Naye qawaneen agle maheene se laagu honge.','"Come into force" is the fixed expression for a law or rule that starts to apply. The other options are not real English phrases.'],
+['Hamein jaldi faisla karna hoga.','English says "make a decision" (also make a mistake, make a plan). "Do" is used for tasks: do homework, do the dishes.'],
+['Kya aap mera ek kaam kar denge?','"Do someone a favour" is a fixed collocation. We say "make a mistake" but "do a favour".'],
+['Thakan ke bawajood us ne race mukammal ki.','"Despite" is a preposition, so it\'s followed by a noun or verb-ing: despite being tired. You can\'t put a full clause (she was) straight after "despite".'],
+['Maine usay bohat arse se nahi dekha.','"For ages" = for a very long time. Like other lengths of time it takes "for". "Since" needs a starting point (since 2020).'],
+['Toofan ki wajah se flight mansookh ho gayi.','"Because of" + noun (because of the storm). "Because" + subject + verb (because it was stormy).'],
+['Us ne mujhe bataya ke us ne pichhle din email bhej di thi.','In reported speech after "told", the tense moves back: "I sent" → he had sent. "The day before" also replaces "yesterday".'],
+['Chalo meeting Jumma tak mulatvi kar dete hain.','"Put off" = postpone (move to a later time). "Put on" = wear or switch on, "put up" = build or let someone stay, "put out" = extinguish a fire.'],
+['Woh naye staff ki training ki zimmedar hai.','"Responsible" is followed by "for": responsible for something or for doing something.'],
+['Main yeh shor mazeed bardasht nahi kar sakta.','"Put up with" = tolerate something unpleasant. "Get on with" = have a good relationship or continue, "look after" = take care of.'],
+['Aap ko mujhe pehle bata dena chahiye tha! Ab bohat der ho gayi.','"Should have + past participle" criticises a past action that didn\'t happen. "Must have" is a guess about the past, not criticism.'],
+['Hum pohanche hi the ke baarish shuru ho gayi.','"Hardly" at the start of a sentence is a negative adverb, so the subject and auxiliary swap places: Hardly had we arrived... when...'],
+['Yeh museum dekhne ke qaabil hai.','"Be worth" is followed by verb-ing: worth visiting, worth reading. "Worth to visit" is a common mistake.'],
+['Us par paise chori karne ka ilzaam lagaya gaya.','"Accuse someone of (doing) something" — the preposition is always "of". Compare: "charged with" a crime.'],
+['Mere phone ko charge karne ki zaroorat hai.','"Need + verb-ing" has a passive meaning: my phone needs charging = needs to be charged. You can also say "needs to be charged".'],
+['Agar mujhe traffic ka pata hota to main pehle nikal jaata.','Third conditional (unreal past): Had I known (= If I had known) ..., I would have + past participle. "Would leave" is for the present or future.'],
+['Woh na sirf der se aaya balke documents bhi bhool gaya.','"Not only" at the start of a sentence needs inversion: Not only was he late... With "be", the verb itself moves before the subject (was he).'],
+['Yeh project, jo pichhle hafte manzoor hua, May mein shuru hoga.','Commas mean extra information (a non-defining clause). In these clauses use "which" for things; "that" is not allowed after a comma.'],
+['Kaha jata hai ke woh shehar ki behtareen doctor hai.','Passive reporting structure: subject + is said / believed / thought + to-infinitive. "She is said to be..." = people say she is...'],
+['Behtar hoga ke aap yahan cigarette na piyein.','"I\'d rather" + another person uses the past simple for present or future meaning: I\'d rather you didn\'t smoke. It\'s a polite way to ask.'],
+['Ab waqt aa gaya hai ke hum ghar chalein.','"It\'s (high) time" + subject + past simple means it should happen now and is a bit late: It\'s high time we went.'],
+['Company ne apni qeematein 10% barha di hain.','"Raise" takes an object: the company raised prices. "Rise" has no object: prices rose. Here the company did something to the prices, so "raised".'],
+['Kisi bhi soorat mein darwaza khula na chhorein.','Negative expressions at the start (Under no circumstances, Never, At no time) need inversion: should you leave.'],
+['Us ne khirki torne se inkaar kiya.','"Deny" is followed by verb-ing. "Having broken" (perfect -ing) makes it clear the action happened before the denial. "Deny to" is wrong.'],
+['Aap jitni zyada practice karenge, utni zyada rawani aayegi.','"The + comparative ..., the + comparative ...": the more you practise, the more fluent you become. "Fluent" is a long adjective, so use "more".'],
+['Hamein tickets online khareedni chahiye thi; sasti par jaatein.','"Should have bought" expresses regret about a past mistake (we didn\'t buy online). "Must have bought" would be a guess that we did.'],
+['Us ki train zaroor chhoot gayi hogi; woh abhi tak nahi aayi.','"Must have + past participle" is a strong logical guess about the past: she\'s not here, so I\'m almost sure she missed the train.'],
+['Nataij hamari tawaqqo se kahin zyada bure the.','To make a comparative stronger use "far" or "much": far worse, much better. "Very worse" is wrong, and "much more worse" doubles the comparative.'],
+['Mujhe bachche ki tarah salook kiye jaane par aitraaz hai.','"Object to" + noun or verb-ing. "To" is a preposition here, so: object to being treated.'],
+['Meeting mansookh kar di gayi kyunke manager beemar tha.','"Call off" = cancel an event. "Call out" = shout, "call up" = phone someone or order to the army.'],
+['Use bilkul andaza nahi tha ke surprise party us ke liye thi.','"Little" at the start means "not at all" and needs inversion: Little did she know... It\'s a dramatic, emphatic structure.'],
+['Agar aap ka koi sawal ho to hum se raabta karein.','Formal conditional: "Should you have..." = "If you have...". After "should" use the base verb (have), not "had".'],
+['Woh shakal aur aadat dono mein apne baap par gaya hai.','"Take after" = look or behave like an older family member. "Take up" = start a hobby, "take over" = take control.'],
+['Us ne masla jaldi hal kar liya.','"Sort out" = solve or organise a problem. "Sort off/up/in" are not real phrasal verbs.'],
+['Hum baithe hi the ke batti chali gayi.','"No sooner ... than" is a fixed pair: No sooner had we sat down than... Don\'t use "when" with "no sooner" (use "when" with "hardly").'],
+['Documents zyada se zyada Jumma tak jama karwane hain.','"By" = not later than a deadline (by Friday). "Until" = something continues up to that time (I\'ll wait until Friday).'],
+['Mujhe afsos ke saath batana par raha hai ke aap ki darkhwast kaamyab nahi hui.','"Regret to inform/tell/say" announces bad news formally now. "Regret informing" would mean you are sorry you told someone in the past.'],
+['Us ke election jeetne ka imkaan hai.','"Be likely to + verb" = probably will. "Probably" is an adverb (He will probably win), so it can\'t follow "is ... to".'],
+['Nayi policy par bohat tanqeed hui hai.','"Come in for (criticism)" = receive criticism. "Come up with" = think of an idea, "come across" = find by chance.'],
+['Agar aap ki madad na hoti to hum naakaam ho jaate.','"Were it not for" is a fixed formal structure = "If it were not for" (without your help). The preposition is always "for".'],
+['Woh aise English bolti hai jaise woh native speaker ho.','"As if" + past form describes something that isn\'t true: as if she were a native speaker (she isn\'t). "Like" is informal and not used with "were".'],
+['Ab is par shikayat karne ka koi faida nahi.','"It\'s no use" / "There\'s no point (in)" are followed by verb-ing: no use complaining.'],
+['Agle saal is waqt tak main apni degree mukammal kar chuka hunga.','"By this time next year" is a deadline in the future, so use the future perfect: will have finished.'],
+['Us ne khane ke paise dene par israar kiya.','"Insist on" + verb-ing: insisted on paying. Compare "insist that he pay".'],
+['Hum jitni jaldi niklenge, utni jaldi pohanchenge.','Double comparative: the sooner..., the earlier... Both parts use the comparative form (earlier), not the superlative (earliest).'],
+['Scandal saamne aane ke baad wazir ko mustaafi hona para.','"Step down" = resign from an important position. "Step up" = increase effort, "step in" = get involved to help.'],
+['Maine kam hi aisi qaail kar dene wali performance dekhi hai.','"Seldom" (rarely) at the start of a sentence needs inversion with the auxiliary: Seldom have I seen... "Did I saw" is wrong (after did, use the base form).'],
+['Mansooba kaghaz par acha lagta hai, lekin amal mein theek nahi baithta.','"Hold water" = to be logical or convincing; usually used in the negative: the argument doesn\'t hold water. The other options are not idioms.'],
+['Usay yeh position milna yaqeeni hai; woh sab se mazboot umeedwar hai.','"Be bound to" = be almost certain to happen. "Sure of" needs a noun (sure of success), and "liable to be" is followed by a verb, not "to be offered".'],
+['Nayi strategy ke baad company ka munafa 40% barh gaya hai.','"Soar" = rise very fast to a high level. "Raised" needs an object, "sored" is a spelling mistake, and "arisen" means "appeared" (a problem arose).'],
+['Kaamyabi ka imkaan kam tha, phir bhi hum ne apply kar diya.','"Something of a..." = "to some extent a...": something of a long shot (a slightly unlikely chance). The other forms are not used.'],
+['Murammat ka kharch hamein khud uthana parega.','"Bear the cost" = pay for something, often unwillingly. "Bare" (without clothes or cover) sounds the same but has a different meaning.'],
+['Nataij shaya hone ke baad hi hamein andaza hua ke masla kitna sangeen tha.','"Only after/when/then" at the start needs inversion in the main clause: Only after... did we realise.'],
+['Muzakaraat ta\'attul ka shikaar hue aur dono faraiq uth kar chale gaye.','"Stalemate" = a situation where neither side can win or make progress. "Checkmate" is the end of a chess game and means one side has won.'],
+['Main ye sharaait maanne ke bajaye istaefa dena behtar samjhunga.','"Would sooner/rather ... than ..." compares two choices. "Then" (time) and "than" (comparison) are often confused.'],
+['Press ne us ki baaton ko siyaq-o-sabaq se hata kar pesh kiya.','"Taken out of context" = quoted in a way that changes the original meaning. It\'s a fixed expression.'],
+['Main us ke kaam ki jitni bhi qadar karoon, us ke tareeqon se ittefaq nahi kar sakta.','"Much as + clause" = although (very much). Much as I admire his work = although I admire it a lot. It\'s formal and emphatic.'],
+['Naye manager ne team ki halat badal di; morale pehle se kahin behtar hai.','"Turn around" = make something successful after a bad period. "Turn down" = reject, "turn up" = arrive, "turn over" = flip.'],
+['Report jaldi madakhlat ki ahmiyat ko numayan karti hai.','"Highlight" = draw attention to something important. It\'s a regular verb: highlights. "Enlighten" means to explain or educate someone.'],
+['Baahar ke tajurbe ki wajah se woh is role ke liye behtareen thi.','An adverb describes the participle "suited": ideally suited. Spelling: ideal + ly = ideally (double l).'],
+['Guzri hui baat par rone ka koi faida nahi.','The idiom is "There\'s no use crying over spilt milk" (also "not worth crying"): don\'t be upset about something that can\'t be changed. "Worth" takes verb-ing.'],
+['Hisaab theek nahi baith raha; kisi ne zaroor ghalti ki hai.','"Add up" = make sense or total correctly. "The figures don\'t add up" = something is wrong with them.'],
+['Peeche mur kar dekhein to expand karne ka faisla ghalat tha.','"In hindsight" = looking back now with knowledge we didn\'t have then. "Foresight" = the ability to predict the future.'],
+['CEO ki taqreer naukriyan khatam hone ke khauf ko kam na kar saki.','"Allay fears/concerns" = reduce worry. "Alley" is a narrow street and "ally" is a partner country or friend.'],
+['Agli subah tak usay pata hi nahi chala ke us ka phone gum hai.','"Not until..." at the start needs inversion in the main clause: Not until the next morning did she notice...'],
+['Project budget se aadhe million euro se zyada tajawuz kar gaya.','"Go over budget" = spend more than planned. "Above of" and "beyond of" are wrong; "over" needs no "of".'],
+['Tawaqqo hai ke woh kisi bhi din merger ka elaan karenge.','Passive reporting: "They are expected to + verb" = people expect them to. "Expecting" would make them the ones who expect.'],
+['Saboot bohat kamzor tha, is liye muqadma khatam kar diya gaya.','"Flimsy" = weak and unconvincing (flimsy evidence, a flimsy excuse). "Solid" and "firm" mean the opposite.'],
+['Woh seedhi baat karne ke bajaye baat ko ghumata rehta hai.','Idiom: "beat around the bush" = avoid saying something directly. The verb is always "beat".'],
+['Us ne mulk ki behtareen surgeons mein se ek ke taur par apni saakh mazboot kar li hai.','"Cement a reputation/position" = make it strong and permanent. It takes a direct object, with no preposition.'],
+['Hidayat jitni mukhtasar hon, log utni kam ghalatiyan karte hain.','"The more + adjective" in a double comparative: the more concise. "Concisely" is an adverb, and "conciser" is not used.'],
+['Software update bohat pehle aa jani chahiye thi.','"Long overdue" = it should have happened a long time ago. "Overdue" is one word.'],
+['Main offer qubool karne ke baare mein faisla nahi kar pa raha.','Idiom: "be in two minds (about something)" = be unable to decide. The preposition is always "in".'],
+['Tehqeeq neend aur yaaddasht ke darmiyan taalluq ki taraf ishara karti hai.','"Point to" = suggest or show that something is true. "Point out" = mention something to someone, "point at" = show with your finger.'],
+['Halaat ko dekhte hue hum ne jo behtareen kar sakte the, kiya.','In a past situation, past ability uses "could": the best we could (do). "Could have" would suggest we didn\'t do it.']
+];
+
 /* Accounts and online progress (Firebase Auth + Firestore over REST, no SDK).
    Sign in with email, username or Google. Progress syncs to users/{uid}.
    Admin emails can open "Learner progress" to see everyone who signed in. */
@@ -3512,8 +3923,8 @@ async function fsList(){const out=[];let pt='';
     (j.documents||[]).forEach(d=>out.push(undoc(d)));pt=j.nextPageToken||''}while(pt);return out}
 
 function snap(){return{name:AU.name||'',email:AU.email||'',words:S.lw.length,quizzes:S.st.q,avg:S.st.q?Math.round(S.st.sum/S.st.q):0,best:S.st.best,
-  streak:streak(),days:S.st.days.length,saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
-  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st})}}
+  streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
+  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{}})}}
 function syncSoon(ms){if(!AU)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms==null?4000:ms)}
 async function syncNow(){syncT=null;if(!AU||syncing)return false;syncing=true;let ok=false;
   try{await fsPut(AU.uid,snap());AU.synced=Date.now();auSave();ok=true}catch(e){}finally{syncing=false}acStatus();return ok}
@@ -3521,6 +3932,7 @@ function mergeCloud(c){if(!c||!c.data)return;let d;try{d=JSON.parse(c.data)}catc
   const u=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]));
   S.lw=u(S.lw,d.lw);S.bw=u(S.bw,d.bw);S.bm=u(S.bm,d.bm);S.wr=u(S.wr,d.wr);
   if(d.st){const days=u(S.st.days,d.st.days).sort((a,b)=>a-b).slice(-400);if((+d.st.q||0)>S.st.q)S.st=Object.assign({q:0,sum:0,best:0},d.st);S.st.days=days}
+  if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk;if(d.pro.seen){p.seen=p.seen||{};for(const k in d.pro.seen)p.seen[k]=Math.max(p.seen[k]||0,d.pro.seen[k])}if(d.pro.wr)p.wr=Array.from(new Set([...(p.wr||[]),...d.pro.wr])).slice(0,300)}
   if(!AU.name&&c.name)AU.name=c.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}auSave()}
 async function afterLogin(j,name){AU={uid:j.localId,email:j.email||'',name:name||j.displayName||''};setTok(j.idToken,j.refreshToken,j.expiresIn);
   try{mergeCloud(await fsGet(AU.uid))}catch(e){}await syncNow();track('android/signed-in','Signed in')}
@@ -3600,7 +4012,7 @@ async function family(refresh){view='family';quiz=null;head('LEARNER PROGRESS',t
     <button class="ubtn" data-acct="famre">Refresh</button>`;
   h+=us.length?us.map(u=>{const gap=Date.now()-Date.parse(u.last||0),cls=gap<2*day?'on':gap<5*day?'mid':'off';
     return `<section class="card fu"><div class="who"><span class="av">${esc(((u.name||shownId(u.email)).trim()[0]||'?').toUpperCase())}</span><div><b>${esc(u.name||shownId(u.email)||'No name')}</b><small>${esc(isUser(u.email)?'Username: '+shownId(u.email):u.email||'')}</small></div></div>
-      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span></div>
+      <div class="fg"><span><b>${u.words||0}</b> words</span><span><b>${u.quizzes||0}</b> quizzes</span><span><b>${u.avg||0}%</b> avg score</span><span><b>${u.streak||0}</b> day streak</span>${u.level?`<span>Level <b>${esc(u.level)}</b></span>`:''}</div>
       <p class="la ${cls}">Last active: ${u.last?esc(ago(u.last)):'-'} · ${u.days||0} days learned in total</p></section>`}).join(''):'<p class="empty">Nobody has signed in yet.</p>';
   v.innerHTML=h+'<p class="note">Only people who signed in are listed.</p></main>'}
 
@@ -3622,15 +4034,216 @@ function acctInit(){
     else if(!AU.synced||Date.now()-AU.synced>30*60000)syncSoon(1500)});
   if(AU)syncSoon(3000)}
 
+/* English Pro section: level test, weekly challenge + leaderboard, practice.
+   Always English only. Audio uses the phone's text-to-speech (native bridge) or the browser's speechSynthesis. */
+let pq=null,ttsSeq=null,PI=null,plbData=null;
+const PLV=['A2','B1','B2','C1'],PLD={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced'};
+const LSW=new Set([7,8,12,20,22,25,27,29,33,36,38,41,44,51,54,56,57,58]);/* dialogues where B is the woman */
+const PSK={fill:'Grammar & vocabulary',listen:'Listening',dict:'Listen & type'};
+function proItems(){if(PI)return PI;const a=[];
+  PRO.fill.forEach((x,i)=>{const X=(typeof PROX!=='undefined'&&PROX[i])||[];a.push({t:'fill',id:'f'+i,l:x[0],s:x[1],a:x[2],d:x[3],e:x[4],ru:X[0],why:X[1]})});
+  PRO.listen.forEach((x,i)=>a.push({t:'listen',id:'l'+i,l:x[0],sc:x[1],q:x[2],o:x[3],e:x[4],sw:LSW.has(i)}));
+  PRO.dict.forEach((x,i)=>a.push({t:'dict',id:'d'+i,l:x[0],s:x[1],ru:x[2]}));return PI=a}
+const proS=()=>S.pro||(S.pro={});
+
+/* ---------- text to speech ---------- */
+const nativeTTS=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.speak)}catch(e){return false}};
+const hasTTS=()=>nativeTTS()||('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined');
+const ttsState=()=>{try{return nativeTTS()&&window.AndroidApp.ttsState?window.AndroidApp.ttsState():'ok'}catch(e){return 'ok'}};
+function scriptLines(sc,sw){return sc.split('\n').map(l=>{const m=l.match(/^([AB]):\s*(.*)$/);if(!m)return{t:l,v:'N'};const w=(m[1]==='A')!==!!sw;return{t:m[2],v:w?'W':'M'}})}
+const VP={W:1.15,M:0.78,N:1};
+function webVoice(v){try{const vs=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));if(!vs.length)return null;const fem=x=>/female|woman|zira|samantha|susan|hazel|serena|karen|moira|tessa|fiona/i.test(x.name),mal=x=>/(^|[^e])male|daniel|david|george|alex|fred|ryan|guy|mark/i.test(x.name)&&!fem(x);
+  return v==='W'?vs.find(fem)||null:v==='M'?vs.find(mal)||null:null}catch(e){return null}}
+function say(lines,slow,done){stopSay();if(!hasTTS()){done&&done();return}
+  if(ttsState()==='nolang'){toast('Please install an English voice: Settings → Text-to-speech.');done&&done();return}
+  ttsSeq={id:'s'+Date.now(),lines:lines.slice(),slow:!!slow,done};audUI(true);nextLine()}
+function nextLine(){const s=ttsSeq;if(!s)return;const ln=s.lines.shift();
+  if(!ln){ttsSeq=null;audUI(false);s.done&&s.done();return}
+  const rate=s.slow?0.7:0.95,uid=s.id+'_'+s.lines.length,v=ln.v||'N',pit=ln.p||VP[v]||1;
+  try{if(nativeTTS()){if(window.AndroidApp.speak2)window.AndroidApp.speak2(ln.t,rate,v,uid);else window.AndroidApp.speak(ln.t,rate,pit,uid)}
+    else{const u=new SpeechSynthesisUtterance(ln.t);u.lang='en-US';u.rate=rate;const wv=webVoice(v);if(wv){u.voice=wv;u.pitch=1}else u.pitch=pit;u.onend=()=>window.ttsDone(uid);u.onerror=()=>window.ttsDone(uid);speechSynthesis.speak(u)}}
+  catch(e){ttsSeq=null;audUI(false)}}
+window.ttsDone=uid=>{if(ttsSeq&&String(uid).indexOf(ttsSeq.id)===0)setTimeout(nextLine,280)};
+function stopSay(){const had=!!ttsSeq;ttsSeq=null;try{if(nativeTTS()&&window.AndroidApp.stopSpeak)window.AndroidApp.stopSpeak();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(had)audUI(false)}
+function audUI(on){document.querySelectorAll('.aud').forEach(a=>{a.classList.toggle('on',on);const b=a.querySelector('[data-pro="play"]');if(b)b.setAttribute('aria-label',on?'Stop':'Play')})}
+const spk=(t,cls)=>hasTTS()?`<button class="spk ${cls||''}" data-say="${esc(t)}" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg></button>`:'';
+const audBox=()=>`<div class="aud"><button class="aplay" data-pro="play" aria-label="Play"><svg class="pi" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="si" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg></button><div class="awave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="aslow" data-pro="slow" aria-pressed="${!!(pq&&pq.slow)}">Slow</button></div>`;
+
+/* ---------- helpers ---------- */
+function weekId(d){d=d?new Date(d):new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+  const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/86400000+1)/7);return y+'-W'+String(w).padStart(2,'0')}
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const proPick=(t,l,n,r)=>{const a=proItems().filter(x=>x.t===t&&(!l||x.l===l));if(r)return sshuf(a,r).slice(0,n);
+  /* new (never answered) questions first, then the ones answered longest ago */
+  const seen=proS().seen||{},fresh=shuf(a.filter(x=>!seen[x.id])),old=a.filter(x=>seen[x.id]).sort((x,y)=>seen[x.id]-seen[y.id]);
+  return shuf(fresh.concat(old).slice(0,n))};
+const proFresh=()=>{const seen=proS().seen||{};return proItems().filter(x=>(hasTTS()||x.t==='fill')&&!seen[x.id]).length};
+const NUMW={'1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','1990':'nineteen ninety'};
+const normT=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>NUMW[w]||w).join(' ');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function wdiff(exp,got){const E=normT(exp).split(' '),G=new Set(normT(got).split(' '));return exp.split(/\s+/).map(w=>{const k=normT(w);return k&&!G.has(k)?`<u class="miss">${esc(w)}</u>`:esc(w)}).join(' ')}
+const weekEnd=()=>{const d=new Date(),n=(7-(d.getDay()||7));return n===0?'tonight':n===1?'tomorrow':'on Sunday'};
+
+/* ---------- screens ---------- */
+function proHome(){view='pro';pqStopTimer();pq=null;stopSay();head('ENGLISH PRO',true,false);
+  const p=proS(),wk=weekId(),done=p.wk&&p.wk.id===wk,tts=hasTTS(),lv=S.cfg.plv||'all';
+  const cnt=t=>proItems().filter(x=>x.t===t&&(lv==='all'||x.l===lv)).length;
+  let h=`<main class="pro"><p class="lead">English only, for intermediate learners. Find your level, compete in the weekly challenge and train your ears.</p>`;
+  h+=p.lvl?`<section class="card plv"><div><small>Your level</small><b>${esc(p.lvl)}</b><span>${esc(PLD[p.lvl]||'')}</span></div><div class="pls"><b>${p.best||0}%</b><small>best test</small></div></section>`:'';
+  const fr=proFresh(),tot=proItems().filter(x=>hasTTS()||x.t==='fill').length;
+  h+=`<button class="pill" data-pro="test">LEVEL TEST<span class="sub">${p.lvl?'Retake · ':''}32 questions · A2 to C1 · new questions first</span></button>`;
+  h+=`<p class="note pfresh">${fr?`${fr} of ${tot} questions are still new to you. Each test and practice picks new ones first.`:`You have answered all ${tot} questions! They now repeat, oldest first. New questions are added with updates.`}</p>`;
+  h+=tts?`<button class="pill" data-pro="week">WEEKLY CHALLENGE · ${wk.slice(5)}<span class="sub">${done?`Your score: ${p.wk.score} points · play again for practice`:`15 questions · same for everyone · ends ${weekEnd()}`}</span></button>`
+    :`<div class="card note2"><b>Weekly challenge</b><p>Needs audio. Please update the app to the latest version.</p></div>`;
+  h+=`<button class="pill mix" data-pro="lb">LEADERBOARD<span class="sub">This week's top learners</span></button>`;
+  const nw=(p.wr||[]).length;h+=`<button class="pill mix" data-pro="mlist">MY MISTAKES${nw?' · '+nw:''}<span class="sub">${nw?'Review the questions you got wrong and practise them':'Questions you get wrong will appear here'}</span></button>`;
+  h+=`<h2 class="grp">Practice</h2><div class="seg plvseg" role="group" aria-label="Level">${['all','A2','B1','B2','C1'].map(v=>`<button data-plv="${v}" aria-pressed="${lv===v}">${v==='all'?'All':v}</button>`).join('')}</div>`;
+  h+=`<button class="pill" data-pro="prac:fill">Fill the blanks<span class="sub">${cnt('fill')} sentences · tap the right words</span></button>`;
+  h+=tts?`<button class="pill" data-pro="prac:listen">Listening<span class="sub">${cnt('listen')} dialogues and announcements</span></button><button class="pill" data-pro="prac:dict">Listen and type<span class="sub">${cnt('dict')} sentences · write what you hear</span></button>`
+    :`<p class="empty">Listening practice needs audio. Please update the app.</p>`;
+  if(tts&&ttsState()==='nolang')h+=`<div class="card note2"><b>No English voice found</b><p>Install one in your phone settings: Text-to-speech output → English.</p><button class="ubtn" data-pro="ttsset">Open voice settings</button></div>`;
+  $('#view').innerHTML=h+'</main>'}
+
+function proStart(kind){const tts=hasTTS();let list=[];
+  if(kind==='test'){PLV.forEach(l=>{list=list.concat(tts?shuf(proPick('fill',l,4).concat(proPick('listen',l,2),proPick('dict',l,2))):proPick('fill',l,8))})}
+  else if(kind==='week'){const r=seeded(weekId());list=sshuf(proPick('fill',null,7,r).concat(proPick('listen',null,5,r),proPick('dict',null,3,r)),r)}
+  else if(kind==='mist'){const ids=proS().wr||[];list=shuf(proItems().filter(x=>ids.includes(x.id))).slice(0,15).filter(x=>tts||x.t==='fill')}
+  else{const t=kind.split(':')[1],lv=S.cfg.plv&&S.cfg.plv!=='all'?S.cfg.plv:null;list=proPick(t,lv,10)}
+  if(!list.length)return;
+  const first=kind==='week'&&!(proS().wk&&proS().wk.id===weekId());
+  pq={kind,list,i:0,score:0,pts:0,res:[],slow:false,ranked:first};track('android/pro-'+kind.split(':')[0],'English Pro '+kind);pqShow()}
+
+const PTIME={fill:30,listen:75,dict:75};let pqT=null;
+function pqStopTimer(){if(pqT){clearInterval(pqT);pqT=null}}
+function pqTimer(q){pqStopTimer();const T=PTIME[q.t]+(q.l==='C1'&&q.t==='fill'?10:0);pq.left=T;pq.tT=T;pqTick();
+  pqT=setInterval(()=>{if(view!=='pq'||!pq||pq.done){pqStopTimer();return}pq.left--;pqTick();
+    if(pq.left<=5&&pq.left>0)sfx(pq.left<=3?'tick2':'tick');
+    if(pq.left<=0){pqStopTimer();const d=document.getElementById('dictin');pqAnswer(false,{tout:true,typed:q.t==='dict'?(d?d.value:''):null})}},1000)}
+function pqTick(){const el=document.getElementById('ptm');if(!el)return;el.querySelector('b').textContent=pq.left+'s';el.querySelector('i').style.width=(pq.left/pq.tT*100)+'%';el.classList.toggle('low',pq.left<=5)}
+function pqShow(){view='pq';stopSay();pqStopTimer();const q=pq.list[pq.i],n=pq.list.length;
+  head(pq.kind==='test'?'LEVEL TEST':pq.kind==='week'?'WEEKLY CHALLENGE':pq.kind==='mist'?'MY MISTAKES':'PRACTICE',true,false);
+  pq.done=false;pq.fill=[];pq.t0=Date.now();pq.heard=false;
+  let h=`<div class="prog"><span style="width:${pq.i/n*100}%"></span></div><main class="pq"><div class="pqtop"><span class="pqn">${pq.i+1} / ${n} · ${q.l}</span><button class="idk" data-pro="idk">I don't know</button></div><div class="ptm" id="ptm"><span><i></i></span><b></b></div>`;
+  if(q.t==='fill'){pq.chips=shuf(q.a.concat(q.d)).map(t=>({t,used:false}));
+    h+=`<p class="pqi">Complete the sentence.</p><p class="pqs" id="pqs"></p><div class="chips" id="chips"></div>`}
+  else if(q.t==='listen'){pq.opts=shuf(q.o.map((t,j)=>({t,ok:j===0})));
+    h+=`<p class="pqi">${esc(q.q)}</p>${audBox()}<div class="opts">${pq.opts.map((o,j)=>`<button class="opt" data-po="${j}">${esc(o.t)}</button>`).join('')}</div>`}
+  else{h+=`<p class="pqi">Listen and type what you hear.</p>${audBox()}<textarea id="dictin" rows="3" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="Type the sentence here"></textarea><button class="pill" data-pro="dcheck">CHECK</button>`}
+  $('#view').innerHTML=h+'<div id="psh"></div></main>';
+  pqTimer(q);
+  if(q.t==='fill')fillDraw();else setTimeout(()=>{if(view==='pq'&&pq&&pq.list[pq.i]===q)playQ()},450)}
+function playQ(){const q=pq.list[pq.i];if(ttsSeq){stopSay();return}
+  say(q.t==='listen'?scriptLines(q.sc,q.sw):[{t:q.s,v:'N'}],pq.slow,()=>{if(pq&&!pq.heard){pq.heard=true;pq.t0=Date.now()}})}
+function fillDraw(){const q=pq.list[pq.i],parts=q.s.split('___');let k=0;
+  $('#pqs').innerHTML=parts.map((p,i)=>esc(p)+(i<parts.length-1?(()=>{const j=k++,f=pq.fill[j];return `<span role="button" tabindex="0" class="bl${f!=null?' on':''}${j===pq.fill.filter(x=>x!=null).length&&f==null?' cur':''}" data-bl="${j}">${f!=null?esc(pq.chips[f].t):'&nbsp;'.repeat(10)}</span>`})():'')).join('');
+  $('#chips').innerHTML=pq.chips.map((c,j)=>`<button class="chip" data-chip="${j}"${c.used||pq.done?' disabled':''}>${c.used?'&nbsp;':esc(c.t)}</button>`).join('')}
+function fillTap(j){if(pq.done)return;const q=pq.list[pq.i];const slot=[...Array(q.a.length).keys()].find(i=>pq.fill[i]==null);if(slot==null)return;
+  pq.fill[slot]=j;pq.chips[j].used=true;sfx('pop');fillDraw();
+  if(q.a.every((_,i)=>pq.fill[i]!=null))setTimeout(()=>pqAnswer(q.a.every((a,i)=>pq.chips[pq.fill[i]].t===a)),250)}
+function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].used=false;pq.fill[i]=null;fillDraw()}
+
+function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
+  const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
+  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
+  if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
+  if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
+  const full=q.t==='fill'?q.s.split('___').map((p,i,a)=>esc(p)+(i<a.length-1?`<b><i>${esc(q.a[i])}</i></b>`:'')).join(''):q.t==='listen'?esc(q.o[0]):esc(q.s);
+  const sayTxt=q.t==='fill'?q.s.split('___').map((p,i,a)=>p+(i<a.length-1?q.a[i]:'')).join(''):q.t==='listen'?q.o[0]:q.s;
+  let x='';if(q.t==='dict'&&extra&&extra.typed!=null)x=`<p class="mut small">You wrote: ${esc(extra.typed||'(nothing)')}</p>${ok&&extra.typo?'<p class="mut small">Small typo, but counted as correct.</p>':''}${!ok?`<p class="small">Missing or wrong words are underlined: ${wdiff(q.s,extra.typed)}</p>`:''}`;
+  if(q.e&&!q.why)x+=`<p class="pexp">${esc(q.e)}</p>`;
+  if(q.why)x+=`<p class="pwhy"><span>Why?</span>${esc(q.why)}</p>`;
+  if(q.ru)x+=`<p class="pru"><span>Roman Urdu</span>${esc(q.ru)}</p>`;
+  if(q.t==='listen')x+=`<details class="tr"><summary>Show transcript</summary><p>${esc(q.sc).replace(/\n/g,'<br>')}</p></details>`;
+  const last=pq.i+1>=pq.list.length;
+  $('#psh').innerHTML=`<div class="psheet ${ok?'g':'r'}" role="status"><h3><span class="pic">${ok?'✓':tout?'⏱':'✕'}</span>${ok?'Correct':tout?'Time\'s up!':'Incorrect'}${pq.kind==='week'&&ok?`<small class="ppts">+${pts}</small>`:''}</h3>
+    <p class="mut small">Answer:</p><div class="pans"><p>${full}</p>${spk(sayTxt,'big')}</div>${x}
+    <button class="pill ${ok?'okb':'badb'}" data-pro="next">${last?'SEE RESULT':'CONTINUE'}</button></div>`;
+  $('#psh').scrollIntoView({behavior:'smooth',block:'end'})}
+function dictCheck(){const q=pq.list[pq.i],v=($('#dictin')||{}).value||'';if(!v.trim()){toast('Type what you heard first.');return}
+  const a=normT(v),b=normT(q.s),d=lev(a,b),ok=d<=Math.max(1,Math.floor(b.length*0.04));pqAnswer(ok,{typed:v,typo:d>0})}
+
+function pqNext(){pq.i++;if(pq.i<pq.list.length){pqShow();scrollTo(0,0)}else pqResult()}
+function testLevel(res){let lv='A1';for(const l of PLV){const r=res.filter(x=>x.l===l),c=r.filter(x=>x.ok).length;if(r.length&&c/r.length>=0.6)lv=l;else break}return lv}
+async function pqResult(){view='pres';stopSay();pqStopTimer();const n=pq.list.length,s=pq.score,pc=Math.round(s/n*100),k=pq.kind;
+  head('RESULT',true,false);S.st.q++;S.st.sum+=pc;S.st.best=Math.max(S.st.best,pc);markDay();
+  const bars=(keys,lab,f)=>keys.map(key=>{const r=pq.res.filter(x=>f(x)===key);if(!r.length)return '';const c=r.filter(x=>x.ok).length;
+    return `<div class="bar"><span>${esc(lab(key))}</span><div class="bt"><i style="width:${c/r.length*100}%"></i></div><b>${c}/${r.length}</b></div>`}).join('');
+  let h=`<div class="prog"><span style="width:100%"></span></div><main class="res pres">`;
+  if(k==='test'){const lv=testLevel(pq.res),p=proS();p.lvl=lv;p.best=Math.max(p.best||0,pc);p.tests=(p.tests||0)+1;
+    h+=`<div class="ring big" style="--p:${pc}"><b>${lv}</b></div><h2>Your level: ${lv} · ${esc(PLD[lv])}</h2><p class="mut">${s} of ${n} correct (${pc}%)</p>
+      <section class="card"><h3>By level</h3>${bars(PLV,l=>l,x=>x.l)}</section><section class="card"><h3>By skill</h3>${bars(['fill','listen','dict'],t=>PSK[t],x=>x.t)}</section>
+      <p class="note">${lv==='C1'?'Outstanding! You have reached the advanced level. Keep it sharp with C1 practice and the weekly challenge.':`To reach ${PLV[PLV.indexOf(lv)+1]||'A2'}, practise the levels where your bar is short, then retake the test.`}</p>`;
+    track('android/pro-level-'+lv,'Level '+lv)}
+  else if(k==='week'){const p=proS(),wk=weekId();
+    h+=`<div class="ring big" style="--p:${pc}"><b>${pq.pts}</b></div><h2>${pq.pts} points</h2><p class="mut">${s} of ${n} correct · faster answers earn bonus points</p>`;
+    if(pq.ranked){p.wk={id:wk,score:pq.pts};
+      if(typeof AU!=='undefined'&&AU){h+='<p class="note" id="lbst">Saving your score to the leaderboard…</p>'}
+      else h+=`<section class="card note2"><b>Want to be on the leaderboard?</b><p>Sign in (Settings → Account) before next week's challenge. This week's score is saved on your phone.</p><button class="ubtn" data-nav="settings">Go to Settings</button></section>`}
+    else h+='<p class="note">Practice round: only your first try each week counts for the leaderboard.</p>';
+    h+=`<button class="pill" data-pro="lb">SEE LEADERBOARD</button>`}
+  else{h+=`<div class="ring" style="--p:${pc}"><b>${s}/${n}</b></div><h2>${pc>=80?'Excellent!':pc>=50?'Good, keep practising.':'Keep going, you will improve.'}</h2>`}
+  h+=`${k==='mist'?`<button class="pill" data-pro="mlist">SEE MY MISTAKES (${(proS().wr||[]).length})</button>`:k!=='week'?`<button class="pill" data-pro="${k}">TRY AGAIN</button>`:''}<button class="pill mix" data-pro="home">BACK TO ENGLISH PRO</button></main>`;
+  $('#view').innerHTML=h;save();setTimeout(()=>{sfx(pc>=80?'win':pc>=50?'complete':'meh');if(pc>=50)confetti()},250);
+  if(k==='week'&&pq.ranked&&typeof AU!=='undefined'&&AU){const ok=await lbSave(pq.pts,s);const el=document.getElementById('lbst');if(el)el.textContent=ok?'Your score is on the leaderboard ✓':'Could not save to the leaderboard. Check your internet; it will be saved next time you open the leaderboard.';}}
+
+/* ---------- leaderboard (Firestore weekly/{week}/scores/{uid}) ---------- */
+async function lbSave(score,correct){const wk=weekId();try{
+  const f={name:fsv((AU.name||shownId(AU.email)||'Learner').slice(0,40)),score:fsv(score),correct:fsv(correct),at:fsv(new Date())};
+  await jfetch(FSB()+'weekly/'+wk+'/scores/'+AU.uid,{method:'PATCH',headers:Object.assign(hdr(),{Authorization:'Bearer '+await token()}),body:JSON.stringify({fields:f})});
+  const p=proS();p.lbw=wk;save();return true}catch(e){return false}}
+async function proLb(){view='plb';stopSay();head('LEADERBOARD',true,false);const wk=weekId(),p=proS(),v=$('#view');
+  let h=`<main class="plb"><p class="lead">Week ${wk.slice(5)} · resets every Monday. Your first try each week counts.</p>`;
+  if(typeof AU==='undefined'||!AU){v.innerHTML=h+`<section class="card note2"><b>Sign in to see and join the leaderboard</b><p>Go to Settings → Account and sign in with Google, email or a username.</p><button class="ubtn" data-nav="settings">Go to Settings</button></section></main>`;return}
+  v.innerHTML=h+'<p class="empty">Loading…</p></main>';
+  if(p.wk&&p.wk.id===wk&&p.lbw!==wk)await lbSave(p.wk.score,0);
+  let rows;try{rows=[];let pt='';do{const j=await jfetch(FSB()+'weekly/'+wk+'/scores?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):''),{headers:Object.assign(hdr(false),{Authorization:'Bearer '+await token()})});
+    (j.documents||[]).forEach(d=>rows.push(undoc(d)));pt=j.nextPageToken||''}while(pt)}
+  catch(e){if(view!=='plb')return;v.innerHTML=h+`<p class="empty">Could not load the leaderboard. ${e.status===403?'The leaderboard is not switched on yet.':esc(errMsg(e))}</p><button class="pill mix" data-pro="lb">TRY AGAIN</button></main>`;return}
+  if(view!=='plb')return;rows.sort((a,b)=>(b.score||0)-(a.score||0)||Date.parse(a.at||0)-Date.parse(b.at||0));
+  const me=rows.findIndex(r=>r.id===AU.uid);
+  h+=me>=0?`<section class="card plv"><div><small>Your rank</small><b>#${me+1}</b><span>of ${rows.length} learners</span></div><div class="pls"><b>${rows[me].score}</b><small>points</small></div></section>`
+    :`<section class="card note2"><b>You are not on the board yet</b><p>Play this week's challenge to get your score here.</p><button class="ubtn" data-pro="week">Play now</button></section>`;
+  h+=rows.length?`<ol class="lbl">${rows.slice(0,50).map((r,i)=>`<li class="${r.id===AU.uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.name||'Learner')}</span><b>${r.score||0}</b></li>`).join('')}</ol>`:'<p class="empty">No scores yet this week. Be the first!</p>';
+  v.innerHTML=h+'<p class="note">Your name and score are visible to other signed-in learners.</p></main>'}
+
+function proMist(){view='pmis';stopSay();pqStopTimer();head('MY MISTAKES',true,false);const ids=proS().wr||[],it=proItems(),byId={};it.forEach(x=>byId[x.id]=x);
+  const list=ids.map(id=>byId[id]).filter(Boolean);
+  let h=`<main class="pmis"><p class="lead">${list.length?`${list.length} question${list.length>1?'s':''} to review. A question leaves this list when you answer it correctly.`:'No mistakes yet. Questions you get wrong in English Pro will appear here so you can learn from them.'}</p>`;
+  if(list.length)h+=`<button class="pill" data-pro="mist">PRACTISE MY MISTAKES<span class="sub">${Math.min(15,list.length)} questions · answer correctly to remove them</span></button>`;
+  h+=list.map(q=>{let body='',sayT='';
+    if(q.t==='fill'){body=`<p class="mq">${q.s.split('___').map((p,i,a)=>esc(p)+(i<a.length-1?`<b class="mans">${esc(q.a[i])}</b>`:'')).join('')}</p>`;sayT=q.s.split('___').map((p,i,a)=>p+(i<a.length-1?q.a[i]:'')).join('')}
+    else if(q.t==='listen'){body=`<p class="mq">${esc(q.q)}</p><p class="mut small">Answer: <b class="mans">${esc(q.o[0])}</b></p><details class="tr"><summary>Show transcript</summary><p>${esc(q.sc).replace(/\n/g,'<br>')}</p></details>`}
+    else{body=`<p class="mq">${esc(q.s)}</p>`;sayT=q.s}
+    return `<section class="card mcard"><div class="mhd"><span class="mtag">${esc(PSK[q.t])} · ${q.l}</span>${sayT?spk(sayT):''}</div>${body}
+      ${q.why?`<p class="pwhy"><span>Why?</span>${esc(q.why)}</p>`:q.e?`<p class="pexp">${esc(q.e)}</p>`:''}${q.ru?`<p class="pru"><span>Roman Urdu</span>${esc(q.ru)}</p>`:''}</section>`}).join('');
+  $('#view').innerHTML=h+'</main>'}
+function proClick(b){const a=b.dataset.pro;
+  if(a==='home')proHome();
+  else if(a==='test'||a==='week'||a.indexOf('prac:')===0)proStart(a);
+  else if(a==='lb')proLb();
+  else if(a==='mlist'){proMist();scrollTo(0,0)}
+  else if(a==='mist')proStart('mist');
+  else if(a==='play')playQ();
+  else if(a==='slow'){pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
+  else if(a==='idk'){const q=pq.list[pq.i];pqAnswer(false,q.t==='dict'?{typed:''}:null)}
+  else if(a==='dcheck')dictCheck();
+  else if(a==='next')pqNext();
+  else if(a==='ttsset'){try{window.AndroidApp.openTtsSettings()}catch(e){}}}
+function proBack(){if(view==='pq'&&pq&&pq.kind==='mist'){proMist();return true}if(view==='pq'||view==='pres'||view==='plb'||view==='pmis'){proHome();return true}if(view==='pro'){home();return true}return false}
+
 const LOGO='data:image/png;base64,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';
 const K='eng-a2-proto-v3';
 const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d840854';
-const CONTENT_VER=9,CONTENT_DATE='2 December 2026',WEB_APK='2.4';
+const CONTENT_VER=10,CONTENT_DATE='2 December 2026',WEB_APK='2.5';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
-let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{})}}catch(e){}
+let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{}}}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
 try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
 const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
@@ -3715,7 +4328,7 @@ function trackStart(){
 }
 function setNav(){
   const n=document.getElementById('bnav');if(!n)return;
-  const hide=view==='quiz'||view==='result';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
+  const hide=view==='quiz'||view==='result'||view==='pq'||view==='pres';n.hidden=hide;document.body.classList.toggle('hasnav',!hide);
   const act=view==='home'?(tab==='quiz'?'quiz':'home'):view==='tquiz'?'quiz':(view==='vocab'||view==='vcat'||view==='vlearn')?'words':(view==='group'&&curG==='tense')||(view==='lesson'&&T[cur]&&T[cur].g==='tense')?'tenses':(view==='settings'||view==='family')?'settings':'home';
   n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===act?'page':'false'));
 }
@@ -3759,7 +4372,7 @@ let curG='tense';
 let tab='topic',quiz=null,view='home',cur=null;
 
 function head(title,back,star){
-  if(view!=='quiz')stopTimer();document.documentElement.classList.remove('showur');
+  if(view!=='quiz')stopTimer();if(view!=='pq'&&typeof stopSay==='function')stopSay();document.documentElement.classList.remove('showur');
   if(title==='HOME')$('#title').innerHTML='<span class="brand"><img src="'+LOGO+'" alt="" width="34" height="34">Bolo English</span>';else $('#title').textContent=title;
   $('#back').style.visibility=back?'visible':'hidden';
   $('#star').hidden=!star;$('#sp').hidden=star;sndBtn();setNav();
@@ -3772,7 +4385,7 @@ function home(){
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
   if(tab==='topic'){
     body=nudge()+`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
-      '<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
+      `<button class="pill pro" data-pro="home">English Pro<span class="sub">English only · level test, weekly challenge, listening${S.pro&&S.pro.lvl?' · your level: '+S.pro.lvl:''}</span></button>`+'<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
       `<button class="pill" data-go="pos">Parts of Speech<span class="sub">${LX('Noun, verb, adjective aur 5 aur','Noun, verb, adjective and 5 more')}</span></button>`+
       others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}${SOME()?'':`<span class="sub">${esc(T[i].u)}</span>`}</button>`).join('');
   }else if(tab==='quiz'){
@@ -3815,7 +4428,7 @@ function tQuiz(g){
   $('#view').innerHTML=html+'</main>';
 }
 const learned=id=>S.lw.includes(id);
-const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
+const wCard=w=>`<section class="card word"><div class="wh"><h3>${esc(w.w)}</h3><div class="whr">${S.cfg.urdu||SOME()?`<span class="ur mean" lang="ur" dir="rtl">${esc(w.ur)}</span>`:''}<button class="wstar" data-bw="${w.id}" aria-pressed="${S.bw.includes(w.id)}" aria-label="Save word"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div></div><p class="ro mean">${esc(w.ro)}</p>${SOME()?'<button class="mbtn" data-mean="1">Show meaning</button>':''}${w.sy?`<div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(w.sy)}</span></div>`:''}${w.op?`<div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(w.op)}</span></div>`:''}<p class="wex">${esc(w.ex)}${spk(w.w+'. '+w.ex)}</p><button class="lbtn" data-learn="${w.id}" aria-pressed="${learned(w.id)}">${learned(w.id)?'Learned ✓ · tap to undo':'Mark as learned'}</button></section>`;
 function vocab(){
   view='vocab';quiz=null;head('VOCABULARY',true,false);
   const t=curSet('today'),n=S.lw.length;
@@ -3962,7 +4575,7 @@ function lesson(i){
   h+=`<section class="card"><h3>${E?'When to use':'Kab use karte hain?'}</h3><ul>${(E?E.u:L.use).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${E?`<ul class="urx">${L.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`;
   if(L.f)h+=`<section class="card"><h3>${esc(L.fT||'Formula')}</h3>${L.f.map(([k,v],j)=>{const o=E&&E.f&&E.f[j];return `<div class="frow"><span class="fk">${esc(o?o[0]:k)}</span><span class="fv">${esc(o?o[1]:v)}</span></div>`}).join('')}</section>`;
   if(L.w)h+=L.w.map(([w,ur,ro,sy,op,ex])=>`<section class="card word"><div class="wh"><h3>${esc(w)}</h3><span class="ur" lang="ur" dir="rtl">${esc(ur)}</span></div><p class="ro">${esc(ro)}</p><div class="frow"><span class="fk">Synonym</span><span class="fv">${esc(sy)}</span></div><div class="frow"><span class="fk">Opposite</span><span class="fv">${esc(op)}</span></div><p class="wex">${esc(ex)}</p></section>`).join('');
-  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
+  if(L.ex)h+=`<section class="card"><h3>Examples</h3>${L.ex.map(([e,u])=>`<div class="ex"><b>${esc(e)} ${spk(e)}</b><span${E?' class="urx"':''}>${esc(u)}</span></div>`).join('')}</section>`;
   if(L.note)h+=`<section class="card tip"><h3>${E?'Remember':'Yaad rakhein'}</h3><p>${esc(E&&E.n||L.note)}</p>${E&&E.n?ux(L.note):''}</section>`;
   if(L.m)h+=`<section class="card mist"><h3>${E?'Common mistake':'Aam ghalti'}</h3><p class="wr">${E?'Wrong':'Ghalat'}: ${esc(L.m[0])}</p><p class="rt">${E?'Right':'Sahi'}: ${esc(L.m[1])}</p><p>${esc(E&&E.m||L.m[2])}</p>${E&&E.m?ux(L.m[2]):''}</section>`;
   h+=`<div class="go"><button class="pill" data-start="${i}">START QUIZ<span class="sub">${t.q.length} questions</span></button></div></main>`;
@@ -4040,6 +4653,7 @@ function result(){
     <button class="pill mix" id="home">BACK TO HOME</button></main>`;
 }
 function back(){
+  if(['pro','pq','pres','plb','pmis'].includes(view)){proBack();return}
   if((view==='quiz'||view==='result')&&quiz&&quiz.from==='tquiz')tQuiz(curG);
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='home'){home()}
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='vcat')vCat(curCat);
@@ -4056,7 +4670,7 @@ function back(){
   else home();
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button,[data-bl]');if(!b)return;
   let nav=true;
   if(b.dataset.tab){tab=b.dataset.tab;home()}
   else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='pos'?groupList('pos'):groupList('tense')}
@@ -4080,6 +4694,12 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.pro){proClick(b);nav=false}
+  else if(b.dataset.plv){S.cfg.plv=b.dataset.plv;save();proHome();nav=false}
+  else if(b.dataset.po!=null&&view==='pq'){const j=+b.dataset.po;pqAnswer(pq.opts[j].ok,{j});nav=false}
+  else if(b.dataset.chip!=null){fillTap(+b.dataset.chip);nav=false}
+  else if(b.dataset.bl!=null){blankTap(+b.dataset.bl);nav=false}
+  else if(b.dataset.say!=null){say([{t:b.dataset.say}]);nav=false}
   else if(b.dataset.urt){const r=document.documentElement;r.classList.toggle('showur');const on=r.classList.contains('showur');document.querySelectorAll('.urbtn').forEach(x=>x.textContent=on?'Hide Urdu':'Urdu mein samjhein');nav=false}
   else if(b.dataset.mean){const c=b.closest('.word');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Hide meaning':'Show meaning';nav=false}
   else if(b.dataset.lvlset){S.cfg.lvl=b.dataset.lvlset;S.cfg.nudged=1;save();applyLvl();sfx('complete');toast('Urdu help: Some ✓ (change it in Settings)');home();nav=false}
