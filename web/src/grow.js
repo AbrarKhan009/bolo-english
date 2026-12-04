@@ -108,7 +108,7 @@ window.onSpeech=j=>{if(!spk1||view!=='speakq')return;let alts=[];try{alts=JSON.p
   if(best){spk1.res=best;spk1.best=spk1.best||[];spk1.best[spk1.i]=Math.max(spk1.best[spk1.i]||0,best.pc);
     S.spk=S.spk||{n:0,best:0};S.spk.n++;if(best.pc>=80)addXP(5);markDay();save();sfx(best.pc>=80?'ok':'meh')}
   speakShow()};
-window.onSpeechErr=m=>{if(!spk1)return;spk1.on=false;if(m==='perm')toast('Please allow the microphone to practise speaking.');else if(m&&m!=='no-speech'&&m!=='7'&&m!=='6')toast('Could not hear you. Try again in a quiet place.');else toast('I didn\'t hear anything. Tap the mic and speak.');speakShow()};
+window.onSpeechErr=m=>{if(!spk1)return;spk1.on=false;if(m==='perm'||m==='9')toast('Please allow the microphone to practise speaking.');else if(m==='unavailable')toast('Speech recognition is not available on this phone. Install or update the Google app.');else if(m==='2'||m==='1'||m==='4')toast('Speech recognition needs internet on this phone. Check your connection.');else if(m==='6'||m==='7'||m==='no-speech')toast('I didn\'t catch that. Tap the mic and speak clearly.');else toast('The microphone was busy. Please tap the mic again.');speakShow()};
 function speakNext(){spk1.i++;spk1.res=null;speakShow()}
 /* ---------- daily reminder ---------- */
 const hasReminder=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.setReminder)}catch(e){return false}};

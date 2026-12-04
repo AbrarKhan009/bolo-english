@@ -10,6 +10,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognitionListener;
+import android.os.SystemClock;
+import android.os.Handler;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.content.pm.PackageManager;
@@ -68,16 +70,36 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, REQ_MIC); return;
         }
         if (!SpeechRecognizer.isRecognitionAvailable(this)) { speechErr("unavailable"); return; }
+        micRetries = 0;
+        if (tts != null) try { tts.stop(); } catch (Exception e) {}
+        // give the audio system a moment (TTS / previous session) before opening the mic
+        new Handler().postDelayed(new Runnable() { public void run() { openMic(); } }, 250);
+    }
+    private int micRetries = 0;
+    private long micStartAt = 0;
+    private void openMic() {
         try {
-            if (recognizer != null) recognizer.destroy();
+            if (recognizer != null) { try { recognizer.cancel(); recognizer.destroy(); } catch (Exception e) {} recognizer = null; }
             recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+            micStartAt = SystemClock.elapsedRealtime();
             recognizer.setRecognitionListener(new RecognitionListener() {
                 public void onReadyForSpeech(Bundle b) {}
                 public void onBeginningOfSpeech() {}
                 public void onRmsChanged(float v) {}
                 public void onBufferReceived(byte[] b) {}
                 public void onEndOfSpeech() {}
-                public void onError(int error) { speechErr(String.valueOf(error)); }
+                public void onError(int error) {
+                    long dt = SystemClock.elapsedRealtime() - micStartAt;
+                    // 5 = client, 8 = busy, 11 = server disconnected: usually the recognizer was not ready yet.
+                    // Errors within the first second (before the user could speak) are retried silently too.
+                    boolean early = dt < 1200 && error != SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
+                    if ((error == 5 || error == 8 || error == 11 || early) && micRetries < 2) {
+                        micRetries++;
+                        new Handler().postDelayed(new Runnable() { public void run() { openMic(); } }, 450);
+                        return;
+                    }
+                    speechErr(String.valueOf(error));
+                }
                 public void onResults(Bundle r) {
                     java.util.ArrayList<String> list = r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     JSONArray arr = new JSONArray();
