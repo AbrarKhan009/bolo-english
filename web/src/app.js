@@ -6,7 +6,7 @@ let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
 const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
-try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{}}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}}}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
 try{const d0=JSON.parse(localStorage.getItem(K));if(d0&&d0.cfg&&!('lvl' in d0.cfg)&&d0.cfg.exp==='en')S.cfg.lvl='some'}catch(e){}
 const SOME=()=>S.cfg.lvl==='some',LX=(ur,en)=>SOME()?en:ur;
@@ -147,10 +147,7 @@ function home(){
   let body;
   const others=T.map((t,i)=>i).filter(i=>!T[i].g);
   if(tab==='topic'){
-    body=nudge()+`<button class="pill" data-go="vocab">Vocabulary<span class="sub">${W.length} words in ${V.length} categories · ${S.lw.length} learned</span></button>`+
-      `<button class="pill pro" data-pro="home">English Pro<span class="sub">English only · level test, weekly challenge, listening${S.pro&&S.pro.lvl?' · your level: '+S.pro.lvl:''}</span></button>`+'<button class="pill" data-go="tenses">Tenses<span class="sub">Learn all 12 tenses step by step</span></button>'+
-      `<button class="pill" data-go="pos">Parts of Speech<span class="sub">${LX('Noun, verb, adjective aur 5 aur','Noun, verb, adjective and 5 more')}</span></button>`+
-      others.map(i=>`<button class="pill" data-lesson="${i}">${esc(T[i].n)}${SOME()?'':`<span class="sub">${esc(T[i].u)}</span>`}</button>`).join('');
+    body=homeLearn(others);
   }else if(tab==='quiz'){
     body=`<p class="lead">${LX('Jo seekha hai us ka test dein. Choose a quiz:','Test what you have learned. Choose a quiz:')}</p>`+
       `<button class="pill mix" data-start="mix">MIXED QUIZ<span class="sub">${QL()} random questions from everything</span></button>`+
@@ -203,7 +200,7 @@ function vocab(){
     <button class="pill mix" data-start="vmix">VOCABULARY QUIZ<span class="sub">${QL()} random words from all categories</span></button>
     ${n?`<button class="pill mix" data-vlearned="all">MY LEARNED WORDS (${n})<span class="sub">Review or quiz yourself</span></button>`:''}
     <h2 class="grp">Categories</h2>`;
-  h+=V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;return `<button class="pill" data-vcat="${ci}">${esc(c.n)}${m===ws.length?' ✓':''}<span class="sub">${SOME()?'':esc(c.u)+' · '}${m} of ${ws.length} learned</span></button>`}).join('');
+  h+=vocabCats();
   $('#view').innerHTML=h+'</main>';
 }
 function vSearch(q){
@@ -404,7 +401,7 @@ function pick(j){
 function result(){
   view='result';
   const n=quiz.list.length,s=quiz.score,p=Math.round(s/n*100),k=quiz.k,isT=!isNaN(+k);
-  S.st.q++;S.st.sum+=p;S.st.best=Math.max(S.st.best,p);markDay();save();
+  S.st.q++;S.st.sum+=p;S.st.best=Math.max(S.st.best,p);if(isT){S.ld=S.ld||{};S.ld[k]=Math.max(S.ld[k]||0,p)}markDay();save();
   setTimeout(()=>{sfx(p>=80?'win':p>=50?'complete':'meh');if(p>=50)confetti()},250);
   head('RESULT',true,false);
   $('#view').innerHTML=`<div class="prog"><span style="width:100%"></span></div><main class="res">
@@ -425,6 +422,7 @@ function back(){
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='vocab')vocab();
   else if(view==='vcat')vocab();
   else if(view==='family')settings();
+  else if(view==='dict'){tab='topic';home()}
   else if(view==='settings'){home()}
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='lesson')lesson(+quiz.k);
   else if(view==='lesson'&&T[cur].g)groupList(T[cur].g);
@@ -436,7 +434,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-bl]');if(!b)return;
   let nav=true;
   if(b.dataset.tab){tab=b.dataset.tab;home()}
-  else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='pos'?groupList('pos'):groupList('tense')}
+  else if(b.dataset.go){const g=b.dataset.go;g==='tquiz'?tQuiz('tense'):g==='pquiz'?tQuiz('pos'):g==='vocab'?vocab():g==='dict'?dict(''):g==='pos'?groupList('pos'):groupList('tense')}
   else if(b.dataset.nav){const n=b.dataset.nav;if(n==='home'){tab='topic';home()}else if(n==='quiz'){tab='quiz';home()}else if(n==='words')vocab();else if(n==='tenses')groupList('tense');else if(n==='settings')settings()}
   else if(b.dataset.vcat!==undefined)vCat(b.dataset.vcat);
   else if(b.dataset.vlearned!==undefined)vLearned(b.dataset.vlearned);
@@ -457,6 +455,7 @@ document.addEventListener('click',e=>{
     else if(o==='apk'){try{window.AndroidApp.openUrl(b.dataset.url)}catch(e){}const t=b.closest('.udlg').querySelector('.tiny');if(t)t.innerHTML='<b>Downloading…</b> When it finishes, open the file and tap <b>Update</b>.'}
     else if(o==='check'){window.otaStatus('Checking...');try{window.AndroidApp.checkUpdates()}catch(e){window.otaStatus('Update check not available.')}}}
   else if(b.dataset.acct){acctClick(b);nav=false}
+  else if(b.dataset.dq!=null){dict(b.dataset.dq);nav=false}
   else if(b.dataset.pro){proClick(b);nav=false}
   else if(b.dataset.plv){S.cfg.plv=b.dataset.plv;save();proHome();nav=false}
   else if(b.dataset.po!=null&&view==='pq'){const j=+b.dataset.po;pqAnswer(pq.opts[j].ok,{j});nav=false}
@@ -482,7 +481,7 @@ document.addEventListener('click',e=>{
   }else nav=false;
   if(nav)scrollTo(0,0);
 });
-document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='vs')vSearch(e.target.value);else if(e.target.id==='ds'){dictQ=e.target.value;dictRun()}});
 window.appBack=()=>{if(document.getElementById('updm')){updPending.apk=null;updPending.content=0;updShow();return true}if(fbOpen){fbClose();return true}if(acOpen){acClose();return true}if(view==='home'){if(tab!=='topic'){tab='topic';home();return true}return false}back();scrollTo(0,0);return true};
 applySize();applyTheme();applyLvl();
 home();

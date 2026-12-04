@@ -43,7 +43,7 @@ async function fsList(){const out=[];let pt='';
 
 function snap(){return{name:AU.name||'',email:AU.email||'',words:S.lw.length,quizzes:S.st.q,avg:S.st.q?Math.round(S.st.sum/S.st.q):0,best:S.st.best,
   streak:streak(),days:S.st.days.length,level:(S.pro&&S.pro.lvl)||'',saved:S.bw.length+S.bm.length,wrong:S.wr.length,last:new Date(),app:APP_VER+' / content '+CONTENT_VER,
-  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{}})}}
+  data:JSON.stringify({lw:S.lw,bw:S.bw,bm:S.bm,wr:S.wr,st:S.st,pro:S.pro||{},ld:S.ld||{}})}}
 function syncSoon(ms){if(!AU)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms==null?4000:ms)}
 async function syncNow(){syncT=null;if(!AU||syncing)return false;syncing=true;let ok=false;
   try{await fsPut(AU.uid,snap());AU.synced=Date.now();auSave();ok=true}catch(e){}finally{syncing=false}acStatus();return ok}
@@ -51,6 +51,7 @@ function mergeCloud(c){if(!c||!c.data)return;let d;try{d=JSON.parse(c.data)}catc
   const u=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]));
   S.lw=u(S.lw,d.lw);S.bw=u(S.bw,d.bw);S.bm=u(S.bm,d.bm);S.wr=u(S.wr,d.wr);
   if(d.st){const days=u(S.st.days,d.st.days).sort((a,b)=>a-b).slice(-400);if((+d.st.q||0)>S.st.q)S.st=Object.assign({q:0,sum:0,best:0},d.st);S.st.days=days}
+  if(d.ld){S.ld=S.ld||{};for(const k in d.ld)S.ld[k]=Math.max(S.ld[k]||0,d.ld[k])}
   if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk;if(d.pro.seen){p.seen=p.seen||{};for(const k in d.pro.seen)p.seen[k]=Math.max(p.seen[k]||0,d.pro.seen[k])}if(d.pro.wr)p.wr=Array.from(new Set([...(p.wr||[]),...d.pro.wr])).slice(0,300)}
   if(!AU.name&&c.name)AU.name=c.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}auSave()}
 async function afterLogin(j,name){AU={uid:j.localId,email:j.email||'',name:name||j.displayName||''};setTok(j.idToken,j.refreshToken,j.expiresIn);
