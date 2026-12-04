@@ -39,7 +39,11 @@ function weekId(d){d=d?new Date(d):new Date();const t=new Date(Date.UTC(d.getFul
 function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
   return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 function sshuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const proPick=(t,l,n,r)=>{const a=proItems().filter(x=>x.t===t&&(!l||x.l===l));return (r?sshuf(a,r):shuf(a)).slice(0,n)};
+const proPick=(t,l,n,r)=>{const a=proItems().filter(x=>x.t===t&&(!l||x.l===l));if(r)return sshuf(a,r).slice(0,n);
+  /* new (never answered) questions first, then the ones answered longest ago */
+  const seen=proS().seen||{},fresh=shuf(a.filter(x=>!seen[x.id])),old=a.filter(x=>seen[x.id]).sort((x,y)=>seen[x.id]-seen[y.id]);
+  return shuf(fresh.concat(old).slice(0,n))};
+const proFresh=()=>{const seen=proS().seen||{};return proItems().filter(x=>(hasTTS()||x.t==='fill')&&!seen[x.id]).length};
 const NUMW={'1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','1990':'nineteen ninety'};
 const normT=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>NUMW[w]||w).join(' ');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
@@ -53,7 +57,9 @@ function proHome(){view='pro';pqStopTimer();pq=null;stopSay();head('ENGLISH PRO'
   const cnt=t=>proItems().filter(x=>x.t===t&&(lv==='all'||x.l===lv)).length;
   let h=`<main class="pro"><p class="lead">English only, for intermediate learners. Find your level, compete in the weekly challenge and train your ears.</p>`;
   h+=p.lvl?`<section class="card plv"><div><small>Your level</small><b>${esc(p.lvl)}</b><span>${esc(PLD[p.lvl]||'')}</span></div><div class="pls"><b>${p.best||0}%</b><small>best test</small></div></section>`:'';
-  h+=`<button class="pill" data-pro="test">LEVEL TEST<span class="sub">${p.lvl?'Retake · ':''}32 questions · A2 to C1 · about 13 minutes</span></button>`;
+  const fr=proFresh(),tot=proItems().filter(x=>hasTTS()||x.t==='fill').length;
+  h+=`<button class="pill" data-pro="test">LEVEL TEST<span class="sub">${p.lvl?'Retake · ':''}32 questions · A2 to C1 · new questions first</span></button>`;
+  h+=`<p class="note pfresh">${fr?`${fr} of ${tot} questions are still new to you. Each test and practice picks new ones first.`:`You have answered all ${tot} questions! They now repeat, oldest first. New questions are added with updates.`}</p>`;
   h+=tts?`<button class="pill" data-pro="week">WEEKLY CHALLENGE · ${wk.slice(5)}<span class="sub">${done?`Your score: ${p.wk.score} points · play again for practice`:`15 questions · same for everyone · ends ${weekEnd()}`}</span></button>`
     :`<div class="card note2"><b>Weekly challenge</b><p>Needs audio. Please update the app to the latest version.</p></div>`;
   h+=`<button class="pill mix" data-pro="lb">LEADERBOARD<span class="sub">This week's top learners</span></button>`;
@@ -105,7 +111,7 @@ function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].us
 
 function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
-  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
   if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
   if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
