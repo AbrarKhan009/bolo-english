@@ -17,18 +17,18 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="190" alt="Home">&nbsp;
-  <img src="docs/screenshots/pro.png" width="190" alt="English Pro">&nbsp;
-  <img src="docs/screenshots/listening.png" width="190" alt="Listening">&nbsp;
-  <img src="docs/screenshots/speaking.png" width="190" alt="Speaking practice"><br>
-  <img src="docs/screenshots/story.png" width="190" alt="Reading stories">&nbsp;
-  <img src="docs/screenshots/situation.png" width="190" alt="Real-life English">&nbsp;
-  <img src="docs/screenshots/dictionary.png" width="190" alt="Offline dictionary">&nbsp;
-  <img src="docs/screenshots/review.png" width="190" alt="Smart review"><br>
-  <img src="docs/screenshots/lesson.png" width="190" alt="Tense lesson">&nbsp;
-  <img src="docs/screenshots/quiz.png" width="190" alt="Quiz with explanation">&nbsp;
-  <img src="docs/screenshots/words.png" width="190" alt="Vocabulary">&nbsp;
-  <img src="docs/screenshots/dark.png" width="190" alt="Dark mode">
+  <img src="docs/screenshots/home.png?v=27" width="190" alt="Home">&nbsp;
+  <img src="docs/screenshots/pro.png?v=27" width="190" alt="English Pro">&nbsp;
+  <img src="docs/screenshots/listening.png?v=27" width="190" alt="Listening">&nbsp;
+  <img src="docs/screenshots/speaking.png?v=27" width="190" alt="Speaking practice"><br>
+  <img src="docs/screenshots/story.png?v=27" width="190" alt="Reading stories">&nbsp;
+  <img src="docs/screenshots/situation.png?v=27" width="190" alt="Real-life English">&nbsp;
+  <img src="docs/screenshots/dictionary.png?v=27" width="190" alt="Offline dictionary">&nbsp;
+  <img src="docs/screenshots/review.png?v=27" width="190" alt="Smart review"><br>
+  <img src="docs/screenshots/lesson.png?v=27" width="190" alt="Tense lesson">&nbsp;
+  <img src="docs/screenshots/quiz.png?v=27" width="190" alt="Quiz with explanation">&nbsp;
+  <img src="docs/screenshots/words.png?v=27" width="190" alt="Vocabulary">&nbsp;
+  <img src="docs/screenshots/dark.png?v=27" width="190" alt="Dark mode">
 </p>
 
 ---
