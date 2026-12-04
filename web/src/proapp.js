@@ -1,12 +1,12 @@
 /* English Pro section: level test, weekly challenge + leaderboard, practice.
    Always English only. Audio uses the phone's text-to-speech (native bridge) or the browser's speechSynthesis. */
 let pq=null,ttsSeq=null,PI=null,plbData=null;
-const PLV=['A2','B1','B2'],PLD={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate'};
+const PLV=['A2','B1','B2','C1'],PLD={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced'};
 const PSK={fill:'Grammar & vocabulary',listen:'Listening',dict:'Listen & type'};
 function proItems(){if(PI)return PI;const a=[];
   PRO.fill.forEach((x,i)=>a.push({t:'fill',id:'f'+i,l:x[0],s:x[1],a:x[2],d:x[3],e:x[4]}));
   PRO.listen.forEach((x,i)=>a.push({t:'listen',id:'l'+i,l:x[0],sc:x[1],q:x[2],o:x[3],e:x[4]}));
-  PRO.dict.forEach((x,i)=>a.push({t:'dict',id:'d'+i,l:x[0],s:x[1]}));return PI=a}
+  PRO.dict.forEach((x,i)=>a.push({t:'dict',id:'d'+i,l:x[0],s:x[1],ru:x[2]}));return PI=a}
 const proS=()=>S.pro||(S.pro={});
 
 /* ---------- text to speech ---------- */
@@ -49,11 +49,11 @@ function proHome(){view='pro';pq=null;stopSay();head('ENGLISH PRO',true,false);
   const cnt=t=>proItems().filter(x=>x.t===t&&(lv==='all'||x.l===lv)).length;
   let h=`<main class="pro"><p class="lead">English only, for intermediate learners. Find your level, compete in the weekly challenge and train your ears.</p>`;
   h+=p.lvl?`<section class="card plv"><div><small>Your level</small><b>${esc(p.lvl)}</b><span>${esc(PLD[p.lvl]||'')}</span></div><div class="pls"><b>${p.best||0}%</b><small>best test</small></div></section>`:'';
-  h+=`<button class="pill" data-pro="test">LEVEL TEST<span class="sub">${p.lvl?'Retake · ':''}24 questions · A2 to B2 · about 10 minutes</span></button>`;
+  h+=`<button class="pill" data-pro="test">LEVEL TEST<span class="sub">${p.lvl?'Retake · ':''}32 questions · A2 to C1 · about 13 minutes</span></button>`;
   h+=tts?`<button class="pill" data-pro="week">WEEKLY CHALLENGE · ${wk.slice(5)}<span class="sub">${done?`Your score: ${p.wk.score} points · play again for practice`:`15 questions · same for everyone · ends ${weekEnd()}`}</span></button>`
     :`<div class="card note2"><b>Weekly challenge</b><p>Needs audio. Please update the app to the latest version.</p></div>`;
   h+=`<button class="pill mix" data-pro="lb">LEADERBOARD<span class="sub">This week's top learners</span></button>`;
-  h+=`<h2 class="grp">Practice</h2><div class="seg plvseg" role="group" aria-label="Level">${['all','A2','B1','B2'].map(v=>`<button data-plv="${v}" aria-pressed="${lv===v}">${v==='all'?'All':v}</button>`).join('')}</div>`;
+  h+=`<h2 class="grp">Practice</h2><div class="seg plvseg" role="group" aria-label="Level">${['all','A2','B1','B2','C1'].map(v=>`<button data-plv="${v}" aria-pressed="${lv===v}">${v==='all'?'All':v}</button>`).join('')}</div>`;
   h+=`<button class="pill" data-pro="prac:fill">Fill the blanks<span class="sub">${cnt('fill')} sentences · tap the right words</span></button>`;
   h+=tts?`<button class="pill" data-pro="prac:listen">Listening<span class="sub">${cnt('listen')} dialogues and announcements</span></button><button class="pill" data-pro="prac:dict">Listen and type<span class="sub">${cnt('dict')} sentences · write what you hear</span></button>`
     :`<p class="empty">Listening practice needs audio. Please update the app.</p>`;
@@ -98,6 +98,7 @@ function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();const q=pq.
   const full=q.t==='fill'?q.s.split('___').map((p,i,a)=>esc(p)+(i<a.length-1?`<b><i>${esc(q.a[i])}</i></b>`:'')).join(''):q.t==='listen'?esc(q.o[0]):esc(q.s);
   const sayTxt=q.t==='fill'?q.s.split('___').map((p,i,a)=>p+(i<a.length-1?q.a[i]:'')).join(''):q.t==='listen'?q.o[0]:q.s;
   let x='';if(q.t==='dict'&&extra&&extra.typed!=null)x=`<p class="mut small">You wrote: ${esc(extra.typed||'(nothing)')}</p>${ok&&extra.typo?'<p class="mut small">Small typo, but counted as correct.</p>':''}${!ok?`<p class="small">Missing or wrong words are underlined: ${wdiff(q.s,extra.typed)}</p>`:''}`;
+  if(q.ru)x+=`<p class="pru"><span>Roman Urdu</span>${esc(q.ru)}</p>`;
   if(q.e)x+=`<p class="pexp">${esc(q.e)}</p>`;
   if(q.t==='listen')x+=`<details class="tr"><summary>Show transcript</summary><p>${esc(q.sc).replace(/\n/g,'<br>')}</p></details>`;
   const last=pq.i+1>=pq.list.length;
@@ -118,7 +119,7 @@ async function pqResult(){view='pres';stopSay();const n=pq.list.length,s=pq.scor
   if(k==='test'){const lv=testLevel(pq.res),p=proS();p.lvl=lv;p.best=Math.max(p.best||0,pc);p.tests=(p.tests||0)+1;
     h+=`<div class="ring big" style="--p:${pc}"><b>${lv}</b></div><h2>Your level: ${lv} · ${esc(PLD[lv])}</h2><p class="mut">${s} of ${n} correct (${pc}%)</p>
       <section class="card"><h3>By level</h3>${bars(PLV,l=>l,x=>x.l)}</section><section class="card"><h3>By skill</h3>${bars(['fill','listen','dict'],t=>PSK[t],x=>x.t)}</section>
-      <p class="note">${lv==='B2'?'Excellent! Keep your English sharp with the weekly challenge.':`To reach ${PLV[PLV.indexOf(lv)+1]||'A2'}, practise the levels where your bar is short, then retake the test.`}</p>`;
+      <p class="note">${lv==='C1'?'Outstanding! You have reached the advanced level. Keep it sharp with C1 practice and the weekly challenge.':`To reach ${PLV[PLV.indexOf(lv)+1]||'A2'}, practise the levels where your bar is short, then retake the test.`}</p>`;
     track('android/pro-level-'+lv,'Level '+lv)}
   else if(k==='week'){const p=proS(),wk=weekId();
     h+=`<div class="ring big" style="--p:${pc}"><b>${pq.pts}</b></div><h2>${pq.pts} points</h2><p class="mut">${s} of ${n} correct · faster answers earn bonus points</p>`;
