@@ -2,10 +2,11 @@
    Always English only. Audio uses the phone's text-to-speech (native bridge) or the browser's speechSynthesis. */
 let pq=null,ttsSeq=null,PI=null,plbData=null;
 const PLV=['A2','B1','B2','C1'],PLD={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced'};
+const LSW=new Set([7,8,12,20,22,25,27,29,33,36,38,41,44,51,54,56,57,58]);/* dialogues where B is the woman */
 const PSK={fill:'Grammar & vocabulary',listen:'Listening',dict:'Listen & type'};
 function proItems(){if(PI)return PI;const a=[];
-  PRO.fill.forEach((x,i)=>a.push({t:'fill',id:'f'+i,l:x[0],s:x[1],a:x[2],d:x[3],e:x[4]}));
-  PRO.listen.forEach((x,i)=>a.push({t:'listen',id:'l'+i,l:x[0],sc:x[1],q:x[2],o:x[3],e:x[4]}));
+  PRO.fill.forEach((x,i)=>{const X=(typeof PROX!=='undefined'&&PROX[i])||[];a.push({t:'fill',id:'f'+i,l:x[0],s:x[1],a:x[2],d:x[3],e:x[4],ru:X[0],why:X[1]})});
+  PRO.listen.forEach((x,i)=>a.push({t:'listen',id:'l'+i,l:x[0],sc:x[1],q:x[2],o:x[3],e:x[4],sw:LSW.has(i)}));
   PRO.dict.forEach((x,i)=>a.push({t:'dict',id:'d'+i,l:x[0],s:x[1],ru:x[2]}));return PI=a}
 const proS=()=>S.pro||(S.pro={});
 
@@ -13,15 +14,18 @@ const proS=()=>S.pro||(S.pro={});
 const nativeTTS=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.speak)}catch(e){return false}};
 const hasTTS=()=>nativeTTS()||('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined');
 const ttsState=()=>{try{return nativeTTS()&&window.AndroidApp.ttsState?window.AndroidApp.ttsState():'ok'}catch(e){return 'ok'}};
-function scriptLines(sc){return sc.split('\n').map(l=>{const m=l.match(/^([AB]):\s*(.*)$/);return m?{t:m[2],p:m[1]==='A'?1.05:0.82}:{t:l,p:1}})}
+function scriptLines(sc,sw){return sc.split('\n').map(l=>{const m=l.match(/^([AB]):\s*(.*)$/);if(!m)return{t:l,v:'N'};const w=(m[1]==='A')!==!!sw;return{t:m[2],v:w?'W':'M'}})}
+const VP={W:1.15,M:0.78,N:1};
+function webVoice(v){try{const vs=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));if(!vs.length)return null;const fem=x=>/female|woman|zira|samantha|susan|hazel|serena|karen|moira|tessa|fiona/i.test(x.name),mal=x=>/(^|[^e])male|daniel|david|george|alex|fred|ryan|guy|mark/i.test(x.name)&&!fem(x);
+  return v==='W'?vs.find(fem)||null:v==='M'?vs.find(mal)||null:null}catch(e){return null}}
 function say(lines,slow,done){stopSay();if(!hasTTS()){done&&done();return}
   if(ttsState()==='nolang'){toast('Please install an English voice: Settings → Text-to-speech.');done&&done();return}
   ttsSeq={id:'s'+Date.now(),lines:lines.slice(),slow:!!slow,done};audUI(true);nextLine()}
 function nextLine(){const s=ttsSeq;if(!s)return;const ln=s.lines.shift();
   if(!ln){ttsSeq=null;audUI(false);s.done&&s.done();return}
-  const rate=s.slow?0.7:0.95,uid=s.id+'_'+s.lines.length;
-  try{if(nativeTTS())window.AndroidApp.speak(ln.t,rate,ln.p||1,uid);
-    else{const u=new SpeechSynthesisUtterance(ln.t);u.lang='en-US';u.rate=rate;u.pitch=ln.p||1;u.onend=()=>window.ttsDone(uid);u.onerror=()=>window.ttsDone(uid);speechSynthesis.speak(u)}}
+  const rate=s.slow?0.7:0.95,uid=s.id+'_'+s.lines.length,v=ln.v||'N',pit=ln.p||VP[v]||1;
+  try{if(nativeTTS()){if(window.AndroidApp.speak2)window.AndroidApp.speak2(ln.t,rate,v,uid);else window.AndroidApp.speak(ln.t,rate,pit,uid)}
+    else{const u=new SpeechSynthesisUtterance(ln.t);u.lang='en-US';u.rate=rate;const wv=webVoice(v);if(wv){u.voice=wv;u.pitch=1}else u.pitch=pit;u.onend=()=>window.ttsDone(uid);u.onerror=()=>window.ttsDone(uid);speechSynthesis.speak(u)}}
   catch(e){ttsSeq=null;audUI(false)}}
 window.ttsDone=uid=>{if(ttsSeq&&String(uid).indexOf(ttsSeq.id)===0)setTimeout(nextLine,280)};
 function stopSay(){const had=!!ttsSeq;ttsSeq=null;try{if(nativeTTS()&&window.AndroidApp.stopSpeak)window.AndroidApp.stopSpeak();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(had)audUI(false)}
@@ -44,7 +48,7 @@ function wdiff(exp,got){const E=normT(exp).split(' '),G=new Set(normT(got).split
 const weekEnd=()=>{const d=new Date(),n=(7-(d.getDay()||7));return n===0?'tonight':n===1?'tomorrow':'on Sunday'};
 
 /* ---------- screens ---------- */
-function proHome(){view='pro';pq=null;stopSay();head('ENGLISH PRO',true,false);
+function proHome(){view='pro';pqStopTimer();pq=null;stopSay();head('ENGLISH PRO',true,false);
   const p=proS(),wk=weekId(),done=p.wk&&p.wk.id===wk,tts=hasTTS(),lv=S.cfg.plv||'all';
   const cnt=t=>proItems().filter(x=>x.t===t&&(lv==='all'||x.l===lv)).length;
   let h=`<main class="pro"><p class="lead">English only, for intermediate learners. Find your level, compete in the weekly challenge and train your ears.</p>`;
@@ -68,19 +72,27 @@ function proStart(kind){const tts=hasTTS();let list=[];
   const first=kind==='week'&&!(proS().wk&&proS().wk.id===weekId());
   pq={kind,list,i:0,score:0,pts:0,res:[],slow:false,ranked:first};track('android/pro-'+kind.split(':')[0],'English Pro '+kind);pqShow()}
 
-function pqShow(){view='pq';stopSay();const q=pq.list[pq.i],n=pq.list.length;
+const PTIME={fill:30,listen:75,dict:75};let pqT=null;
+function pqStopTimer(){if(pqT){clearInterval(pqT);pqT=null}}
+function pqTimer(q){pqStopTimer();const T=PTIME[q.t]+(q.l==='C1'&&q.t==='fill'?10:0);pq.left=T;pq.tT=T;pqTick();
+  pqT=setInterval(()=>{if(view!=='pq'||!pq||pq.done){pqStopTimer();return}pq.left--;pqTick();
+    if(pq.left<=5&&pq.left>0)sfx(pq.left<=3?'tick2':'tick');
+    if(pq.left<=0){pqStopTimer();const d=document.getElementById('dictin');pqAnswer(false,{tout:true,typed:q.t==='dict'?(d?d.value:''):null})}},1000)}
+function pqTick(){const el=document.getElementById('ptm');if(!el)return;el.querySelector('b').textContent=pq.left+'s';el.querySelector('i').style.width=(pq.left/pq.tT*100)+'%';el.classList.toggle('low',pq.left<=5)}
+function pqShow(){view='pq';stopSay();pqStopTimer();const q=pq.list[pq.i],n=pq.list.length;
   head(pq.kind==='test'?'LEVEL TEST':pq.kind==='week'?'WEEKLY CHALLENGE':'PRACTICE',true,false);
   pq.done=false;pq.fill=[];pq.t0=Date.now();pq.heard=false;
-  let h=`<div class="prog"><span style="width:${pq.i/n*100}%"></span></div><main class="pq"><div class="pqtop"><span class="pqn">${pq.i+1} / ${n} · ${q.l}</span><button class="idk" data-pro="idk">I don't know</button></div>`;
+  let h=`<div class="prog"><span style="width:${pq.i/n*100}%"></span></div><main class="pq"><div class="pqtop"><span class="pqn">${pq.i+1} / ${n} · ${q.l}</span><button class="idk" data-pro="idk">I don't know</button></div><div class="ptm" id="ptm"><span><i></i></span><b></b></div>`;
   if(q.t==='fill'){pq.chips=shuf(q.a.concat(q.d)).map(t=>({t,used:false}));
     h+=`<p class="pqi">Complete the sentence.</p><p class="pqs" id="pqs"></p><div class="chips" id="chips"></div>`}
   else if(q.t==='listen'){pq.opts=shuf(q.o.map((t,j)=>({t,ok:j===0})));
     h+=`<p class="pqi">${esc(q.q)}</p>${audBox()}<div class="opts">${pq.opts.map((o,j)=>`<button class="opt" data-po="${j}">${esc(o.t)}</button>`).join('')}</div>`}
   else{h+=`<p class="pqi">Listen and type what you hear.</p>${audBox()}<textarea id="dictin" rows="3" autocapitalize="sentences" autocomplete="off" spellcheck="false" placeholder="Type the sentence here"></textarea><button class="pill" data-pro="dcheck">CHECK</button>`}
   $('#view').innerHTML=h+'<div id="psh"></div></main>';
+  pqTimer(q);
   if(q.t==='fill')fillDraw();else setTimeout(()=>{if(view==='pq'&&pq&&pq.list[pq.i]===q)playQ()},450)}
 function playQ(){const q=pq.list[pq.i];if(ttsSeq){stopSay();return}
-  say(q.t==='listen'?scriptLines(q.sc):[{t:q.s}],pq.slow,()=>{if(pq&&!pq.heard){pq.heard=true;pq.t0=Date.now()}})}
+  say(q.t==='listen'?scriptLines(q.sc,q.sw):[{t:q.s,v:'N'}],pq.slow,()=>{if(pq&&!pq.heard){pq.heard=true;pq.t0=Date.now()}})}
 function fillDraw(){const q=pq.list[pq.i],parts=q.s.split('___');let k=0;
   $('#pqs').innerHTML=parts.map((p,i)=>esc(p)+(i<parts.length-1?(()=>{const j=k++,f=pq.fill[j];return `<span role="button" tabindex="0" class="bl${f!=null?' on':''}${j===pq.fill.filter(x=>x!=null).length&&f==null?' cur':''}" data-bl="${j}">${f!=null?esc(pq.chips[f].t):'&nbsp;'.repeat(10)}</span>`})():'')).join('');
   $('#chips').innerHTML=pq.chips.map((c,j)=>`<button class="chip" data-chip="${j}"${c.used||pq.done?' disabled':''}>${c.used?'&nbsp;':esc(c.t)}</button>`).join('')}
@@ -89,7 +101,7 @@ function fillTap(j){if(pq.done)return;const q=pq.list[pq.i];const slot=[...Array
   if(q.a.every((_,i)=>pq.fill[i]!=null))setTimeout(()=>pqAnswer(q.a.every((a,i)=>pq.chips[pq.fill[i]].t===a)),250)}
 function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].used=false;pq.fill[i]=null;fillDraw()}
 
-function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();const q=pq.list[pq.i];
+function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
   pq.res.push({l:q.l,t:q.t,ok});if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
@@ -98,11 +110,12 @@ function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();const q=pq.
   const full=q.t==='fill'?q.s.split('___').map((p,i,a)=>esc(p)+(i<a.length-1?`<b><i>${esc(q.a[i])}</i></b>`:'')).join(''):q.t==='listen'?esc(q.o[0]):esc(q.s);
   const sayTxt=q.t==='fill'?q.s.split('___').map((p,i,a)=>p+(i<a.length-1?q.a[i]:'')).join(''):q.t==='listen'?q.o[0]:q.s;
   let x='';if(q.t==='dict'&&extra&&extra.typed!=null)x=`<p class="mut small">You wrote: ${esc(extra.typed||'(nothing)')}</p>${ok&&extra.typo?'<p class="mut small">Small typo, but counted as correct.</p>':''}${!ok?`<p class="small">Missing or wrong words are underlined: ${wdiff(q.s,extra.typed)}</p>`:''}`;
+  if(q.e&&!q.why)x+=`<p class="pexp">${esc(q.e)}</p>`;
+  if(q.why)x+=`<p class="pwhy"><span>Why?</span>${esc(q.why)}</p>`;
   if(q.ru)x+=`<p class="pru"><span>Roman Urdu</span>${esc(q.ru)}</p>`;
-  if(q.e)x+=`<p class="pexp">${esc(q.e)}</p>`;
   if(q.t==='listen')x+=`<details class="tr"><summary>Show transcript</summary><p>${esc(q.sc).replace(/\n/g,'<br>')}</p></details>`;
   const last=pq.i+1>=pq.list.length;
-  $('#psh').innerHTML=`<div class="psheet ${ok?'g':'r'}" role="status"><h3><span class="pic">${ok?'✓':'✕'}</span>${ok?'Correct':'Incorrect'}${pq.kind==='week'&&ok?`<small class="ppts">+${pts}</small>`:''}</h3>
+  $('#psh').innerHTML=`<div class="psheet ${ok?'g':'r'}" role="status"><h3><span class="pic">${ok?'✓':tout?'⏱':'✕'}</span>${ok?'Correct':tout?'Time\'s up!':'Incorrect'}${pq.kind==='week'&&ok?`<small class="ppts">+${pts}</small>`:''}</h3>
     <p class="mut small">Answer:</p><div class="pans"><p>${full}</p>${spk(sayTxt,'big')}</div>${x}
     <button class="pill ${ok?'okb':'badb'}" data-pro="next">${last?'SEE RESULT':'CONTINUE'}</button></div>`;
   $('#psh').scrollIntoView({behavior:'smooth',block:'end'})}
@@ -111,7 +124,7 @@ function dictCheck(){const q=pq.list[pq.i],v=($('#dictin')||{}).value||'';if(!v.
 
 function pqNext(){pq.i++;if(pq.i<pq.list.length){pqShow();scrollTo(0,0)}else pqResult()}
 function testLevel(res){let lv='A1';for(const l of PLV){const r=res.filter(x=>x.l===l),c=r.filter(x=>x.ok).length;if(r.length&&c/r.length>=0.6)lv=l;else break}return lv}
-async function pqResult(){view='pres';stopSay();const n=pq.list.length,s=pq.score,pc=Math.round(s/n*100),k=pq.kind;
+async function pqResult(){view='pres';stopSay();pqStopTimer();const n=pq.list.length,s=pq.score,pc=Math.round(s/n*100),k=pq.kind;
   head('RESULT',true,false);S.st.q++;S.st.sum+=pc;S.st.best=Math.max(S.st.best,pc);markDay();
   const bars=(keys,lab,f)=>keys.map(key=>{const r=pq.res.filter(x=>f(x)===key);if(!r.length)return '';const c=r.filter(x=>x.ok).length;
     return `<div class="bar"><span>${esc(lab(key))}</span><div class="bt"><i style="width:${c/r.length*100}%"></i></div><b>${c}/${r.length}</b></div>`}).join('');

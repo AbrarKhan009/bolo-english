@@ -237,7 +237,7 @@ dict:[
 ['C1','The findings shed new light on the causes of the disease.','Yeh nataij bimari ki wujoohat par nayi roshni daalte hain.'],
 ['C1','He has a tendency to underestimate how long things take.','Us ki aadat hai ke woh kaamon ke waqt ka kam andaza lagata hai.'],
 ['C1','The government has come under fire for its handling of the crisis.','Hukoomat ko bohran se nimatne ke tareeqe par tanqeed ka saamna hai.'],
-['C1','It goes without saying that safety is our top priority.','Kehne ki zaroorat nahi ke hifazat hamari pehli tarjeeh hai.'],
+['C1','It goes without saying that safety is our top priority.','Yeh batane ki zaroorat nahi ke safety hamari sab se pehli tarjeeh hai.'],
 ['C1','The new regulations are bound to have far-reaching consequences.','Naye qawaneen ke door-ras asraat zaroor honge.'],
 ['C1','She managed to strike a balance between work and family life.','Woh kaam aur ghar ki zindagi mein tawazun qaim karne mein kamyab rahi.'],
 ['C1','Few people realise how much effort goes into a single performance.','Kam log jaante hain ke ek performance mein kitni mehnat lagti hai.'],

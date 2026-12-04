@@ -11,6 +11,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 import java.util.Locale;
 import android.view.View;
 import android.view.Window;
@@ -51,6 +55,43 @@ public class MainActivity extends Activity {
     // Text to speech for listening practice and word audio
     private TextToSpeech tts;
     private volatile String ttsStatus = "init";
+    private Voice vWoman, vMan, vDefault;
+    private boolean voicesPicked = false, voicesGendered = false;
+    private static boolean hasAny(String n, String[] keys) { for (String k : keys) if (n.contains(k)) return true; return false; }
+    private Voice findVoice(List<Voice> list, String[] keys, String[] avoid) {
+        Voice best = null; int bestScore = -1;
+        for (Voice v : list) {
+            String n = v.getName().toLowerCase(Locale.US);
+            if (!hasAny(n, keys) || (avoid != null && hasAny(n, avoid))) continue;
+            int sc = 0;
+            if (!v.isNetworkConnectionRequired()) sc += 4;
+            if ("US".equals(v.getLocale().getCountry())) sc += 2;
+            if (sc > bestScore) { best = v; bestScore = sc; }
+        }
+        return best;
+    }
+    private void pickVoices() {
+        voicesPicked = true;
+        try {
+            vDefault = tts.getVoice();
+            Set<Voice> all = tts.getVoices();
+            if (all == null) return;
+            List<Voice> en = new ArrayList<Voice>();
+            for (Voice v : all) {
+                if (v.getLocale() == null || !"en".equals(v.getLocale().getLanguage())) continue;
+                Set<String> f = v.getFeatures();
+                if (f != null && f.contains("notInstalled")) continue;
+                en.add(v);
+            }
+            // Known Google TTS voice codes (female / male) plus generic name hints
+            String[] fem = {"female", "-sfg", "-tpf", "-iob", "-iog", "-tpc", "-gba", "-fis", "-cxx", "-tpg"};
+            String[] mal = {"-iom", "-iol", "-tpd", "-rjs", "-gbd", "-gbc", "-gbb", "-tpe"};
+            vWoman = findVoice(en, fem, null);
+            vMan = findVoice(en, mal, null);
+            if (vMan == null) vMan = findVoice(en, new String[]{"male"}, new String[]{"female"});
+            voicesGendered = vWoman != null && vMan != null && !vWoman.getName().equals(vMan.getName());
+        } catch (Exception e) { voicesGendered = false; }
+    }
     private void initTts() {
         try {
             tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
@@ -248,8 +289,26 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void speak(String text, float rate, float pitch, String id) {
             if (tts == null || !"ok".equals(ttsStatus) || text == null) { ttsDone(id); return; }
             try {
+                if (!voicesPicked) pickVoices();
+                if (vDefault != null) tts.setVoice(vDefault);
                 tts.setSpeechRate(Math.max(0.4f, Math.min(1.5f, rate)));
                 tts.setPitch(Math.max(0.5f, Math.min(1.6f, pitch)));
+                tts.speak(text.length() > 600 ? text.substring(0, 600) : text, TextToSpeech.QUEUE_FLUSH, null, id);
+            } catch (Exception e) { ttsDone(id); }
+        }
+        @JavascriptInterface public void speak2(String text, float rate, String who, String id) {
+            if (tts == null || !"ok".equals(ttsStatus) || text == null) { ttsDone(id); return; }
+            try {
+                if (!voicesPicked) pickVoices();
+                float pitch = 1f;
+                if (voicesGendered && ("W".equals(who) || "M".equals(who))) {
+                    tts.setVoice("W".equals(who) ? vWoman : vMan);
+                } else {
+                    if (vDefault != null) tts.setVoice(vDefault);
+                    pitch = "W".equals(who) ? 1.18f : "M".equals(who) ? 0.75f : 1f;
+                }
+                tts.setSpeechRate(Math.max(0.4f, Math.min(1.5f, rate)));
+                tts.setPitch(pitch);
                 tts.speak(text.length() > 600 ? text.substring(0, 600) : text, TextToSpeech.QUEUE_FLUSH, null, id);
             } catch (Exception e) { ttsDone(id); }
         }
