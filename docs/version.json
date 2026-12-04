@@ -5,9 +5,9 @@
     "minApk": 14
   },
   "apk": {
-    "code": 17,
-    "name": "2.6",
+    "code": 18,
+    "name": "2.7",
     "url": "https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk",
-    "notes": "Offline English dictionary with 26,000+ words, plus a new home screen."
+    "notes": "Speaking practice with your voice and a daily reminder."
   }
 }

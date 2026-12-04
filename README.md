@@ -6,14 +6,14 @@
 
 <p align="center">
   <b>English seekhein, apni zubaan mein.</b><br>
-  A free Android app that teaches English to Urdu and Roman Urdu speakers — every rule, example and mistake explained in Roman Urdu and English — plus an English-only <b>English Pro</b> section with a level test (A2–C1), a weekly challenge with a leaderboard and listening practice.
+  A free Android app that teaches English to Urdu and Roman Urdu speakers — every rule, example and mistake explained in Roman Urdu and English — plus an English-only <b>English Pro</b> section with a level test (A2–C1), a weekly challenge with a leaderboard and listening practice. Also: smart review, daily missions, real-life dialogues, graded stories, speaking practice and a 26,000-word offline dictionary.
 </p>
 
 <p align="center">
   <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-1F7A4D?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/app/"><img alt="Try in browser" src="https://img.shields.io/badge/Try%20it-in%20your%20browser-F2B705?style=for-the-badge"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.6-6B7280?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.7-6B7280?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -110,7 +110,7 @@ flowchart LR
 | Layer | Technology |
 |---|---|
 | App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) |
-| Android | **Java WebView** shell with a small JS bridge (theme, updates, links, Google sign-in, text-to-speech) |
+| Android | **Java WebView** shell with a small JS bridge (theme, updates, links, Google sign-in, text-to-speech, speech recognition, daily reminders via `AlarmManager`) |
 | Build | `aapt`, `javac`, `d8/dx`, `zipalign`, `apksigner` — **no Gradle** |
 | Target | `minSdk 21` (Android 5.0) · `targetSdk 34` · adaptive launcher icon |
 | Sound | **Web Audio API** for effects, Android **TextToSpeech** for speech |
