@@ -11,12 +11,12 @@ function addXP(n){S.xp=S.xp||{t:0,d:{}};const d=dayNo();S.xp.t+=n;S.xp.d[d]=(S.x
   const ks=Object.keys(S.xp.d);if(ks.length>40)ks.sort().slice(0,ks.length-40).forEach(k=>delete S.xp.d[k])}
 const xpToday=()=>((S.xp||{}).d||{})[dayNo()]||0;
 const XPGOAL=50;
-function missionCard(){const goal=+S.cfg.goal||10,t=curSet('today'),wDone=Math.max(0,goal-t.length),due=srsDue().length,x=xpToday(),rv=(S.rvd||{})[dayNo()]||0;
-  const items=[[wDone>=goal,`Learn today's words`,`${wDone}/${goal}`,'data-vcat="today"'],[due===0,`Review your words`,due?`${due} due`:(rv?`${rv} reviewed ✓`:'nothing due'),due?'data-gr="review"':''],[x>=XPGOAL,`Earn ${XPGOAL} XP`,`${Math.min(x,XPGOAL)}/${XPGOAL}`,'']];
-  const done=items.filter(i=>i[0]).length;
-  return `<section class="card mission"><div class="mhd"><b>Daily mission</b><span class="xpb">⚡ ${x} XP today · ${(S.xp||{}).t||0} total</span></div>
-    ${items.map(([ok,l,v,a])=>`<button class="mrow${ok?' ok':''}" ${a||'disabled'}><span class="mck">${ok?'✓':''}</span><span class="ml">${l}</span><span class="mv">${v}</span></button>`).join('')}
-    ${done===3?'<p class="mdone">🎉 Mission complete! See you tomorrow.</p>':''}</section>`}
+function missionCard(){const goal=+S.cfg.goal||10,t=curSet('today'),wDone=Math.max(0,goal-t.length),due=srsDue().length,x=xpToday(),rv=(S.rvd||{})[dayNo()]||0,tot=(S.xp||{}).t||0;
+  const items=[['📘','Words',wDone/goal,`${wDone}/${goal}`,'data-vcat="today"'],['🔁','Review',due?rv/(rv+due):1,due?`${due} due`:'done','data-gr="review"'],['⚡','XP',x/XPGOAL,`${Math.min(x,XPGOAL)}/${XPGOAL}`,'']];
+  const done=items.filter(i=>i[2]>=1).length;
+  if(done===3)return `<section class="card mission mfin"><span class="mtro">🏆</span><div><b>Mission complete</b><small>${x} XP today · see you tomorrow</small></div></section>`;
+  return `<section class="card mission"><div class="mhd"><b>Today's mission</b><span class="xpb">⚡ ${x} XP · ${done}/3</span></div><div class="mgrid">
+    ${items.map(([ic,l,f,v,a])=>{const ok=f>=1,pc=Math.round(Math.min(1,f)*100);return `<button class="mt${ok?' ok':''}" ${ok||!a?'disabled':a}><span class="mring" style="--p:${pc}"><i>${ic}</i>${ok?'<em>✓</em>':''}</span><span class="ml">${l}</span><span class="mv">${v}</span></button>`}).join('')}</div></section>`}
 /* ---------- smart review ---------- */
 let rv=null;
 function reviewStart(){const ids=srsDue().slice(0,20);if(!ids.length){toast('Nothing to review right now ✓');return}rv={ids,i:0,ok:0,show:false};reviewShow()}
