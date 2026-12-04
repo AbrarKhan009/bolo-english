@@ -23,18 +23,35 @@ function homeLearn(others){
 function vocabCats(){return '<div class="cgrid">'+V.map((c,ci)=>{const ws=W.filter(w=>w.c===ci),m=ws.filter(w=>learned(w.id)).length;
   return `<button class="ccard" data-vcat="${ci}"><span class="cico">${cIcon(c.n)}</span><b>${esc(c.n)}${m===ws.length?' ✓':''}</b><small>${SOME()?'':esc(c.u)+' · '}${m}/${ws.length}</small>${bar(m,ws.length)}</button>`}).join('')+'</div>'}
 /* ---------- offline dictionary ---------- */
-let dictQ='';
+let dictQ='',dictSeq=0;const EDC={},EDP={};
+const PNAME={n:'noun',v:'verb',a:'adjective',r:'adverb'};
+function edLoad(l){if(EDC[l])return Promise.resolve(EDC[l]);if(EDP[l])return EDP[l];
+  const local=()=>new Promise((res,rej)=>{try{const x=new XMLHttpRequest();x.open('GET','dict/en-'+l+'.json');x.onload=()=>{try{x.responseText?res(JSON.parse(x.responseText)):rej()}catch(e){rej(e)}};x.onerror=rej;x.send()}catch(e){rej(e)}});
+  const online=()=>fetch('https://abrarkhan009.github.io/bolo-english/dict/en-'+l+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
+  return EDP[l]=local().catch(online).then(d=>{EDC[l]=d;return d}).catch(e=>{delete EDP[l];throw e})}
+function edCard(k,sen,from){const g={};sen.forEach(s=>(g[s[0]]=g[s[0]]||[]).push(s));
+  return `<section class="card edc"><div class="wh"><h3>${esc(k)}</h3>${spk(k)}</div>${from?`<p class="mut small">from “${esc(from)}”</p>`:''}`+
+    Object.keys(g).map(p=>`<p class="edp">${PNAME[p]}</p><ol>${g[p].map(s=>`<li>${esc(s[1])}${s[2]?`<i>“${esc(s[2])}”</i>`:''}${s[3]&&s[3].length?`<span class="edsy">${s[3].map(x=>`<button class="chipx" data-dq="${esc(x)}">${esc(x)}</button>`).join('')}</span>`:''}</li>`).join('')}</ol>`).join('')+'</section>'}
+function edRun(q,seq){const box=document.getElementById('edres');if(!box)return;q=q.trim().toLowerCase();
+  if(!/^[a-z][a-z' -]*$/.test(q)){box.innerHTML='';return}
+  box.innerHTML='<p class="mut small">Looking up…</p>';
+  edLoad(q[0]).then(d=>{const al=!d.w[q]&&d.a[q];return al?edLoad(al[0]).then(d2=>[d,al,d2.w[al]]):[d,d.w[q]?q:null,d.w[q]]}).then(([d,k,ent])=>{if(seq!==dictSeq)return;const b=document.getElementById('edres');if(!b)return;
+    let h='';
+    if(k&&ent)h+=edCard(k,ent,k!==q?q:'');
+    const sug=Object.keys(d.w).filter(x=>x!==k&&x.startsWith(q)).sort((a,b)=>a.length-b.length).slice(0,8);
+    if(sug.length)h+=`<p class="mut small edsug">${k?'More words':'Did you mean'}: ${sug.map(x=>`<button class="chipx" data-dq="${esc(x)}">${esc(x)}</button>`).join('')}</p>`;
+    b.innerHTML=h?'<h2 class="hsec">English dictionary</h2>'+h:'<p class="empty">Not found in the English dictionary. Check the spelling.</p>'})
+  .catch(()=>{if(seq===dictSeq){const b=document.getElementById('edres');if(b)b.innerHTML='<p class="empty">The English dictionary needs internet the first time on this version. Update the app to use it fully offline.</p>'}})}
 function dict(q){view='dict';quiz=null;head('DICTIONARY',true,false);if(q!=null)dictQ=q;
   $('#view').innerHTML=`<main class="dict"><label class="srch big"><span class="sr">Search a word</span><input id="ds" type="search" value="${esc(dictQ)}" placeholder="English, Roman Urdu or اردو" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-    <div id="dres"></div></main>`;
+    <div id="dres"></div><div id="edres"></div><p class="note small">English definitions: WordNet 3.1 © Princeton University.</p></main>`;
   dictRun();const i=$('#ds');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}
-function dictRun(){const box=$('#dres');if(!box)return;const q=dictQ.trim().toLowerCase();
-  if(q.length<1){box.innerHTML=`<p class="empty">Search all ${W.length.toLocaleString()} words in the app, with no internet needed. Type an English word, its Roman Urdu meaning or Urdu script.<br><br>Try: <button class="lnk" data-dq="happy">happy</button> · <button class="lnk" data-dq="khush">khush</button> · <button class="lnk" data-dq="give up">give up</button></p>`;return}
+function dictRun(){const box=$('#dres');if(!box)return;const q=dictQ.trim().toLowerCase();const seq=++dictSeq;clearTimeout(dictRun.t);dictRun.t=setTimeout(()=>edRun(dictQ,seq),180);
+  if(q.length<1){box.innerHTML=`<p class="empty">Type any English word to see its meaning in English (26,000+ words), or a Roman Urdu / Urdu word to find it in the app's ${W.length.toLocaleString()} words.<br><br>Try: <button class="lnk" data-dq="happy">happy</button> · <button class="lnk" data-dq="khush">khush</button> · <button class="lnk" data-dq="give up">give up</button></p>`;return}
   const sc=w=>{const e=w.w.toLowerCase(),r=w.ro.toLowerCase();
     if(e===q)return 100;if(r.split(/[,;\/]\s*/).includes(q))return 90;if(w.ur===dictQ.trim())return 90;
     if(e.startsWith(q))return 80-Math.min(20,e.length-q.length);if(new RegExp('\\b'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(r))return 60;
     if(e.includes(q))return 50;if(r.includes(q))return 40;if(w.ur&&w.ur.includes(dictQ.trim()))return 40;
     if((w.sy||'').toLowerCase().includes(q)||(w.op||'').toLowerCase().includes(q))return 20;return 0};
   const seen=new Set(),res=[];W.map(w=>[sc(w),w]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).forEach(([s,w])=>{const k=w.w.toLowerCase();if(!seen.has(k)){seen.add(k);res.push(w)}});
-  box.innerHTML=res.length?`<p class="mut small dcount">${res.length>30?'Top 30 of '+res.length:res.length} result${res.length>1?'s':''}</p>`+res.slice(0,30).map(wCard).join('')
-    :`<p class="empty">"${esc(dictQ)}" is not in the app's word list yet. Check the spelling, or try a shorter word.</p>`}
+  box.innerHTML=res.length?`<h2 class="hsec">In Bolo English · with Urdu (${res.length})</h2>`+res.slice(0,5).map(wCard).join('')+(res.length>5?`<p class="mut small">${res.length-5} more app words match. Type more letters to narrow down.</p>`:''):''}
