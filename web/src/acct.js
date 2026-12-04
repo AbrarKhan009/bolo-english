@@ -51,7 +51,7 @@ function mergeCloud(c){if(!c||!c.data)return;let d;try{d=JSON.parse(c.data)}catc
   const u=(a,b)=>Array.from(new Set([...(a||[]),...(b||[])]));
   S.lw=u(S.lw,d.lw);S.bw=u(S.bw,d.bw);S.bm=u(S.bm,d.bm);S.wr=u(S.wr,d.wr);
   if(d.st){const days=u(S.st.days,d.st.days).sort((a,b)=>a-b).slice(-400);if((+d.st.q||0)>S.st.q)S.st=Object.assign({q:0,sum:0,best:0},d.st);S.st.days=days}
-  if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk}
+  if(d.pro){const p=S.pro||(S.pro={});if((d.pro.tests||0)>(p.tests||0)){p.lvl=d.pro.lvl;p.tests=d.pro.tests}p.best=Math.max(p.best||0,d.pro.best||0);if(d.pro.wk&&(!p.wk||d.pro.wk.id>p.wk.id))p.wk=d.pro.wk;if(d.pro.wr)p.wr=Array.from(new Set([...(p.wr||[]),...d.pro.wr])).slice(0,300)}
   if(!AU.name&&c.name)AU.name=c.name;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}auSave()}
 async function afterLogin(j,name){AU={uid:j.localId,email:j.email||'',name:name||j.displayName||''};setTok(j.idToken,j.refreshToken,j.expiresIn);
   try{mergeCloud(await fsGet(AU.uid))}catch(e){}await syncNow();track('android/signed-in','Signed in')}

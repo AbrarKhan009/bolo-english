@@ -416,7 +416,7 @@ function result(){
     <button class="pill mix" id="home">BACK TO HOME</button></main>`;
 }
 function back(){
-  if(['pro','pq','pres','plb'].includes(view)){proBack();return}
+  if(['pro','pq','pres','plb','pmis'].includes(view)){proBack();return}
   if((view==='quiz'||view==='result')&&quiz&&quiz.from==='tquiz')tQuiz(curG);
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='home'){home()}
   else if((view==='quiz'||view==='result')&&quiz&&quiz.from==='vcat')vCat(curCat);

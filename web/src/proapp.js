@@ -57,6 +57,7 @@ function proHome(){view='pro';pqStopTimer();pq=null;stopSay();head('ENGLISH PRO'
   h+=tts?`<button class="pill" data-pro="week">WEEKLY CHALLENGE · ${wk.slice(5)}<span class="sub">${done?`Your score: ${p.wk.score} points · play again for practice`:`15 questions · same for everyone · ends ${weekEnd()}`}</span></button>`
     :`<div class="card note2"><b>Weekly challenge</b><p>Needs audio. Please update the app to the latest version.</p></div>`;
   h+=`<button class="pill mix" data-pro="lb">LEADERBOARD<span class="sub">This week's top learners</span></button>`;
+  const nw=(p.wr||[]).length;h+=`<button class="pill mix" data-pro="mlist">MY MISTAKES${nw?' · '+nw:''}<span class="sub">${nw?'Review the questions you got wrong and practise them':'Questions you get wrong will appear here'}</span></button>`;
   h+=`<h2 class="grp">Practice</h2><div class="seg plvseg" role="group" aria-label="Level">${['all','A2','B1','B2','C1'].map(v=>`<button data-plv="${v}" aria-pressed="${lv===v}">${v==='all'?'All':v}</button>`).join('')}</div>`;
   h+=`<button class="pill" data-pro="prac:fill">Fill the blanks<span class="sub">${cnt('fill')} sentences · tap the right words</span></button>`;
   h+=tts?`<button class="pill" data-pro="prac:listen">Listening<span class="sub">${cnt('listen')} dialogues and announcements</span></button><button class="pill" data-pro="prac:dict">Listen and type<span class="sub">${cnt('dict')} sentences · write what you hear</span></button>`
@@ -67,6 +68,7 @@ function proHome(){view='pro';pqStopTimer();pq=null;stopSay();head('ENGLISH PRO'
 function proStart(kind){const tts=hasTTS();let list=[];
   if(kind==='test'){PLV.forEach(l=>{list=list.concat(tts?shuf(proPick('fill',l,4).concat(proPick('listen',l,2),proPick('dict',l,2))):proPick('fill',l,8))})}
   else if(kind==='week'){const r=seeded(weekId());list=sshuf(proPick('fill',null,7,r).concat(proPick('listen',null,5,r),proPick('dict',null,3,r)),r)}
+  else if(kind==='mist'){const ids=proS().wr||[];list=shuf(proItems().filter(x=>ids.includes(x.id))).slice(0,15).filter(x=>tts||x.t==='fill')}
   else{const t=kind.split(':')[1],lv=S.cfg.plv&&S.cfg.plv!=='all'?S.cfg.plv:null;list=proPick(t,lv,10)}
   if(!list.length)return;
   const first=kind==='week'&&!(proS().wk&&proS().wk.id===weekId());
@@ -80,7 +82,7 @@ function pqTimer(q){pqStopTimer();const T=PTIME[q.t]+(q.l==='C1'&&q.t==='fill'?1
     if(pq.left<=0){pqStopTimer();const d=document.getElementById('dictin');pqAnswer(false,{tout:true,typed:q.t==='dict'?(d?d.value:''):null})}},1000)}
 function pqTick(){const el=document.getElementById('ptm');if(!el)return;el.querySelector('b').textContent=pq.left+'s';el.querySelector('i').style.width=(pq.left/pq.tT*100)+'%';el.classList.toggle('low',pq.left<=5)}
 function pqShow(){view='pq';stopSay();pqStopTimer();const q=pq.list[pq.i],n=pq.list.length;
-  head(pq.kind==='test'?'LEVEL TEST':pq.kind==='week'?'WEEKLY CHALLENGE':'PRACTICE',true,false);
+  head(pq.kind==='test'?'LEVEL TEST':pq.kind==='week'?'WEEKLY CHALLENGE':pq.kind==='mist'?'MY MISTAKES':'PRACTICE',true,false);
   pq.done=false;pq.fill=[];pq.t0=Date.now();pq.heard=false;
   let h=`<div class="prog"><span style="width:${pq.i/n*100}%"></span></div><main class="pq"><div class="pqtop"><span class="pqn">${pq.i+1} / ${n} · ${q.l}</span><button class="idk" data-pro="idk">I don't know</button></div><div class="ptm" id="ptm"><span><i></i></span><b></b></div>`;
   if(q.t==='fill'){pq.chips=shuf(q.a.concat(q.d)).map(t=>({t,used:false}));
@@ -103,7 +105,7 @@ function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].us
 
 function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
-  pq.res.push({l:q.l,t:q.t,ok});if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  pq.res.push({l:q.l,t:q.t,ok});{const p=proS();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
   if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
   if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
@@ -142,7 +144,7 @@ async function pqResult(){view='pres';stopSay();pqStopTimer();const n=pq.list.le
     else h+='<p class="note">Practice round: only your first try each week counts for the leaderboard.</p>';
     h+=`<button class="pill" data-pro="lb">SEE LEADERBOARD</button>`}
   else{h+=`<div class="ring" style="--p:${pc}"><b>${s}/${n}</b></div><h2>${pc>=80?'Excellent!':pc>=50?'Good, keep practising.':'Keep going, you will improve.'}</h2>`}
-  h+=`${k!=='week'?`<button class="pill" data-pro="${k}">TRY AGAIN</button>`:''}<button class="pill mix" data-pro="home">BACK TO ENGLISH PRO</button></main>`;
+  h+=`${k==='mist'?`<button class="pill" data-pro="mlist">SEE MY MISTAKES (${(proS().wr||[]).length})</button>`:k!=='week'?`<button class="pill" data-pro="${k}">TRY AGAIN</button>`:''}<button class="pill mix" data-pro="home">BACK TO ENGLISH PRO</button></main>`;
   $('#view').innerHTML=h;save();setTimeout(()=>{sfx(pc>=80?'win':pc>=50?'complete':'meh');if(pc>=50)confetti()},250);
   if(k==='week'&&pq.ranked&&typeof AU!=='undefined'&&AU){const ok=await lbSave(pq.pts,s);const el=document.getElementById('lbst');if(el)el.textContent=ok?'Your score is on the leaderboard ✓':'Could not save to the leaderboard. Check your internet; it will be saved next time you open the leaderboard.';}}
 
@@ -166,14 +168,27 @@ async function proLb(){view='plb';stopSay();head('LEADERBOARD',true,false);const
   h+=rows.length?`<ol class="lbl">${rows.slice(0,50).map((r,i)=>`<li class="${r.id===AU.uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.name||'Learner')}</span><b>${r.score||0}</b></li>`).join('')}</ol>`:'<p class="empty">No scores yet this week. Be the first!</p>';
   v.innerHTML=h+'<p class="note">Your name and score are visible to other signed-in learners.</p></main>'}
 
+function proMist(){view='pmis';stopSay();pqStopTimer();head('MY MISTAKES',true,false);const ids=proS().wr||[],it=proItems(),byId={};it.forEach(x=>byId[x.id]=x);
+  const list=ids.map(id=>byId[id]).filter(Boolean);
+  let h=`<main class="pmis"><p class="lead">${list.length?`${list.length} question${list.length>1?'s':''} to review. A question leaves this list when you answer it correctly.`:'No mistakes yet. Questions you get wrong in English Pro will appear here so you can learn from them.'}</p>`;
+  if(list.length)h+=`<button class="pill" data-pro="mist">PRACTISE MY MISTAKES<span class="sub">${Math.min(15,list.length)} questions · answer correctly to remove them</span></button>`;
+  h+=list.map(q=>{let body='',sayT='';
+    if(q.t==='fill'){body=`<p class="mq">${q.s.split('___').map((p,i,a)=>esc(p)+(i<a.length-1?`<b class="mans">${esc(q.a[i])}</b>`:'')).join('')}</p>`;sayT=q.s.split('___').map((p,i,a)=>p+(i<a.length-1?q.a[i]:'')).join('')}
+    else if(q.t==='listen'){body=`<p class="mq">${esc(q.q)}</p><p class="mut small">Answer: <b class="mans">${esc(q.o[0])}</b></p><details class="tr"><summary>Show transcript</summary><p>${esc(q.sc).replace(/\n/g,'<br>')}</p></details>`}
+    else{body=`<p class="mq">${esc(q.s)}</p>`;sayT=q.s}
+    return `<section class="card mcard"><div class="mhd"><span class="mtag">${esc(PSK[q.t])} · ${q.l}</span>${sayT?spk(sayT):''}</div>${body}
+      ${q.why?`<p class="pwhy"><span>Why?</span>${esc(q.why)}</p>`:q.e?`<p class="pexp">${esc(q.e)}</p>`:''}${q.ru?`<p class="pru"><span>Roman Urdu</span>${esc(q.ru)}</p>`:''}</section>`}).join('');
+  $('#view').innerHTML=h+'</main>'}
 function proClick(b){const a=b.dataset.pro;
   if(a==='home')proHome();
   else if(a==='test'||a==='week'||a.indexOf('prac:')===0)proStart(a);
   else if(a==='lb')proLb();
+  else if(a==='mlist'){proMist();scrollTo(0,0)}
+  else if(a==='mist')proStart('mist');
   else if(a==='play')playQ();
   else if(a==='slow'){pq.slow=!pq.slow;b.setAttribute('aria-pressed',pq.slow);stopSay();playQ()}
   else if(a==='idk'){const q=pq.list[pq.i];pqAnswer(false,q.t==='dict'?{typed:''}:null)}
   else if(a==='dcheck')dictCheck();
   else if(a==='next')pqNext();
   else if(a==='ttsset'){try{window.AndroidApp.openTtsSettings()}catch(e){}}}
-function proBack(){if(view==='pq'||view==='pres'||view==='plb'){proHome();return true}if(view==='pro'){home();return true}return false}
+function proBack(){if(view==='pq'&&pq&&pq.kind==='mist'){proMist();return true}if(view==='pq'||view==='pres'||view==='plb'||view==='pmis'){proHome();return true}if(view==='pro'){home();return true}return false}
