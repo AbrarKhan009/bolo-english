@@ -6,20 +6,22 @@
 
 <p align="center">
   <b>English seekhein, apni zubaan mein.</b><br>
-  A free, offline Android app that teaches English to Urdu and Roman Urdu speakers — every rule, example and mistake explained in Roman Urdu and English.
+  A free Android app that teaches English to Urdu and Roman Urdu speakers — every rule, example and mistake explained in Roman Urdu and English — plus an English-only <b>English Pro</b> section with a level test (A2–C1), a weekly challenge with a leaderboard and listening practice.
 </p>
 
 <p align="center">
   <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-1F7A4D?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/app/"><img alt="Try in browser" src="https://img.shields.io/badge/Try%20it-in%20your%20browser-F2B705?style=for-the-badge"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.4-6B7280?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.5-6B7280?style=for-the-badge">
 </p>
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="200" alt="Home screen">&nbsp;
   <img src="docs/screenshots/lesson.png" width="200" alt="Tense lesson">&nbsp;
   <img src="docs/screenshots/quiz.png" width="200" alt="Quiz with explanation">&nbsp;
+  <img src="docs/screenshots/pro.png" width="200" alt="English Pro">&nbsp;
+  <img src="docs/screenshots/listening.png" width="200" alt="Listening practice">&nbsp;
   <img src="docs/screenshots/dark.png" width="200" alt="Dark mode">
 </p>
 
@@ -37,8 +39,11 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 | ⏱ **12 tenses** | "When to use", formulas (positive, negative, question), Roman Urdu examples, common mistakes and a quiz for each |
 | 🧩 **Grammar** | 8 parts of speech, plus articles, prepositions, active/passive voice and direct/indirect speech |
 | ✅ **Quizzes that teach** | Every answer explains why it is right or wrong, in Roman Urdu and English; wrong and starred questions are saved for review |
+| 🚀 **English Pro** | English-only section for intermediate and advanced learners: **level test A2–C1** (32 questions, new questions first), **weekly challenge** with a **leaderboard**, practice by level, a timer on every question and a **My mistakes** list |
+| 🎧 **Listening & dictation** | 60 dialogues and announcements read by a man's and a woman's voice (phone text-to-speech), plus 60 listen-and-type sentences with Roman Urdu meanings |
+| 💬 **Explanations** | Every English Pro answer explains *why* it is right and the others are wrong, with a Roman Urdu translation |
 | 📈 **Progress** | Words learned, quizzes taken, average score and a daily streak |
-| 🔊 **Sound & feel** | Correct, wrong and lesson-complete sounds made with the Web Audio API (no audio files), confetti and optional vibration |
+| 🔊 **Sound & feel** | Correct, wrong and lesson-complete sounds made with the Web Audio API (no audio files), 🔊 pronunciation on every word and example, confetti and optional vibration |
 | 🗣 **Urdu help levels** | *Full* (everything in Roman Urdu and English) or *Some* (English first, Urdu one tap away) — good learners get a gentle nudge to try *Some* |
 | ⚙️ **Settings** | Light, dark or system theme, text size, Urdu help level, quiz length, Urdu script on/off, progress reset |
 | ☁️ **Accounts & online progress** | Sign in with Google, email or a username — progress saves online automatically and comes back on any phone |
@@ -82,15 +87,26 @@ flowchart LR
     F[Developer: Learner progress] -- verified admin email --> E
 ```
 
+## 🚀 English Pro
+
+| | |
+|---|---|
+| **Level test** | 32 questions, 8 each at A2, B1, B2 and C1 (grammar, listening, listen & type). Your level is the highest one where you score at least 60% and every level below it too. Results by level and by skill. |
+| **Weekly challenge** | 15 questions chosen from a seed of the ISO week, so everyone gets the same set. 100 points per correct answer plus a speed bonus; the first try of the week goes to the leaderboard (`weekly/{week}/scores/{uid}` in Firestore). |
+| **Practice** | Fill the blanks (120), listening (60) and listen & type (60), filterable by level. New questions are shown first; once all are done the oldest come back. |
+| **Timer** | 30 s for grammar (40 s at C1), 75 s for audio questions. It keeps running in the background, so there is no time to look answers up. |
+| **My mistakes** | Every wrong answer is saved with its explanation and Roman Urdu meaning, and leaves the list once answered correctly. |
+| **Voices** | Native Android `TextToSpeech` through the JS bridge, picking a female and a male English voice for dialogues (falls back to two pitches). |
+
 ## 🛠 Tech stack
 
 | Layer | Technology |
 |---|---|
 | App | Single-page app in plain **HTML, CSS and JavaScript** (no framework) |
-| Android | **Java WebView** shell with a small JS bridge (theme, updates, links, Google sign-in) |
+| Android | **Java WebView** shell with a small JS bridge (theme, updates, links, Google sign-in, text-to-speech) |
 | Build | `aapt`, `javac`, `d8/dx`, `zipalign`, `apksigner` — **no Gradle** |
 | Target | `minSdk 21` (Android 5.0) · `targetSdk 34` · adaptive launcher icon |
-| Sound | **Web Audio API** — sounds generated live |
+| Sound | **Web Audio API** for effects, Android **TextToSpeech** for speech |
 | Hosting | **GitHub Pages** (`docs/`) for the project page, web version, APK and `version.json` |
 | Accounts | **Firebase Auth + Firestore** via REST (`identitytoolkit`, `securetoken`, `firestore.googleapis.com`) |
 | Feedback | **Web3Forms** API |
@@ -105,6 +121,8 @@ bolo-english/
 │   └── src/
 │       ├── app.js           # navigation, quiz engine, settings, sounds, OTA hooks
 │       ├── acct.js          # accounts, online progress, learner page (Firebase REST)
+│       ├── pro.js, prox.js  # English Pro questions, explanations and Roman Urdu
+│       ├── proapp.js        # English Pro: level test, weekly challenge, leaderboard, audio
 │       ├── en.js, pos.js    # tenses and parts of speech
 │       └── vocab*.js, vb*.js# 3,000+ words
 ├── android/
