@@ -10,8 +10,8 @@ const srsMastered=()=>Object.values(S.srs||{}).filter(x=>x[0]>=SRI.length).lengt
 function addXP(n){S.xp=S.xp||{t:0,d:{}};const d=dayNo();S.xp.t+=n;S.xp.d[d]=(S.xp.d[d]||0)+n;
   const ks=Object.keys(S.xp.d);if(ks.length>40)ks.sort().slice(0,ks.length-40).forEach(k=>delete S.xp.d[k])}
 const xpToday=()=>((S.xp||{}).d||{})[dayNo()]||0;
-const XPGOAL=50;
-function missionCard(){const goal=+S.cfg.goal||10,t=curSet('today'),wDone=Math.max(0,goal-t.length),due=srsDue().length,x=xpToday(),rv=(S.rvd||{})[dayNo()]||0,tot=(S.xp||{}).t||0;
+function xpGoal(){const v=S.cfg.xpg;if(v&&v!=='auto')return +v;return ({5:30,10:50,15:100,20:150})[+S.cfg.goal||10]||50}
+function missionCard(){const XPGOAL=xpGoal();const goal=+S.cfg.goal||10,t=curSet('today'),wDone=Math.max(0,goal-t.length),due=srsDue().length,x=xpToday(),rv=(S.rvd||{})[dayNo()]||0,tot=(S.xp||{}).t||0;
   const items=[['📘','Words',wDone/goal,`${wDone}/${goal}`,'data-vcat="today"'],['🔁','Review',due?rv/(rv+due):1,due?`${due} due`:'done','data-gr="review"'],['⚡','XP',x/XPGOAL,`${Math.min(x,XPGOAL)}/${XPGOAL}`,'']];
   const done=items.filter(i=>i[2]>=1).length;
   if(done===3)return `<section class="card mission mfin"><span class="mtro">🏆</span><div><b>Mission complete</b><small>${x} XP today · see you tomorrow</small></div></section>`;

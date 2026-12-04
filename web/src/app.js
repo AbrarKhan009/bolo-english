@@ -4,7 +4,7 @@ const FB_EMAIL='engrabrar1990@gmail.com',FB_KEY='edfc4ecd-7a95-47f4-9ed2-5d834d8
 const CONTENT_VER=__CONTENT_VER__,CONTENT_DATE='__CONTENT_DATE__',WEB_APK='__APK_NAME__';
 let NATIVE=null;try{if(window.AndroidApp&&window.AndroidApp.appInfo)NATIVE=JSON.parse(window.AndroidApp.appInfo())}catch(e){}
 const APP_VER=NATIVE?NATIVE.name:WEB_APK,APP_BUILD=NATIVE?NATIVE.code:'web',APP_DATE=CONTENT_DATE;
-const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full'};
+const SET_DEF={timer:30,stats:true,theme:'light',vol:'med',vib:true,goal:10,qlen:10,exp:'both',urdu:true,size:'m',lvl:'full',xpg:'auto'};
 let S={bw:[],bm:[],wr:[],lw:[],td:null,snd:true,cfg:{...SET_DEF},st:{q:0,sum:0,best:0,days:[]},pro:{}};
 try{const d=JSON.parse(localStorage.getItem(K));if(d)S={bm:d.bm||[],bw:d.bw||[],wr:d.wr||[],lw:d.lw||[],td:d.td||null,snd:d.snd!==false,skipApk:d.skipApk||0,inst:d.inst||0,ping:d.ping||0,cfg:Object.assign({...SET_DEF},d.cfg||{}),st:Object.assign({q:0,sum:0,best:0,days:[]},d.st||{}),pro:d.pro||{},ld:d.ld||{}};if(d)['srs','xp','sitd','stod','spk','rvd'].forEach(k=>{if(d[k])S[k]=d[k]})}catch(e){}
 if(+S.cfg.timer>30)S.cfg.timer=30;
@@ -246,6 +246,7 @@ function settings(state){
   </section>
   <h2 class="sh">Learning</h2><section class="card scard">
     ${seg('goal','Daily new words',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}
+    ${seg('xpg','Daily XP goal',[['auto','Auto'],[30,'30'],[50,'50'],[100,'100'],[200,'200']])}<p class="shint">${S.cfg.xpg&&S.cfg.xpg!=='auto'?'Your mission needs '+xpGoal()+' XP a day.':'Auto: '+xpGoal()+' XP a day, based on your daily new words.'} Each new word gives 5 XP, a review 3, a correct quiz answer 2.</p>
     ${seg('qlen','Quiz length',[[5,'5'],[10,'10'],[20,'20']])}
     ${seg('timer','Time per question',[[0,'Off'],[5,'5s'],[10,'10s'],[15,'15s'],[20,'20s'],[25,'25s'],[30,'30s']])}
     ${seg('lvl','Urdu help',[['full','Full'],['some','Some']])}
