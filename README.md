@@ -13,7 +13,7 @@
   <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-1F7A4D?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/app/"><img alt="Try in browser" src="https://img.shields.io/badge/Try%20it-in%20your%20browser-F2B705?style=for-the-badge"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.5-6B7280?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.6-6B7280?style=for-the-badge">
 </p>
 
 <p align="center">
