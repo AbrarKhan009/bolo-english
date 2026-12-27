@@ -1,12 +1,12 @@
 {
   "apk": {
-    "code": 18,
-    "name": "2.7",
-    "notes": "Speaking practice with your voice and a daily reminder."
+    "code": 19,
+    "name": "2.8",
+    "notes": "Safer updates and sign-in, your data and account in Settings, and the phone\u2019s text size."
   },
   "content": {
-    "version": 17,
-    "date": "2 December 2026",
+    "version": 18,
+    "date": "27 December 2026",
     "minApk": 14
   },
   "site": "https://abrarkhan009.github.io/bolo-english/",

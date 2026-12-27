@@ -13,7 +13,7 @@
   <a href="https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-Android%20APK-1F7A4D?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/app/"><img alt="Try in browser" src="https://img.shields.io/badge/Try%20it-in%20your%20browser-F2B705?style=for-the-badge"></a>
   <a href="https://abrarkhan009.github.io/bolo-english/"><img alt="Website" src="https://img.shields.io/badge/Website-GitHub%20Pages-2563EB?style=for-the-badge"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.7-6B7280?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.8-6B7280?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -55,12 +55,20 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 | 🎤 **Speaking practice** | Read sentences aloud; Android speech recognition shows which words were understood (APK 2.7+) |
 | 🔔 **Daily reminder** | Optional notification at a time you choose (APK 2.7+) |
 | 📖 **Offline dictionary** | 26,000+ English words with English definitions, examples and synonyms (WordNet 3.1, © Princeton University), plus the app's 3,010 words with Urdu |
-| 📈 **Progress** | Words learned, quizzes taken, average score and a daily streak |
+| 🗣️ **Talk with Zara** | 14 talk-back role plays (doctor, bank, job interview, hotel, airport, asking for leave…): she asks, you answer by speaking, typing or tapping an idea; follow-up questions, tips for typical mistakes and model answers. No pronunciation marks and no AI service |
+| 👂 **Listening trainer** | Numbers (thirteen or thirty?), prices, phone numbers (“oh”, “double five”), times, British and American dates, and names spelled with “N for November” |
+| 📖 **More stories** | 14 graded stories A2–C1; tap a verb to see its tense and why, quiz the story's words, then act it out in a chat |
+| 🎮 **Games** | Word rain (a / an, in / on / at), picture pairs and a five-letter word puzzle every day (at most 150 points a day) |
+| 💡 **Tips, writing, work** | 18 typical mistakes of Urdu speakers, 6 writing tasks with a key-point check and model answers, “English at work” for hotel reception, call centre and office, and exam-style speaking questions |
+| 🎯 **One list of mistakes** | Wrong answers from quizzes, English Pro, stories, situations, chats and games in one list, the most frequent first (✗ 3×) |
+| 📈 **Me page** | Words, streak calendar, streak freeze, 21 badges, levels, XP, and progress in every area |
+| 🏠 **New home** | Six picture tiles, a menu Home · Practice · Saved · Me · Settings, a welcome for new learners and a “What's new” card after each update |
 | 🔊 **Sound & feel** | Correct, wrong and lesson-complete sounds made with the Web Audio API (no audio files), 🔊 pronunciation on every word and example, confetti and optional vibration |
 | 🗣 **Urdu help levels** | *Full* (everything in Roman Urdu and English) or *Some* (English first, Urdu one tap away) — good learners get a gentle nudge to try *Some* |
 | ⚙️ **Settings** | Light, dark or system theme, text size, Urdu help level, quiz length, Urdu script on/off, progress reset |
 | ☁️ **Accounts & online progress** | Sign in with Google, email or a username — progress saves online automatically and comes back on any phone |
-| ✉️ **In-app feedback** | Feedback is emailed straight to the developer |
+| ✉️ **In-app feedback** | Saved in Firebase for the developer (at most one message a minute and 5 a day) |
+| 🔒 **Privacy** | Leaderboard only if you agree, with a nickname; **Download my data** and **Delete account** in Settings; a [privacy page](https://abrarkhan009.github.io/bolo-english/privacy/) |
 | 📴 **Offline & self-updating** | Works without internet; new lessons arrive over the air from GitHub Pages — no Play Store needed |
 
 ## 🔄 How updates work
@@ -69,7 +77,7 @@ Millions of Urdu speakers know some English but struggle with grammar rules, wor
 flowchart LR
     A[App starts] --> B{Fetch version.json<br/>GitHub Pages}
     B -->|content.version newer<br/>and minApk ≤ installed| C[Download app/index.html]
-    C --> D{Valid?<br/>version tag · size · &lt;/html&gt;}
+    C --> D{Signed by the developer?<br/>ECDSA · version · size}
     D -->|yes| E[Save to private storage]
     E --> F[Banner: Restart to update]
     D -->|no| G[Keep bundled content]
@@ -81,13 +89,15 @@ flowchart LR
 - Content always loads from the same base URL, so **saved progress is kept** across updates.
 - Each content build declares the minimum APK it needs (`minApk`), so an old APK never loads content it cannot run.
 - If the download fails or is invalid, the app keeps using the copy bundled in the APK.
+- **APK 2.8+:** an update is used only if `app/index.html.sig` is a valid signature from the developer's content key (checked before saving and every time it loads). The key never leaves the developer's computer (`tools/sign_content.py`), so a change on GitHub alone can't reach the phones. The APK download link is fixed in the app.
 
 ## ☁️ Accounts and online progress
 
 - **Firebase Auth + Firestore over REST** straight from the WebView — no Firebase SDK, no Gradle.
-- Sign in with **Google** (Chrome Custom Tab → `docs/auth/` page → `boloenglish://auth` back into the app), **email**, or a **username** (stored as a hidden `name@users.boloenglish.app` address).
-- Progress is saved **automatically** a few seconds after each change and restored on a new phone.
-- One document per learner at `users/{uid}`. Security rules: learners can only read and write their own document; the developer's verified emails can read all of them.
+- Sign in with **Google** (Chrome Custom Tab → `docs/auth/` page → `boloenglish://auth` back into the app; state and nonce are checked), **email**, or a **username** (stored as a hidden address under the app's own Firebase site, which can't receive mail).
+- Progress is saved **automatically**. Before each save the app reads the online copy and merges it, and the save only goes through if nobody saved in between, so **two phones never overwrite each other**, and a failed read never overwrites the online progress. A word removed on one phone stays removed.
+- The phone remembers **whose progress it holds**: another account on the same phone starts with its own progress.
+- One document per learner at `users/{uid}`. The database rules are in [`firebase/firestore.rules`](firebase/firestore.rules) and tested in the emulator (`tests/rules_emulator.py`): learners read and write only their own document, with checked field types and sizes; only the developer's accounts (by user ID) can read all of them.
 - A **Learner progress** page (developer only) shows everyone who signed in — learners are told this when they sign in.
 
 ```mermaid
@@ -122,7 +132,9 @@ flowchart LR
 | Sound | **Web Audio API** for effects, Android **TextToSpeech** for speech |
 | Hosting | **GitHub Pages** (`docs/`) for the project page, web version, APK and `version.json` |
 | Accounts | **Firebase Auth + Firestore** via REST (`identitytoolkit`, `securetoken`, `firestore.googleapis.com`) |
-| Feedback | **Web3Forms** API |
+| Feedback | **Firestore** (anonymous sign-in for learners without an account) |
+| Fonts | Plus Jakarta Sans and Noto Nastaliq Urdu, inside the page (SIL Open Font License, `web/fonts/OFL.txt`) |
+| Security | Strict Content-Security-Policy with a script hash, signed content updates, no file access in the WebView, sign-in token encrypted with the Android key store |
 | Analytics | **GoatCounter** — anonymous and cookie-free |
 
 ## 📁 Project structure
@@ -150,7 +162,10 @@ bolo-english/
 │   ├── download/            # latest APK
 │   ├── screenshots/
 │   └── version.json         # what installed apps check
-├── scripts/build_web.py     # assembles web/src into the app
+├── firebase/firestore.rules # database rules (keep the same as in the Firebase console)
+├── tests/                   # browser tests (fake Firebase), rules tests, Android safety tests
+├── tools/                   # sign_content.py, lint.js
+├── scripts/build_web.py     # assembles web/src into the app (fonts, QR code, CSP hash)
 └── release.json             # version numbers for the next release
 ```
 
@@ -169,10 +184,18 @@ python3 scripts/build_web.py
 KEYSTORE=... KEY_ALIAS=... KEY_PASS=... ./android/build.sh
 cp dist/BoloEnglish.apk docs/download/BoloEnglish.apk
 
-# 5. Commit and push — GitHub Pages publishes docs/, phones update on next launch
+# 5. Run the tests
+for t in tests/test_*.py; do python3 "$t" || echo "FAILED: $t"; done
+
+# 6. Sign the content update (key outside the repo)
+BOLO_CONTENT_KEY=~/.boloenglish/content-sign-key.pem python3 tools/sign_content.py
+
+# 7. Commit and push — GitHub Pages publishes docs/, phones update on next launch
 ```
 
-> The signing key is **never** stored in this repository. Every future APK must be signed with the same key.
+**Saved progress is stored by position** (word `w3-12` = category 3, word 12; stories, chats and lessons by number). New words, stories and chats are only **added at the end**; `tests/test_content.py` fails if an item moves.
+
+> The APK signing key and the content signing key are **never** stored in this repository. Every future APK must be signed with the same key, and every content update with the same content key.
 
 ## 👤 Author
 

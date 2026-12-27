@@ -1,13 +1,13 @@
 {
   "content": {
-    "version": 17,
+    "version": 18,
     "url": "https://abrarkhan009.github.io/bolo-english/app/index.html",
     "minApk": 14
   },
   "apk": {
-    "code": 18,
-    "name": "2.7",
+    "code": 19,
+    "name": "2.8",
     "url": "https://abrarkhan009.github.io/bolo-english/download/BoloEnglish.apk",
-    "notes": "Speaking practice with your voice and a daily reminder."
+    "notes": "Safer updates and sign-in, your data and account in Settings, and the phone\u2019s text size."
   }
 }

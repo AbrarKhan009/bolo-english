@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs() { return getSharedPreferences("auth", MODE_PRIVATE); }
     private void startGoogle() {
         String state = rnd(), nonce = rnd();
-        prefs().edit().putString("state", state).putLong("at", System.currentTimeMillis()).apply();
+        prefs().edit().putString("state", state).putString("nonce", nonce).putLong("at", System.currentTimeMillis()).apply();
         String url = "https://accounts.google.com/o/oauth2/v2/auth?client_id=" + Uri.encode(G_CLIENT)
             + "&redirect_uri=" + Uri.encode(G_REDIRECT) + "&response_type=id_token&scope=" + Uri.encode("openid email profile")
             + "&nonce=" + nonce + "&state=" + state + "&prompt=select_account";
@@ -210,14 +210,15 @@ public class MainActivity extends Activity {
         Uri u = it.getData();
         if (!"boloenglish".equals(u.getScheme()) || !"auth".equals(u.getHost())) return;
         it.setData(null);
-        String want = prefs().getString("state", null);
+        String want = prefs().getString("state", null), nonce = prefs().getString("nonce", "");
         long at = prefs().getLong("at", 0);
-        prefs().edit().remove("state").apply();
+        prefs().edit().remove("state").remove("nonce").apply();
         String state = u.getQueryParameter("state"), tok = u.getQueryParameter("id_token"), err = u.getQueryParameter("error");
         if (want == null || !want.equals(state) || System.currentTimeMillis() - at > 15 * 60 * 1000) {
             sendAuthJs("window.onGoogleError && window.onGoogleError('Sign-in expired. Please try again.')"); return;
         }
-        if (tok != null && tok.matches("[A-Za-z0-9._-]{100,6000}")) sendAuthJs("window.onGoogleToken && window.onGoogleToken('" + tok + "')");
+        // 2.8: the token must also carry the nonce this phone sent to Google (Safety.googleTokenOk)
+        if (tok != null && tok.matches("[A-Za-z0-9._-]{100,6000}") && Safety.googleTokenOk(tok, state, want, nonce)) sendAuthJs("window.onGoogleToken && window.onGoogleToken('" + tok + "')");
         else sendAuthJs("window.onGoogleError && window.onGoogleError('" + ("access_denied".equals(err) ? "cancel" : "Google did not sign you in") + "')");
     }
     private void sendAuthJs(String code) {
@@ -225,6 +226,7 @@ public class MainActivity extends Activity {
     }
 
     static final String SITE = "https://abrarkhan009.github.io/bolo-english/";
+    static final String APK_URL = SITE + "download/BoloEnglish.apk";
     static final String BASE_URL = "file:///android_asset/index.html";
     private static final Pattern P_VER = Pattern.compile("<meta name=\"content-version\" content=\"(\\d+)\"");
     private static final Pattern P_MIN = Pattern.compile("<meta name=\"min-apk\" content=\"(\\d+)\"");
@@ -244,40 +246,52 @@ public class MainActivity extends Activity {
         Matcher m = p.matcher(s.length() > 4000 ? s.substring(0, 4000) : s);
         return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
-    private static String readAll(InputStream in) throws Exception {
+    private static String readAll(InputStream in) throws Exception { return new String(readBytes(in, Safety.MAX_CONTENT), "UTF-8"); }
+    /** Reads at most max bytes: a bigger download stops early instead of filling the phone's memory. */
+    static byte[] readBytes(InputStream in, int max) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buf = new byte[16384]; int n;
-        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-        in.close();
-        return out.toString("UTF-8");
+        try {
+            byte[] buf = new byte[16384]; int n;
+            while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); if (out.size() > max) throw new Exception("too large"); }
+        } finally { in.close(); }
+        return out.toByteArray();
     }
-    private File otaFile() { return new File(getFilesDir(), "ota_index.html"); }
+    // 2.8: signed updates live here; the old unsigned file (ota_index.html) is no longer used
+    private File otaFile() { return new File(getFilesDir(), "content/index.html"); }
+    private File otaSigFile() { return new File(getFilesDir(), "content/index.html.sig"); }
+    /** The downloaded update, only if it is signed by the developer (checked each time it is loaded). */
+    private String readSignedOta() {
+        try {
+            File f = otaFile(), sf = otaSigFile();
+            if (!f.exists() || !sf.exists() || f.length() > Safety.MAX_CONTENT) return null;
+            byte[] data = readBytes(new FileInputStream(f), Safety.MAX_CONTENT);
+            String sig = new String(readBytes(new FileInputStream(sf), 4096), "UTF-8");
+            return Safety.signedByDeveloper(data, sig) ? new String(data, "UTF-8") : null;
+        } catch (Exception e) { return null; }
+    }
 
-    private static String httpGet(String url, int maxBytes) throws Exception {
+    private static byte[] httpBytes(String url, int maxBytes) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(10000); c.setReadTimeout(20000);
         c.setRequestProperty("Cache-Control", "no-cache");
         c.setUseCaches(false);
-        if (c.getResponseCode() != 200) { c.disconnect(); throw new Exception("HTTP " + c.getResponseCode()); }
-        String s = readAll(c.getInputStream());
-        c.disconnect();
-        if (s.length() > maxBytes) throw new Exception("too large");
-        return s;
+        try {
+            if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+            return readBytes(c.getInputStream(), maxBytes);
+        } finally { c.disconnect(); }
     }
+    private static String httpGet(String url, int maxBytes) throws Exception { return new String(httpBytes(url, maxBytes), "UTF-8"); }
 
     /** Pick the newest valid content: downloaded OTA copy or the one bundled in the APK. */
     private String pickContent() {
         String bundled = "";
         try { bundled = readAll(getAssets().open("index.html")); } catch (Exception e) { }
         int bVer = find(P_VER, bundled);
-        File f = otaFile();
-        if (f.exists()) {
-            try {
-                String ota = readAll(new FileInputStream(f));
-                int oVer = find(P_VER, ota), oMin = find(P_MIN, ota);
-                if (oVer > bVer && oMin <= myCode() && ota.contains("</html>")) { loadedContent = oVer; return ota; }
-            } catch (Exception e) { }
-            f.delete();
+        new File(getFilesDir(), "ota_index.html").delete();   // unsigned file from app 2.7 or older
+        String ota = readSignedOta();
+        if (ota != null) {
+            int oVer = find(P_VER, ota), oMin = find(P_MIN, ota);
+            if (oVer > bVer && oMin <= myCode() && ota.contains("</html>")) { loadedContent = oVer; return ota; }
         }
         loadedContent = bVer;
         return bundled;
@@ -302,21 +316,28 @@ public class MainActivity extends Activity {
                 boolean newContent = false;
                 if (c != null) {
                     int ver = c.optInt("version"), min = c.optInt("minApk");
-                    String url = c.optString("url");
-                    if (ver > loadedContent && min <= myCode() && url.startsWith(SITE)) {
-                        String html = httpGet(url + "?v=" + ver, 3000000);
-                        if (find(P_VER, html) == ver && html.contains("</html>") && html.length() > 50000) {
-                            File tmp = new File(getFilesDir(), "ota_tmp.html");
-                            FileOutputStream fo = new FileOutputStream(tmp);
-                            fo.write(html.getBytes("UTF-8")); fo.close();
-                            if (!tmp.renameTo(otaFile())) throw new Exception("save failed");
+                    // 2.8: fixed address (not from version.json), at most 1000 versions ahead, and a valid signature
+                    if (Safety.versionOk(ver, loadedContent) && min <= myCode()) {
+                        String url = SITE + "app/index.html";
+                        byte[] data = httpBytes(url + "?v=" + ver, Safety.MAX_CONTENT);
+                        String sig = new String(httpBytes(url + ".sig?v=" + ver, 4096), "UTF-8");
+                        String html = new String(data, "UTF-8");
+                        if (find(P_VER, html) == ver && html.contains("</html>") && html.length() > 50000 && Safety.signedByDeveloper(data, sig)) {
+                            File f = otaFile(), sf = otaSigFile(); f.getParentFile().mkdirs();
+                            File tmp = new File(f.getPath() + ".tmp"), stmp = new File(sf.getPath() + ".tmp");
+                            FileOutputStream o = new FileOutputStream(stmp); o.write(sig.getBytes("UTF-8")); o.close();
+                            o = new FileOutputStream(tmp); o.write(data); o.close();
+                            if (!stmp.renameTo(sf) || !tmp.renameTo(f)) throw new Exception("save failed");
                             newContent = true;
                             js("window.otaReady && window.otaReady(" + ver + ")");
                         }
                     }
                 }
                 boolean newApk = a != null && a.optInt("code") > myCode();
-                if (newApk) js("window.apkUpdate && window.apkUpdate(" + JSONObject.quote(a.toString()) + ")");
+                if (newApk) {   // the download link is fixed in the app, never taken from version.json
+                    JSONObject info = new JSONObject().put("code", a.optInt("code")).put("name", a.optString("name")).put("notes", a.optString("notes")).put("url", APK_URL);
+                    js("window.apkUpdate && window.apkUpdate(" + JSONObject.quote(info.toString()) + ")");
+                }
                 status = newContent ? "New content downloaded. Tap Restart." : newApk ? "A new app version is available." : "You have the latest version.";
             } catch (Exception e) {
                 status = "Could not check for updates. Check your internet.";
@@ -408,9 +429,33 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void reloadApp() {
             runOnUiThread(new Runnable() { public void run() { loadContent(); } });
         }
-        @JavascriptInterface public void openUrl(String url) {
-            if (url == null || !url.startsWith("https://")) return;
-            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
+        @JavascriptInterface public void openUrl(String url) { openExternal(url); }
+        /** Dictionary files inside the app (the page has no file access since 2.8). */
+        @JavascriptInterface public String dictLoad(String name) {
+            if (!Safety.dictName(name)) return null;
+            try { return new String(readBytes(getAssets().open("dict/" + name), 4 * 1024 * 1024), "UTF-8"); } catch (Exception e) { return null; }
+        }
+        /** The sign-in refresh token is stored only encrypted with a key from the Android key store (TokenBox). */
+        @JavascriptInterface public String seal(String text) { return TokenBox.seal(getApplicationContext(), text); }
+        @JavascriptInterface public String unseal(String box) { return TokenBox.unseal(getApplicationContext(), box); }
+        /** "Download my data": saves the JSON as a file and opens Android's share menu (Drive, email, Files …). */
+        @JavascriptInterface public boolean shareText(final String subject, final String text) {
+            if (text == null || text.length() > 8000000) return false;
+            try {
+                File f = ExportFile.file(MainActivity.this); f.getParentFile().mkdirs();
+                FileOutputStream o = new FileOutputStream(f); o.write(text.getBytes("UTF-8")); o.close();
+            } catch (Exception e) { return false; }
+            runOnUiThread(new Runnable() { public void run() {
+                try {
+                    Uri u = ExportFile.uri();
+                    Intent i = new Intent(Intent.ACTION_SEND).setType("application/json")
+                        .putExtra(Intent.EXTRA_STREAM, u).putExtra(Intent.EXTRA_SUBJECT, subject == null ? "" : subject)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    i.setClipData(android.content.ClipData.newRawUri(subject, u));
+                    startActivity(Intent.createChooser(i, subject));
+                } catch (Exception e) { js("window.toast && toast('No app found to save the file')"); }
+            } });
+            return true;
         }
     }
 
@@ -423,18 +468,20 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
-        s.setTextZoom(100);
+        // follow the phone's font size (85–130 %, so the layout still fits)
+        s.setTextZoom(Math.round(Math.max(0.85f, Math.min(1.3f, getResources().getConfiguration().fontScale)) * 100));
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setAllowUniversalAccessFromFileURLs(true);
+        // 2.8: the page can't open files (file:///android_asset still works); dictionary files come through dictLoad()
+        s.setAllowFileAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setAllowContentAccess(false);
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.startsWith("file:") || url.startsWith("data:")) return false;
-                try {
-                    Intent i = url.startsWith("mailto:") ? new Intent(Intent.ACTION_SENDTO, Uri.parse(url)) : new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                    startActivity(i);
-                } catch (Exception e) { }
+                if (Safety.ownPage(url, BASE_URL)) return false;   // only the app's own page loads inside the app
+                openExternal(url);
                 return true;
             }
             @Override
@@ -449,6 +496,27 @@ public class MainActivity extends Activity {
         loadContent();
         handleAuthIntent(getIntent());
         checkUpdates(false);
+        ExportFile.file(this).delete();   // an old "Download my data" file (personal data) doesn't stay on the phone
+    }
+
+    /** Opens allowed links (https, mailto, WhatsApp …) in another app; everything else is ignored. */
+    private void openExternal(final String url) {
+        if (!Safety.externalOk(url)) return;
+        runOnUiThread(new Runnable() { public void run() {
+            try {
+                Intent i = url.startsWith("mailto:") ? new Intent(Intent.ACTION_SENDTO, Uri.parse(url)) : new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                startActivity(i);
+            } catch (Exception e) { }
+        }});
+    }
+
+    private long lastCheck = 0;
+    @Override
+    protected void onResume() {
+        super.onResume();
+        long now = System.currentTimeMillis();
+        if (lastCheck != 0 && now - lastCheck > 5 * 60 * 1000) checkUpdates(false);   // also when the app comes back
+        if (lastCheck == 0 || now - lastCheck > 5 * 60 * 1000) lastCheck = now;
     }
 
     @Override

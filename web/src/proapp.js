@@ -23,7 +23,7 @@ function say(lines,slow,done){stopSay();if(!hasTTS()){done&&done();return}
   ttsSeq={id:'s'+Date.now(),lines:lines.slice(),slow:!!slow,done};audUI(true);nextLine()}
 function nextLine(){const s=ttsSeq;if(!s)return;const ln=s.lines.shift();
   if(!ln){ttsSeq=null;audUI(false);s.done&&s.done();return}
-  const rate=s.slow?0.7:0.95,uid=s.id+'_'+s.lines.length,v=ln.v||'N',pit=ln.p||VP[v]||1;
+  const rate=(s.slow?0.7:0.95)*({slow:.85,normal:1,fast:1.15}[S.cfg.vspd]||1),uid=s.id+'_'+s.lines.length,v=ln.v||'N',pit=ln.p||VP[v]||1;
   try{if(nativeTTS()){if(window.AndroidApp.speak2)window.AndroidApp.speak2(ln.t,rate,v,uid);else window.AndroidApp.speak(ln.t,rate,pit,uid)}
     else{const u=new SpeechSynthesisUtterance(ln.t);u.lang='en-US';u.rate=rate;const wv=webVoice(v);if(wv){u.voice=wv;u.pitch=1}else u.pitch=pit;u.onend=()=>window.ttsDone(uid);u.onerror=()=>window.ttsDone(uid);speechSynthesis.speak(u)}}
   catch(e){ttsSeq=null;audUI(false)}}
@@ -111,7 +111,7 @@ function blankTap(i){if(pq.done||pq.fill[i]==null)return;pq.chips[pq.fill[i]].us
 
 function pqAnswer(ok,extra){if(pq.done)return;pq.done=true;stopSay();pqStopTimer();const tout=!!(extra&&extra.tout);const q=pq.list[pq.i];
   const secs=(Date.now()-pq.t0)/1000,bonus=ok?Math.max(0,Math.round((20-secs)*5)):0,pts=ok?100+Math.min(100,bonus):0;
-  pq.res.push({l:q.l,t:q.t,ok});if(ok&&typeof addXP==='function')addXP(5);{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok)p.wr.unshift(q.id);p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
+  pq.res.push({l:q.l,t:q.t,ok});if(ok&&typeof addXP==='function')addXP(5);{const p=proS();p.seen=p.seen||{};p.seen[q.id]=Date.now();const was=(p.wr||[]).includes(q.id);p.wr=(p.wr||[]).filter(x=>x!==q.id);if(!ok){p.wr.unshift(q.id);misAdd('p:'+q.id)}else if(was){misDel('p:'+q.id);S.mfx=(S.mfx||0)+1}p.wr=p.wr.slice(0,300);save()}if(ok){pq.score++;pq.pts+=pts}sfx(ok?'ok':'bad');
   document.querySelectorAll('.opt,.chip,.idk,[data-pro="dcheck"]').forEach(b=>b.disabled=true);
   if(q.t==='listen')document.querySelectorAll('.opt').forEach((b,x)=>{if(pq.opts[x].ok)b.classList.add('ok');else if(extra&&extra.j===x)b.classList.add('bad')});
   if(q.t==='fill')document.querySelectorAll('.bl').forEach((b,i)=>b.classList.add(pq.fill[i]!=null&&pq.chips[pq.fill[i]].t===q.a[i]?'good':'wrong'));
@@ -152,27 +152,32 @@ async function pqResult(){view='pres';stopSay();pqStopTimer();const n=pq.list.le
   else{h+=`<div class="ring" style="--p:${pc}"><b>${s}/${n}</b></div><h2>${pc>=80?'Excellent!':pc>=50?'Good, keep practising.':'Keep going, you will improve.'}</h2>`}
   h+=`${k==='mist'?`<button class="pill" data-pro="mlist">SEE MY MISTAKES (${(proS().wr||[]).length})</button>`:k!=='week'?`<button class="pill" data-pro="${k}">TRY AGAIN</button>`:''}<button class="pill mix" data-pro="home">BACK TO ENGLISH PRO</button></main>`;
   $('#view').innerHTML=h;save();setTimeout(()=>{sfx(pc>=80?'win':pc>=50?'complete':'meh');if(pc>=50)confetti()},250);
-  if(k==='week'&&pq.ranked&&typeof AU!=='undefined'&&AU){const ok=await lbSave(pq.pts,s);const el=document.getElementById('lbst');if(el)el.textContent=ok?'Your score is on the leaderboard ✓':'Could not save to the leaderboard. Check your internet; it will be saved next time you open the leaderboard.';}}
+  if(k==='week'&&pq.ranked&&typeof AU!=='undefined'&&AU){const el=document.getElementById('lbst');
+    if(S.cfg.lbOn===undefined){if(el)el.textContent='';setTimeout(lbAsk,900)}
+    else if(!lbOn()){if(el)el.textContent='You are hidden from the leaderboard. You can change this in Settings → Account.'}
+    else{const ok=await lbSave(pq.pts,s);if(el)el.textContent=ok?'Your score is on the leaderboard ✓':'Could not save to the leaderboard. Check your internet; it will be saved next time you open the leaderboard.'}}}
 
 /* ---------- leaderboard (Firestore weekly/{week}/scores/{uid}) ---------- */
-async function lbSave(score,correct){const wk=weekId();try{
-  const f={name:fsv((AU.name||shownId(AU.email)||'Learner').slice(0,40)),score:fsv(score),correct:fsv(correct),at:fsv(new Date())};
+async function lbSave(score,correct){const wk=weekId();if(!lbOn())return false;try{
+  const f={name:fsv(lbNameNow()),score:fsv(score),correct:fsv(correct),at:fsv(new Date())};
   await jfetch(FSB()+'weekly/'+wk+'/scores/'+AU.uid,{method:'PATCH',headers:Object.assign(hdr(),{Authorization:'Bearer '+await token()}),body:JSON.stringify({fields:f})});
   const p=proS();p.lbw=wk;save();return true}catch(e){return false}}
 async function proLb(){view='plb';stopSay();head('LEADERBOARD',true,false);const wk=weekId(),p=proS(),v=$('#view');
   let h=`<main class="plb"><p class="lead">Week ${wk.slice(5)} · resets every Monday. Your first try each week counts.</p>`;
   if(typeof AU==='undefined'||!AU){v.innerHTML=h+`<section class="card note2"><b>Sign in to see and join the leaderboard</b><p>Go to Settings → Account and sign in with Google, email or a username.</p><button class="ubtn" data-nav="settings">Go to Settings</button></section></main>`;return}
   v.innerHTML=h+'<p class="empty">Loading…</p></main>';
-  if(p.wk&&p.wk.id===wk&&p.lbw!==wk)await lbSave(p.wk.score,0);
+  if(S.cfg.lbDel){try{await jfetch(FSB()+'weekly/'+wk+'/scores/'+AU.uid,{method:'DELETE',headers:Object.assign(hdr(false),{Authorization:'Bearer '+await token()})});delete S.cfg.lbDel;save()}catch(e){}}
+  if(lbOn()&&p.wk&&p.wk.id===wk&&p.lbw!==wk)await lbSave(p.wk.score,0);
   let rows;try{rows=[];let pt='';do{const j=await jfetch(FSB()+'weekly/'+wk+'/scores?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):''),{headers:Object.assign(hdr(false),{Authorization:'Bearer '+await token()})});
-    (j.documents||[]).forEach(d=>rows.push(undoc(d)));pt=j.nextPageToken||''}while(pt)}
+    (j.documents||[]).forEach(d=>rows.push(cleanDoc(undoc(d))));pt=j.nextPageToken||''}while(pt)}
   catch(e){if(view!=='plb')return;v.innerHTML=h+`<p class="empty">Could not load the leaderboard. ${e.status===403?'The leaderboard is not switched on yet.':esc(errMsg(e))}</p><button class="pill mix" data-pro="lb">TRY AGAIN</button></main>`;return}
   if(view!=='plb')return;rows.sort((a,b)=>(b.score||0)-(a.score||0)||Date.parse(a.at||0)-Date.parse(b.at||0));
   const me=rows.findIndex(r=>r.id===AU.uid);
   h+=me>=0?`<section class="card plv"><div><small>Your rank</small><b>#${me+1}</b><span>of ${rows.length} learners</span></div><div class="pls"><b>${rows[me].score}</b><small>points</small></div></section>`
+    :!lbOn()?`<section class="card note2"><b>You are hidden from the leaderboard</b><p>Join to show your weekly challenge score with a name you choose. A nickname is fine.</p><button class="ubtn" data-acct="lbask">Join the leaderboard</button></section>`
     :`<section class="card note2"><b>You are not on the board yet</b><p>Play this week's challenge to get your score here.</p><button class="ubtn" data-pro="week">Play now</button></section>`;
   h+=rows.length?`<ol class="lbl">${rows.slice(0,50).map((r,i)=>`<li class="${r.id===AU.uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.name||'Learner')}</span><b>${r.score||0}</b></li>`).join('')}</ol>`:'<p class="empty">No scores yet this week. Be the first!</p>';
-  v.innerHTML=h+'<p class="note">Your name and score are visible to other signed-in learners.</p></main>'}
+  v.innerHTML=h+`<p class="note">${lbOn()?'Your leaderboard name and score are visible to other signed-in learners.':'Only learners who joined are shown.'}</p></main>`}
 
 function proMist(){view='pmis';stopSay();pqStopTimer();head('MY MISTAKES',true,false);const ids=proS().wr||[],it=proItems(),byId={};it.forEach(x=>byId[x.id]=x);
   const list=ids.map(id=>byId[id]).filter(Boolean);
@@ -197,4 +202,4 @@ function proClick(b){const a=b.dataset.pro;
   else if(a==='dcheck')dictCheck();
   else if(a==='next')pqNext();
   else if(a==='ttsset'){try{window.AndroidApp.openTtsSettings()}catch(e){}}}
-function proBack(){if(view==='pq'&&pq&&pq.kind==='mist'){proMist();return true}if(view==='pq'||view==='pres'||view==='plb'||view==='pmis'){proHome();return true}if(view==='pro'){home();return true}return false}
+function proBack(){if(view==='pq'&&pq&&pq.kind==='mist'){proMist();return true}if(view==='pq'||view==='pres'||view==='plb'||view==='pmis'){proHome();return true}if(view==='pro'){upHub();return true}return false}

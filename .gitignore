@@ -11,3 +11,21 @@ keys/
 
 # Published APK for download/updates
 !docs/download/BoloEnglish.apk
+
+# secrets and local tools (never commit)
+*.pem
+*.key
+*.p12
+.env
+.env.*
+google-services.json
+*service-account*.json
+node_modules/
+__pycache__/
+.ruff_cache/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+# private notes (security plans, handover with open issues)
+*-Upgrade-Plan.md
+PRIVATE*.md

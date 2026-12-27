@@ -19,7 +19,7 @@ function missionCard(){const XPGOAL=xpGoal();const goal=+S.cfg.goal||10,t=curSet
     ${items.map(([ic,l,f,v,a])=>{const ok=f>=1,pc=Math.round(Math.min(1,f)*100);return `<button class="mt${ok?' ok':''}" ${ok||!a?'disabled':a}><span class="mring" style="--p:${pc}"><i>${ic}</i>${ok?'<em>✓</em>':''}</span><span class="ml">${l}</span><span class="mv">${v}</span></button>`}).join('')}</div></section>`}
 /* ---------- smart review ---------- */
 let rv=null;
-function reviewStart(){const ids=srsDue().slice(0,20);if(!ids.length){toast('Nothing to review right now ✓');return}rv={ids,i:0,ok:0,show:false};reviewShow()}
+let rvFrom='';function reviewStart(){rvFrom=view;const ids=srsDue().slice(0,20);if(!ids.length){toast('Nothing to review right now ✓');return}rv={ids,i:0,ok:0,show:false};reviewShow()}
 function reviewShow(){view='review';head('REVIEW',true,false);const n=rv.ids.length;
   if(rv.i>=n){$('#view').innerHTML=`<div class="prog"><span style="width:100%"></span></div><main class="res"><div class="ring" style="--p:${Math.round(rv.ok/n*100)}"><b>${rv.ok}/${n}</b></div><h2>Review done!</h2><p class="mut">Words you knew come back later; words you forgot come back tomorrow. ${srsMastered()} words mastered so far.</p><button class="pill" data-nav="home">BACK HOME</button></main>`;
     sfx('complete');if(rv.ok>=n/2)confetti();return}
@@ -39,7 +39,7 @@ function sitShow(i){const s=SIT[i];sit={i,step:0,qi:0,ok:0};view='sit';head(s.t.
   $('#view').innerHTML=`<main class="sit"><p class="kick">${s.l} · Step 1: listen</p>${audBox()}
     <section class="card dlg">${s.d.map(([v,t])=>`<p class="dl ${v}"><b>${v==='W'?'👩':'👨'}</b><span>${esc(t)}</span>${spk(t)}</p>`).join('')}</section>
     <h2 class="hsec">Step 2: key phrases</h2><section class="card">${s.p.map(([e,r])=>`<div class="kp"><div><b>${esc(e)}</b><small>${esc(r)}</small></div>${spk(e.replace(/…/g,''))}</div>`).join('')}</section>
-    <button class="pill" data-gr="sitq">STEP 3: CHECK UNDERSTANDING</button>${typeof hasMic==='function'&&hasMic()?`<button class="pill mix" data-gr="sitspeak">SAY THE PHRASES 🎤</button>`:''}</main>`}
+    <button class="pill" data-gr="sitq">STEP 3: CHECK UNDERSTANDING</button>${SIT_TALK[i]!=null?`<button class="pill mix" data-tk="open:${TALK.findIndex(c=>c.id===SIT_TALK[i])}">Now you: talk 🗣️<span class="sub">Play this conversation yourself</span></button>`:''}${typeof hasMic==='function'&&hasMic()?`<button class="pill mix" data-gr="sitspeak">SAY THE PHRASES 🎤</button>`:''}</main>`}
 let sitSlow=false;function sitPlay(){const s=SIT[sit.i];if(ttsSeq){stopSay();return}say(s.d.map(([v,t])=>({t,v})),sitSlow)}
 function sitQ(){const s=SIT[sit.i];view='sitq';head(s.t.toUpperCase(),true,false);
   if(sit.qi>=s.q.length){S.sitd=S.sitd||{};S.sitd[sit.i]=Math.max(S.sitd[sit.i]||0,sit.ok);addXP(10+sit.ok*5);markDay();save();
@@ -47,22 +47,26 @@ function sitQ(){const s=SIT[sit.i];view='sitq';head(s.t.toUpperCase(),true,false
   const [q,o]=s.q[sit.qi];sit.opts=shuf(o.map((t,j)=>({t,ok:j===0})));
   $('#view').innerHTML=`<div class="prog"><span style="width:${sit.qi/s.q.length*100}%"></span></div><main class="pq"><p class="pqn">${sit.qi+1} / ${s.q.length}</p><p class="pqi">${esc(q)}</p><div class="opts">${sit.opts.map((x,j)=>`<button class="opt" data-sq="${j}">${esc(x.t)}</button>`).join('')}</div><div id="sqf"></div></main>`}
 function sitAns(j){const ok=sit.opts[j].ok;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(sit.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
-  if(ok)sit.ok++;sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="sqnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
+  if(ok){sit.ok++;misDel('t:'+sit.i+':'+sit.qi)}else misAdd('t:'+sit.i+':'+sit.qi);sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="sqnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
 /* ---------- reading stories ---------- */
 let sto=null;
-function stoList(){view='stolist';head('READING',true,false);const dn=S.stod||{};
+function stoList(){view='stolist';head('Reading stories',true,false);const dn=S.stod||{};
   $('#view').innerHTML='<main><p class="lead">Short stories from A2 to C1. Tap any word to see its meaning, then answer three questions.</p>'+
-    STO.map((s,i)=>hCard(`data-gr="sto:${i}"`,['📗','📘','📙','📕','📓','📔'][i%6],esc(s.t),`${s.l} · ${s.x.split(/\s+/).length} words`,dn[i]!=null?`Best: ${dn[i]}/${s.q.length}`:'',dn[i]!=null?dn[i]:0,s.q.length)).join('')+'</main>'}
+    STO.map((s,i)=>hCard(`data-gr="sto:${i}"`,['📗','📘','📙','📕','📓','📔','📒','📃'][i%8],esc(s.t),`${s.l} · ${s.x.split(/\s+/).length} words`,dn[i]!=null?`Best: ${dn[i]}/${s.q.length}`:'',dn[i]!=null?dn[i]:0,s.q.length)).join('')+'</main>'}
 function stoShow(i){const s=STO[i];sto={i,qi:0,ok:0};view='sto';head(s.t.toUpperCase(),true,false);
   const tok=p=>p.split(/(\s+)/).map(t=>{const m=t.match(/^([^A-Za-z']*)([A-Za-z'’-]+)([^A-Za-z']*)$/);return m?`${esc(m[1])}<span class="tw" data-tw="${esc(m[2])}">${esc(m[2])}</span>${esc(m[3])}`:esc(t)}).join('');
   $('#view').innerHTML=`<main class="sto"><p class="kick">${s.l} · tap a word for its meaning</p><div class="two"><button class="ubtn" data-gr="stoplay">🔊 Listen</button><button class="ubtn" data-gr="storu">Roman Urdu summary</button></div>
     <p class="pru" id="storu" hidden><span>Roman Urdu</span>${esc(s.ru)}</p>
     <section class="card story">${s.x.split('\n').map(p=>`<p>${tok(p)}</p>`).join('')}</section><div id="twbox"></div>
-    <button class="pill" data-gr="stoq">ANSWER 3 QUESTIONS</button></main>`}
+    ${s.v&&s.v.length?'<p class="tiny">Tip: tap a verb to see which tense it is and why.</p>':''}
+    <button class="pill" data-gr="stoq">ANSWER 3 QUESTIONS</button>
+    ${(()=>{const ws=stoWords(i);return ws.length?`<h2 class="hsec">Words in this story</h2><section class="card"><p>${ws.map(w=>`<b>${esc(w.w)}</b>${SOME()?'':' · '+esc(w.ro)}`).join('<br>')}</p><button class="pill mix" data-start="vs:${i}">Quiz these ${ws.length} words</button></section>`:''})()}
+    ${(()=>{const k=s.k||STO_TALK[i],c=k?TALK.findIndex(x=>x.id===k):-1;return c>=0?`<button class="pill mix" data-tk="open:${c}">Now you: act it out 🗣️<span class="sub">${esc(TALK[c].title)}</span></button>`:''})()}</main>`}
 function twShow(el,w){document.querySelectorAll('.tw.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');say([{t:w,v:'N'}]);
   const lw=w.toLowerCase().replace(/[’]/g,"'").replace(/'s$/,''),app=W.find(x=>x.w.toLowerCase()===lw);
   let box=document.getElementById('twpop');if(!box){box=document.createElement('div');box.id='twpop';box.className='twpop';document.body.appendChild(box)}
-  box.innerHTML=`<div class="twin"><div class="twh"><b>${esc(lw)}</b><button class="ib x" data-gr="twclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${app?`<p class="ro">${esc(app.ro)}</p>`:''}<div id="twdef" class="mut small">Looking up…</div></div>`;box.hidden=false;
+  const vn=view==='sto'&&sto?stoVerbNote(sto.i,w):null;
+  box.innerHTML=`<div class="twin"><div class="twh"><b>${esc(lw)}</b><button class="ib x" data-gr="twclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${vn?`<p class="tvn"><b>${esc(vn[0])}</b> = ${esc(vn[1])}, because ${esc(vn[2])}.</p>`:''}${app?`<p class="ro">${esc(app.ro)}</p>`:''}<div id="twdef" class="mut small">Looking up…</div></div>`;box.hidden=false;
   edLoad(lw[0]).then(d=>{const al=!d.w[lw]&&d.a[lw];return al?edLoad(al[0]).then(d2=>[al,d2.w[al]]):[lw,d.w[lw]]}).then(([k,e])=>{const t=document.getElementById('twdef');if(!t)return;
     t.innerHTML=e?`${k!==lw?`<p>from “${esc(k)}”</p>`:''}${e.slice(0,2).map(s=>`<p><i>${PNAME[s[0]]}</i> ${esc(s[1])}</p>`).join('')}`:(app?'':'No definition found.')}).catch(()=>{const t=document.getElementById('twdef');if(t)t.textContent=app?'':'Meaning not available offline in this version.'})}
 function stoQ(){const s=STO[sto.i];view='stoq';head(s.t.toUpperCase(),true,false);const pop=document.getElementById('twpop');if(pop)pop.hidden=true;
@@ -71,7 +75,7 @@ function stoQ(){const s=STO[sto.i];view='stoq';head(s.t.toUpperCase(),true,false
   const [q,o]=s.q[sto.qi];sto.opts=shuf(o.map((t,j)=>({t,ok:j===0})));
   $('#view').innerHTML=`<div class="prog"><span style="width:${sto.qi/s.q.length*100}%"></span></div><main class="pq"><p class="pqn">${sto.qi+1} / ${s.q.length}</p><p class="pqi">${esc(q)}</p><div class="opts">${sto.opts.map((x,j)=>`<button class="opt" data-stq="${j}">${esc(x.t)}</button>`).join('')}</div><div id="sqf"></div></main>`}
 function stoAns(j){const ok=sto.opts[j].ok;document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(sto.opts[x].ok)b.classList.add('ok');else if(x===j)b.classList.add('bad')});
-  if(ok)sto.ok++;sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="stnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
+  if(ok){sto.ok++;misDel('s:'+sto.i+':'+sto.qi)}else misAdd('s:'+sto.i+':'+sto.qi);sfx(ok?'ok':'bad');$('#sqf').innerHTML=`<button class="pill ${ok?'okb':'badb'}" data-gr="stnext">${ok?'CORRECT · CONTINUE':'CONTINUE'}</button>`}
 /* ---------- speaking practice ---------- */
 const nativeMic=()=>{try{return !!(window.AndroidApp&&window.AndroidApp.listen)}catch(e){return false}};
 const hasMic=()=>nativeMic()||!!(window.webkitSpeechRecognition||window.SpeechRecognition);
@@ -132,7 +136,7 @@ function growClick(b){const a=b.dataset.gr;
   else if(a==='twclose'){const p=document.getElementById('twpop');if(p)p.hidden=true;document.querySelectorAll('.tw.on').forEach(x=>x.classList.remove('on'))}
   else if(a==='speak'){speakHome();scrollTo(0,0)}else if(a==='spk:sit'||a==='spk:sen')speakStart(a.slice(4));else if(a==='mic')micStart();else if(a==='spnext')speakNext()}
 function growBack(){const p=document.getElementById('twpop');if(p&&!p.hidden){p.hidden=true;return true}
-  if(view==='review'||view==='sitlist'||view==='stolist'||view==='speak'){tab='topic';home();return true}
+  if(view==='review'||view==='sitlist'||view==='stolist'||view==='speak'){if(rvFrom==='practice'&&view==='review')practice();else upHub();return true}
   if(view==='sit'||view==='sitq'){stopSay();sitList();return true}
   if(view==='sto'||view==='stoq'){stopSay();stoList();return true}
   if(view==='speakq'){speakHome();return true}return false}

@@ -27,11 +27,13 @@ function vocabCats(){return '<div class="cgrid">'+V.map((c,ci)=>{const ws=W.filt
 let dictQ='',dictSeq=0;const EDC={},EDP={};
 const PNAME={n:'noun',v:'verb',a:'adjective',r:'adverb'};
 function edLoad(l){if(EDC[l])return Promise.resolve(EDC[l]);if(EDP[l])return EDP[l];
-  const local=()=>new Promise((res,rej)=>{try{const x=new XMLHttpRequest();x.open('GET','dict/en-'+l+'.json');x.onload=()=>{try{x.responseText?res(JSON.parse(x.responseText)):rej()}catch(e){rej(e)}};x.onerror=rej;x.send()}catch(e){rej(e)}});
+  const inApp=()=>{const b=window.AndroidApp;if(!b||!b.dictLoad)return Promise.reject();const t=b.dictLoad('en-'+l+'.json');return t?Promise.resolve(JSON.parse(t)):Promise.reject()};   // app 2.8+
+  const local=()=>inApp().catch(()=>new Promise((res,rej)=>{try{const x=new XMLHttpRequest();x.open('GET','dict/en-'+l+'.json');x.onload=()=>{try{x.responseText?res(JSON.parse(x.responseText)):rej()}catch(e){rej(e)}};x.onerror=rej;x.send()}catch(e){rej(e)}}));
   const online=()=>fetch('https://abrarkhan009.github.io/bolo-english/dict/en-'+l+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});
   return EDP[l]=local().catch(online).then(d=>{EDC[l]=d;return d}).catch(e=>{delete EDP[l];throw e})}
 function edCard(k,sen,from){const g={};sen.forEach(s=>(g[s[0]]=g[s[0]]||[]).push(s));
-  return `<section class="card edc"><div class="wh"><h3>${esc(k)}</h3>${spk(k)}</div>${from?`<p class="mut small">from “${esc(from)}”</p>`:''}`+
+  const sv=(S.dw||[]).includes(k),inW=W.some(w=>w.w.toLowerCase()===k);
+  return `<section class="card edc"><div class="wh"><h3>${esc(k)}</h3><div class="whr">${spk(k)}${inW?'':`<button class="ubtn dws" data-dws="${esc(k)}" aria-pressed="${sv}">${sv?'⭐ Saved':'☆ Save'}</button>`}</div></div>${from?`<p class="mut small">from “${esc(from)}”</p>`:''}`+
     Object.keys(g).map(p=>`<p class="edp">${PNAME[p]}</p><ol>${g[p].map(s=>`<li>${esc(s[1])}${s[2]?`<i>“${esc(s[2])}”</i>`:''}${s[3]&&s[3].length?`<span class="edsy">${s[3].map(x=>`<button class="chipx" data-dq="${esc(x)}">${esc(x)}</button>`).join('')}</span>`:''}</li>`).join('')}</ol>`).join('')+'</section>'}
 function edRun(q,seq){const box=document.getElementById('edres');if(!box)return;q=q.trim().toLowerCase();
   if(!/^[a-z][a-z' -]*$/.test(q)){box.innerHTML='';return}
